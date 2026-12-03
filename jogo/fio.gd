@@ -15,7 +15,7 @@ var tempo_chicote := 0.0
 @onready var centro := position.x
 @onready var sprite: Sprite3D = $Sprite
 @onready var chicote: CollisionShape3D = $Chicote
-@onready var gari: Node3D = $"../../Gari"
+@onready var gari: Node3D = get_tree().get_first_node_in_group("gari")
 
 
 func _ready() -> void:
@@ -46,13 +46,13 @@ func _physics_process(delta: float) -> void:
 		sprite.frame = 1
 		chicote.position.x = lado * POSICAO_CHICOTE
 		chicote.set_deferred("disabled", false)
-		$"../../Sons/Chicote".play()
+		get_tree().get_first_node_in_group("sons").get_node("Chicote").play()
 
 
 func derrotar() -> void:
 	if is_queued_for_deletion():
 		return
-	$"../../Sons/Acerto".play()
+	get_tree().get_first_node_in_group("sons").get_node("Acerto").play()
 	var cobre := COBRE.instantiate()
 	cobre.position = position
 	get_parent().add_child(cobre)
@@ -60,4 +60,4 @@ func derrotar() -> void:
 
 
 func _ao_tocar(corpo: Node3D) -> void:
-	corpo.empurrar(global_position.x)
+	corpo.empurrar(global_position.x, tempo_chicote > 0.0)

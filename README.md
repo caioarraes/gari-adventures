@@ -2,7 +2,7 @@
 
 Plataforma 2.5D feito na Godot, em que um gari reaproveita os próprios inimigos para ficar mais forte. Baterias de notebook viram powerbanks. Motores de micro-ondas viram uma pistola-dínamo. Fios usados viram cobre para uma malha de aterramento.
 
-> Protótipo jogável com uma fase curta.
+> Protótipo jogável com duas fases: a rua do começo e a rua da subestação, focada em combate.
 
 ![Gari com a malha de aterramento atravessando o chão eletrificado, cercado de raios, com o gerador, o portão e o caminhão de lixo ao fundo](docs/captura.png)
 
@@ -57,20 +57,29 @@ O primeiro comando só é necessário depois de baixar o projeto ou quando a art
 | Vassourada | J ou X |
 | Montar pistola-dínamo | R |
 | Montar powerbank | Q |
-| Fazer malha de aterramento | F |
+| Fazer a malha e repor o aterramento | F |
 | Atirar | K ou C |
 
 ## Como jogar
 
+### Fase 1: a rua
+
 1. Derrote os notebooks com a vassoura e recolha as células de bateria.
-2. Com 3 células, monte um powerbank. Você pode montar até 2, e cada um aumenta a carga da pistola.
-3. Pule a faixa eletrificada. Derrote os micro-ondas usando caixas como escudo e suba a torre entre as ondas. Com 3 motores, monte a pistola-dínamo, que gera a própria carga aos poucos.
+2. Com 3 células, monte um powerbank. A pistola só guarda carga nos powerbanks, então sem nenhum ela não atira. Você pode montar até 3, e cada um guarda mais 3 de carga.
+3. Pule a faixa eletrificada. Derrote os micro-ondas usando caixas como escudo e suba a torre entre as ondas. Com 3 motores, monte a pistola-dínamo, que gera carga aos poucos.
 4. No abismo, derrube os micro-ondas de longe antes de pular pelas plataformas. Motores extras recarregam a pistola.
 5. Atire através da cerca para derrotar o micro-ondas do outro lado.
 6. Derrote os fios usados e, com 3 cobres, faça a malha de aterramento.
 7. Atravesse o chão eletrificado com a malha. Ela leva a corrente até o gerador, que abre o portão do caminhão de lixo.
 
-Você tem 3 pontos de vida. Encoste nos ecopontos verdes para recuperar a vida e marcar o local de retorno. Ao perder toda a vida, você volta ao último ecoponto sem perder o que coletou.
+### Fase 2: a rua da subestação
+
+O caminhão leva o gari, com tudo o que ele montou, para uma rua com mais combate.
+
+- **Aterramento:** a malha tem 3 pontos. Ficar de pé no chão eletrificado e levar chicotadas de fio gasta os pontos. Aperte F para gastar 1 cobre por ponto que falta. Sem pontos, o chão volta a dar choque.
+- **Arenas:** no pátio e na subestação, grades fecham e os inimigos vêm em ondas. Elas só abrem quando o último cai.
+- **Células:** com 3 powerbanks montados, cada célula nova recarrega a pistola.
+- No fim, pise no chão eletrificado e leve a corrente ao gerador para abrir o portão.
 
 ## Inimigos e reciclagem real
 
@@ -80,7 +89,7 @@ Cada inimigo é um tipo de lixo, e cada item segue um reaproveitamento que exist
 |---|---|---|---|---|
 | Notebook | Contato | Célula 18650 | Powerbank | Células boas de baterias descartadas são testadas e reaproveitadas em powerbanks e lanternas |
 | Micro-ondas | Atira ondas | Motor | Pistola-dínamo | O motor do prato funciona como gerador de manivela |
-| Fios usados | Chicotada elétrica | Cobre | Malha de aterramento | O cobre é desencapado e reciclado muitas vezes sem perder qualidade |
+| Fios usados | Chicotada elétrica, que gasta o aterramento | Cobre | Malha de aterramento e reposição dela | O cobre é desencapado e reciclado muitas vezes sem perder qualidade |
 
 Na primeira vez que você monta cada item, o jogo pausa e mostra como aquele material é reciclado de verdade, com um cuidado de segurança real.
 

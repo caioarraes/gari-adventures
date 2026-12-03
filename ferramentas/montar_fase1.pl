@@ -17,9 +17,9 @@ sub caixa {
 	my ($nome, $x, $y, $w, $h, $mat) = @_;
 	return "[node name=\"$nome\" type=\"CSGBox3D\" parent=\"Pista\"]\nposition = Vector3($x, $y, 0)\nuse_collision = true\nsize = Vector3($w, $h, 4)\nmaterial = SubResource(\"$mat\")\n\n";
 }
-sub chao { my ($nome, $ini, $fim) = @_; my $w = $fim - $ini; my $c = ($ini + $fim) / 2; return caixa($nome, $c, -1, $w, 2, "chao") . "[node name=\"Frente$nome\" type=\"CSGBox3D\" parent=\"Pista\"]
-position = Vector3($c, -1, 2.03)
-size = Vector3($w, 2, 0.06)
+sub chao { my ($nome, $ini, $fim) = @_; my $w = $fim - $ini; my $c = ($ini + $fim) / 2; return caixa($nome, $c, -7, $w, 14, "chao") . "[node name=\"Frente$nome\" type=\"CSGBox3D\" parent=\"Pista\"]
+position = Vector3($c, -7, 2.03)
+size = Vector3($w, 14, 0.06)
 material = SubResource(\"concreto\")
 
 "; }
@@ -29,6 +29,8 @@ sub eletrico {
 	my ($nome, $ini, $fim) = @_; my $w = $fim - $ini; my $c = ($ini + $fim) / 2;
 	my $s = "[node name=\"$nome\" parent=\"Pista\" instance=ExtResource(\"9_chao_eletrico\")]\nposition = Vector3($c, 0, 0)\n";
 	$s .= "largura = $w\n" if $w != 8;
+	# Concreto embaixo da placa do chão eletrificado, até o fundo dos outros chãos.
+	$s .= "\n[node name=\"Base$nome\" type=\"CSGBox3D\" parent=\"Pista\"]\nposition = Vector3($c, -8, 0)\nsize = Vector3($w, 12, 4.1)\nmaterial = SubResource(\"concreto\")\n";
 	return "$s\n";
 }
 sub instancia { my ($nome, $pai, $ext, $x, $y) = @_; return "[node name=\"$nome\" parent=\"$pai\" instance=ExtResource(\"$ext\")]\nposition = Vector3($x, $y, 0)\n\n"; }

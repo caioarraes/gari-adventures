@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://jogo/gari.gd" id="1_gari"]
+[ext_resource type="PackedScene" path="res://jogo/fase2.tscn" id="90_fase2"]
 [ext_resource type="Script" path="res://jogo/camera.gd" id="2_camera"]
 [ext_resource type="PackedScene" path="res://jogo/notebook.tscn" id="3_notebook"]
 [ext_resource type="Script" path="res://jogo/hud.gd" id="4_hud"]
@@ -257,12 +258,9 @@ rotation = Vector3(-0.9, 0.5, 0)
 light_color = Color(1, 0.93, 0.82, 1)
 shadow_enabled = true
 
-[node name="Gari" type="CharacterBody3D" parent="."]
+[node name="Gari" type="CharacterBody3D" parent="." groups=["gari"]]
 position = Vector3(0, 0.05, 0)
 collision_layer = 2
-collision_mask = 17
-collision_mask = 17
-collision_mask = 17
 collision_mask = 17
 axis_lock_linear_z = true
 script = ExtResource("1_gari")
@@ -336,14 +334,14 @@ size = Vector3(1, 10, 4)
 material = SubResource("parede")
 
 [node name="Chao1" type="CSGBox3D" parent="Pista"]
-position = Vector3(3.5, -1, 0)
+position = Vector3(3.5, -7, 0)
 use_collision = true
-size = Vector3(17, 2, 4)
+size = Vector3(17, 14, 4)
 material = SubResource("chao")
 
 [node name="FrenteChao1" type="CSGBox3D" parent="Pista"]
-position = Vector3(3.5, -1, 2.03)
-size = Vector3(17, 2, 0.06)
+position = Vector3(3.5, -7, 2.03)
+size = Vector3(17, 14, 0.06)
 material = SubResource("concreto")
 
 [node name="Caixa" type="CSGBox3D" parent="Pista"]
@@ -353,14 +351,14 @@ size = Vector3(2, 1.2, 4)
 material = SubResource("plataforma")
 
 [node name="Chao2" type="CSGBox3D" parent="Pista"]
-position = Vector3(19.5, -1, 0)
+position = Vector3(19.5, -7, 0)
 use_collision = true
-size = Vector3(9, 2, 4)
+size = Vector3(9, 14, 4)
 material = SubResource("chao")
 
 [node name="FrenteChao2" type="CSGBox3D" parent="Pista"]
-position = Vector3(19.5, -1, 2.03)
-size = Vector3(9, 2, 0.06)
+position = Vector3(19.5, -7, 2.03)
+size = Vector3(9, 14, 0.06)
 material = SubResource("concreto")
 
 [node name="Plataforma1" type="CSGBox3D" parent="Pista"]
@@ -376,29 +374,34 @@ size = Vector3(3, 0.6, 4)
 material = SubResource("plataforma")
 
 [node name="Chao3" type="CSGBox3D" parent="Pista"]
-position = Vector3(40, -1, 0)
+position = Vector3(40, -7, 0)
 use_collision = true
-size = Vector3(8, 2, 4)
+size = Vector3(8, 14, 4)
 material = SubResource("chao")
 
 [node name="FrenteChao3" type="CSGBox3D" parent="Pista"]
-position = Vector3(40, -1, 2.03)
-size = Vector3(8, 2, 0.06)
+position = Vector3(40, -7, 2.03)
+size = Vector3(8, 14, 0.06)
 material = SubResource("concreto")
 
 [node name="ChaoEletricoPequeno" parent="Pista" instance=ExtResource("9_chao_eletrico")]
 position = Vector3(45.25, 0, 0)
 largura = 2.5
 
+[node name="BaseChaoEletricoPequeno" type="CSGBox3D" parent="Pista"]
+position = Vector3(45.25, -8, 0)
+size = Vector3(2.5, 12, 4.1)
+material = SubResource("concreto")
+
 [node name="Chao3b" type="CSGBox3D" parent="Pista"]
-position = Vector3(76.25, -1, 0)
+position = Vector3(76.25, -7, 0)
 use_collision = true
-size = Vector3(59.5, 2, 4)
+size = Vector3(59.5, 14, 4)
 material = SubResource("chao")
 
 [node name="FrenteChao3b" type="CSGBox3D" parent="Pista"]
-position = Vector3(76.25, -1, 2.03)
-size = Vector3(59.5, 2, 0.06)
+position = Vector3(76.25, -7, 2.03)
+size = Vector3(59.5, 14, 0.06)
 material = SubResource("concreto")
 
 [node name="Caixa2" type="CSGBox3D" parent="Pista"]
@@ -438,14 +441,14 @@ size = Vector3(3, 0.6, 4)
 material = SubResource("plataforma")
 
 [node name="Chao5" type="CSGBox3D" parent="Pista"]
-position = Vector3(131, -1, 0)
+position = Vector3(131, -7, 0)
 use_collision = true
-size = Vector3(26, 2, 4)
+size = Vector3(26, 14, 4)
 material = SubResource("chao")
 
 [node name="FrenteChao5" type="CSGBox3D" parent="Pista"]
-position = Vector3(131, -1, 2.03)
-size = Vector3(26, 2, 0.06)
+position = Vector3(131, -7, 2.03)
+size = Vector3(26, 14, 0.06)
 material = SubResource("concreto")
 
 [node name="Cerca" type="CSGBox3D" parent="Pista"]
@@ -465,19 +468,29 @@ texture = ExtResource("19_cerca")
 position = Vector3(145.25, 0, 0)
 largura = 2.5
 
+[node name="BaseChaoEletricoMedio" type="CSGBox3D" parent="Pista"]
+position = Vector3(145.25, -8, 0)
+size = Vector3(2.5, 12, 4.1)
+material = SubResource("concreto")
+
 [node name="Chao6" type="CSGBox3D" parent="Pista"]
-position = Vector3(152.25, -1, 0)
+position = Vector3(152.25, -7, 0)
 use_collision = true
-size = Vector3(11.5, 2, 4)
+size = Vector3(11.5, 14, 4)
 material = SubResource("chao")
 
 [node name="FrenteChao6" type="CSGBox3D" parent="Pista"]
-position = Vector3(152.25, -1, 2.03)
-size = Vector3(11.5, 2, 0.06)
+position = Vector3(152.25, -7, 2.03)
+size = Vector3(11.5, 14, 0.06)
 material = SubResource("concreto")
 
 [node name="ChaoEletrico" parent="Pista" instance=ExtResource("9_chao_eletrico")]
 position = Vector3(162, 0, 0)
+
+[node name="BaseChaoEletrico" type="CSGBox3D" parent="Pista"]
+position = Vector3(162, -8, 0)
+size = Vector3(8, 12, 4.1)
+material = SubResource("concreto")
 
 [node name="Gerador" parent="Pista" instance=ExtResource("10_gerador")]
 position = Vector3(166.7, 0, 0)
@@ -490,14 +503,14 @@ material = SubResource("portao")
 script = ExtResource("11_portao")
 
 [node name="Chao4" type="CSGBox3D" parent="Pista"]
-position = Vector3(169, -1, 0)
+position = Vector3(169, -7, 0)
 use_collision = true
-size = Vector3(6, 2, 4)
+size = Vector3(6, 14, 4)
 material = SubResource("chao")
 
 [node name="FrenteChao4" type="CSGBox3D" parent="Pista"]
-position = Vector3(169, -1, 2.03)
-size = Vector3(6, 2, 0.06)
+position = Vector3(169, -7, 2.03)
+size = Vector3(6, 14, 0.06)
 material = SubResource("concreto")
 
 [node name="ParedeFinal" type="CSGBox3D" parent="Pista"]
@@ -660,7 +673,7 @@ text = "Gerador: traga a corrente do chão"
 font_size = 40
 outline_size = 14
 
-[node name="Sons" type="Node" parent="."]
+[node name="Sons" type="Node" parent="." groups=["sons"]]
 process_mode = 3
 
 [node name="Pulo" type="AudioStreamPlayer" parent="Sons"]
@@ -896,529 +909,542 @@ horizontal_alignment = 1
 
 [node name="Cutscene" parent="." instance=ExtResource("12_cutscene")]
 
+[node name="Fase2" parent="." instance=ExtResource("90_fase2")]
+position = Vector3(320, 0, 0)
+
 [node name="Fundo" type="Node3D" parent="."]
 
 [node name="Caixa1" type="CSGBox3D" parent="Fundo"]
-position = Vector3(85, -0.15, -4.5)
-size = Vector3(200, 0.3, 5)
+position = Vector3(90, -0.15, -4.5)
+size = Vector3(250, 0.3, 5)
 material = SubResource("rua")
 
 [node name="Caixa2" type="CSGBox3D" parent="Fundo"]
-position = Vector3(85, 0, -7.75)
-size = Vector3(200, 0.3, 1.5)
+position = Vector3(90, 0, -7.75)
+size = Vector3(250, 0.3, 1.5)
 material = SubResource("chao")
 
 [node name="Caixa3" type="CSGBox3D" parent="Fundo"]
+position = Vector3(90, -8, -4.5)
+size = Vector3(250, 15.4, 4.9)
+material = SubResource("concreto")
+
+[node name="Caixa4" type="CSGBox3D" parent="Fundo"]
+position = Vector3(90, -17, 0)
+size = Vector3(250, 6, 4)
+material = SubResource("concreto")
+
+[node name="Caixa5" type="CSGBox3D" parent="Fundo"]
 position = Vector3(-8.5, 1.75, -10.5)
 size = Vector3(6.9, 3.5, 5)
 material = SubResource("loja_a")
 
-[node name="Caixa4" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa6" type="CSGBox3D" parent="Fundo"]
 position = Vector3(-8.5, 5.75, -10.5)
 size = Vector3(6.9, 4.5, 5)
 material = SubResource("andar_b")
 
-[node name="Objeto5" type="Sprite3D" parent="Fundo"]
+[node name="Objeto7" type="Sprite3D" parent="Fundo"]
 position = Vector3(-10.25, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa6" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa8" type="CSGBox3D" parent="Fundo"]
 position = Vector3(-1, 1.75, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("loja_b")
 
-[node name="Caixa7" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa9" type="CSGBox3D" parent="Fundo"]
 position = Vector3(-1, 5.25, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("andar_c")
 
-[node name="Objeto8" type="Sprite3D" parent="Fundo"]
+[node name="Objeto10" type="Sprite3D" parent="Fundo"]
 position = Vector3(-3, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa9" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa11" type="CSGBox3D" parent="Fundo"]
 position = Vector3(6.5, 1.75, -10.5)
 size = Vector3(6.9, 3.5, 5)
 material = SubResource("loja_c")
 
-[node name="Caixa10" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa12" type="CSGBox3D" parent="Fundo"]
 position = Vector3(6.5, 8, -10.5)
 size = Vector3(6.9, 9, 5)
 material = SubResource("andar_a")
 
-[node name="Objeto11" type="Sprite3D" parent="Fundo"]
+[node name="Objeto13" type="Sprite3D" parent="Fundo"]
 position = Vector3(4.75, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa12" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa14" type="CSGBox3D" parent="Fundo"]
 position = Vector3(12.5, 1.75, -10.5)
 size = Vector3(4.9, 3.5, 5)
 material = SubResource("loja_a")
 
-[node name="Caixa13" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa15" type="CSGBox3D" parent="Fundo"]
 position = Vector3(12.5, 6.5, -10.5)
 size = Vector3(4.9, 6, 5)
 material = SubResource("andar_b")
 
-[node name="Objeto14" type="Sprite3D" parent="Fundo"]
+[node name="Objeto16" type="Sprite3D" parent="Fundo"]
 position = Vector3(11.25, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa15" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa17" type="CSGBox3D" parent="Fundo"]
 position = Vector3(18, 1.75, -10.5)
 size = Vector3(5.9, 3.5, 5)
 material = SubResource("loja_b")
 
-[node name="Caixa16" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa18" type="CSGBox3D" parent="Fundo"]
 position = Vector3(18, 8, -10.5)
 size = Vector3(5.9, 9, 5)
 material = SubResource("andar_c")
 
-[node name="Objeto17" type="Sprite3D" parent="Fundo"]
+[node name="Objeto19" type="Sprite3D" parent="Fundo"]
 position = Vector3(16.5, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa18" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa20" type="CSGBox3D" parent="Fundo"]
 position = Vector3(25, 1.75, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("loja_c")
 
-[node name="Caixa19" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa21" type="CSGBox3D" parent="Fundo"]
 position = Vector3(25, 6.5, -10.5)
 size = Vector3(7.9, 6, 5)
 material = SubResource("andar_a")
 
-[node name="Objeto20" type="Sprite3D" parent="Fundo"]
+[node name="Objeto22" type="Sprite3D" parent="Fundo"]
 position = Vector3(23, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa21" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa23" type="CSGBox3D" parent="Fundo"]
 position = Vector3(32.5, 1.75, -10.5)
 size = Vector3(6.9, 3.5, 5)
 material = SubResource("loja_a")
 
-[node name="Caixa22" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa24" type="CSGBox3D" parent="Fundo"]
 position = Vector3(32.5, 5.75, -10.5)
 size = Vector3(6.9, 4.5, 5)
 material = SubResource("andar_b")
 
-[node name="Objeto23" type="Sprite3D" parent="Fundo"]
+[node name="Objeto25" type="Sprite3D" parent="Fundo"]
 position = Vector3(30.75, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa24" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa26" type="CSGBox3D" parent="Fundo"]
 position = Vector3(38.5, 1.75, -10.5)
 size = Vector3(4.9, 3.5, 5)
 material = SubResource("loja_b")
 
-[node name="Caixa25" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa27" type="CSGBox3D" parent="Fundo"]
 position = Vector3(38.5, 7.25, -10.5)
 size = Vector3(4.9, 7.5, 5)
 material = SubResource("andar_c")
 
-[node name="Objeto26" type="Sprite3D" parent="Fundo"]
+[node name="Objeto28" type="Sprite3D" parent="Fundo"]
 position = Vector3(37.25, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa27" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa29" type="CSGBox3D" parent="Fundo"]
 position = Vector3(44.5, 1.75, -10.5)
 size = Vector3(6.9, 3.5, 5)
 material = SubResource("loja_c")
 
-[node name="Caixa28" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa30" type="CSGBox3D" parent="Fundo"]
 position = Vector3(44.5, 7.25, -10.5)
 size = Vector3(6.9, 7.5, 5)
 material = SubResource("andar_a")
 
-[node name="Objeto29" type="Sprite3D" parent="Fundo"]
+[node name="Objeto31" type="Sprite3D" parent="Fundo"]
 position = Vector3(42.75, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa30" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa32" type="CSGBox3D" parent="Fundo"]
 position = Vector3(50.5, 1.75, -10.5)
 size = Vector3(4.9, 3.5, 5)
 material = SubResource("loja_a")
 
-[node name="Caixa31" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa33" type="CSGBox3D" parent="Fundo"]
 position = Vector3(50.5, 5.75, -10.5)
 size = Vector3(4.9, 4.5, 5)
 material = SubResource("andar_b")
 
-[node name="Objeto32" type="Sprite3D" parent="Fundo"]
+[node name="Objeto34" type="Sprite3D" parent="Fundo"]
 position = Vector3(49.25, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa33" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa35" type="CSGBox3D" parent="Fundo"]
 position = Vector3(56, 1.75, -10.5)
 size = Vector3(5.9, 3.5, 5)
 material = SubResource("loja_b")
 
-[node name="Caixa34" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa36" type="CSGBox3D" parent="Fundo"]
 position = Vector3(56, 7.25, -10.5)
 size = Vector3(5.9, 7.5, 5)
 material = SubResource("andar_c")
 
-[node name="Objeto35" type="Sprite3D" parent="Fundo"]
+[node name="Objeto37" type="Sprite3D" parent="Fundo"]
 position = Vector3(54.5, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa36" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa38" type="CSGBox3D" parent="Fundo"]
 position = Vector3(63, 1.75, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("loja_c")
 
-[node name="Caixa37" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa39" type="CSGBox3D" parent="Fundo"]
 position = Vector3(63, 5.75, -10.5)
 size = Vector3(7.9, 4.5, 5)
 material = SubResource("andar_a")
 
-[node name="Objeto38" type="Sprite3D" parent="Fundo"]
+[node name="Objeto40" type="Sprite3D" parent="Fundo"]
 position = Vector3(61, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa39" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa41" type="CSGBox3D" parent="Fundo"]
 position = Vector3(70, 1.75, -10.5)
 size = Vector3(5.9, 3.5, 5)
 material = SubResource("loja_a")
 
-[node name="Caixa40" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa42" type="CSGBox3D" parent="Fundo"]
 position = Vector3(70, 8, -10.5)
 size = Vector3(5.9, 9, 5)
 material = SubResource("andar_b")
 
-[node name="Objeto41" type="Sprite3D" parent="Fundo"]
+[node name="Objeto43" type="Sprite3D" parent="Fundo"]
 position = Vector3(68.5, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa42" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa44" type="CSGBox3D" parent="Fundo"]
 position = Vector3(77, 1.75, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("loja_b")
 
-[node name="Caixa43" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa45" type="CSGBox3D" parent="Fundo"]
 position = Vector3(77, 5.75, -10.5)
 size = Vector3(7.9, 4.5, 5)
 material = SubResource("andar_c")
 
-[node name="Objeto44" type="Sprite3D" parent="Fundo"]
+[node name="Objeto46" type="Sprite3D" parent="Fundo"]
 position = Vector3(75, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa45" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa47" type="CSGBox3D" parent="Fundo"]
 position = Vector3(85, 1.75, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("loja_c")
 
-[node name="Caixa46" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa48" type="CSGBox3D" parent="Fundo"]
 position = Vector3(85, 6.5, -10.5)
 size = Vector3(7.9, 6, 5)
 material = SubResource("andar_a")
 
-[node name="Objeto47" type="Sprite3D" parent="Fundo"]
+[node name="Objeto49" type="Sprite3D" parent="Fundo"]
 position = Vector3(83, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa48" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa50" type="CSGBox3D" parent="Fundo"]
 position = Vector3(93, 1.75, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("loja_a")
 
-[node name="Caixa49" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa51" type="CSGBox3D" parent="Fundo"]
 position = Vector3(93, 5.75, -10.5)
 size = Vector3(7.9, 4.5, 5)
 material = SubResource("andar_b")
 
-[node name="Objeto50" type="Sprite3D" parent="Fundo"]
+[node name="Objeto52" type="Sprite3D" parent="Fundo"]
 position = Vector3(91, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa51" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa53" type="CSGBox3D" parent="Fundo"]
 position = Vector3(100.5, 1.75, -10.5)
 size = Vector3(6.9, 3.5, 5)
 material = SubResource("loja_b")
 
-[node name="Caixa52" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa54" type="CSGBox3D" parent="Fundo"]
 position = Vector3(100.5, 6.5, -10.5)
 size = Vector3(6.9, 6, 5)
 material = SubResource("andar_c")
 
-[node name="Objeto53" type="Sprite3D" parent="Fundo"]
+[node name="Objeto55" type="Sprite3D" parent="Fundo"]
 position = Vector3(98.75, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa54" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa56" type="CSGBox3D" parent="Fundo"]
 position = Vector3(106.5, 1.75, -10.5)
 size = Vector3(4.9, 3.5, 5)
 material = SubResource("loja_c")
 
-[node name="Caixa55" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa57" type="CSGBox3D" parent="Fundo"]
 position = Vector3(106.5, 7.25, -10.5)
 size = Vector3(4.9, 7.5, 5)
 material = SubResource("andar_a")
 
-[node name="Objeto56" type="Sprite3D" parent="Fundo"]
+[node name="Objeto58" type="Sprite3D" parent="Fundo"]
 position = Vector3(105.25, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa57" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa59" type="CSGBox3D" parent="Fundo"]
 position = Vector3(112, 1.75, -10.5)
 size = Vector3(5.9, 3.5, 5)
 material = SubResource("loja_a")
 
-[node name="Caixa58" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa60" type="CSGBox3D" parent="Fundo"]
 position = Vector3(112, 5.25, -10.5)
 size = Vector3(5.9, 3.5, 5)
 material = SubResource("andar_b")
 
-[node name="Objeto59" type="Sprite3D" parent="Fundo"]
+[node name="Objeto61" type="Sprite3D" parent="Fundo"]
 position = Vector3(110.5, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa60" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa62" type="CSGBox3D" parent="Fundo"]
 position = Vector3(119, 1.75, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("loja_b")
 
-[node name="Caixa61" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa63" type="CSGBox3D" parent="Fundo"]
 position = Vector3(119, 7.25, -10.5)
 size = Vector3(7.9, 7.5, 5)
 material = SubResource("andar_c")
 
-[node name="Objeto62" type="Sprite3D" parent="Fundo"]
+[node name="Objeto64" type="Sprite3D" parent="Fundo"]
 position = Vector3(117, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa63" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa65" type="CSGBox3D" parent="Fundo"]
 position = Vector3(125.5, 1.75, -10.5)
 size = Vector3(4.9, 3.5, 5)
 material = SubResource("loja_c")
 
-[node name="Caixa64" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa66" type="CSGBox3D" parent="Fundo"]
 position = Vector3(125.5, 8, -10.5)
 size = Vector3(4.9, 9, 5)
 material = SubResource("andar_a")
 
-[node name="Objeto65" type="Sprite3D" parent="Fundo"]
+[node name="Objeto67" type="Sprite3D" parent="Fundo"]
 position = Vector3(124.25, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa66" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa68" type="CSGBox3D" parent="Fundo"]
 position = Vector3(132, 1.75, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("loja_a")
 
-[node name="Caixa67" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa69" type="CSGBox3D" parent="Fundo"]
 position = Vector3(132, 5.25, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("andar_b")
 
-[node name="Objeto68" type="Sprite3D" parent="Fundo"]
+[node name="Objeto70" type="Sprite3D" parent="Fundo"]
 position = Vector3(130, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa69" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa71" type="CSGBox3D" parent="Fundo"]
 position = Vector3(138.5, 1.75, -10.5)
 size = Vector3(4.9, 3.5, 5)
 material = SubResource("loja_b")
 
-[node name="Caixa70" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa72" type="CSGBox3D" parent="Fundo"]
 position = Vector3(138.5, 6.5, -10.5)
 size = Vector3(4.9, 6, 5)
 material = SubResource("andar_c")
 
-[node name="Objeto71" type="Sprite3D" parent="Fundo"]
+[node name="Objeto73" type="Sprite3D" parent="Fundo"]
 position = Vector3(137.25, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa72" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa74" type="CSGBox3D" parent="Fundo"]
 position = Vector3(144, 1.75, -10.5)
 size = Vector3(5.9, 3.5, 5)
 material = SubResource("loja_c")
 
-[node name="Caixa73" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa75" type="CSGBox3D" parent="Fundo"]
 position = Vector3(144, 8, -10.5)
 size = Vector3(5.9, 9, 5)
 material = SubResource("andar_a")
 
-[node name="Objeto74" type="Sprite3D" parent="Fundo"]
+[node name="Objeto76" type="Sprite3D" parent="Fundo"]
 position = Vector3(142.5, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa75" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa77" type="CSGBox3D" parent="Fundo"]
 position = Vector3(151, 1.75, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("loja_a")
 
-[node name="Caixa76" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa78" type="CSGBox3D" parent="Fundo"]
 position = Vector3(151, 5.25, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("andar_b")
 
-[node name="Objeto77" type="Sprite3D" parent="Fundo"]
+[node name="Objeto79" type="Sprite3D" parent="Fundo"]
 position = Vector3(149, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa78" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa80" type="CSGBox3D" parent="Fundo"]
 position = Vector3(158, 1.75, -10.5)
 size = Vector3(5.9, 3.5, 5)
 material = SubResource("loja_b")
 
-[node name="Caixa79" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa81" type="CSGBox3D" parent="Fundo"]
 position = Vector3(158, 5.25, -10.5)
 size = Vector3(5.9, 3.5, 5)
 material = SubResource("andar_c")
 
-[node name="Objeto80" type="Sprite3D" parent="Fundo"]
+[node name="Objeto82" type="Sprite3D" parent="Fundo"]
 position = Vector3(156.5, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa81" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa83" type="CSGBox3D" parent="Fundo"]
 position = Vector3(165, 1.75, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("loja_c")
 
-[node name="Caixa82" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa84" type="CSGBox3D" parent="Fundo"]
 position = Vector3(165, 7.25, -10.5)
 size = Vector3(7.9, 7.5, 5)
 material = SubResource("andar_a")
 
-[node name="Objeto83" type="Sprite3D" parent="Fundo"]
+[node name="Objeto85" type="Sprite3D" parent="Fundo"]
 position = Vector3(163, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa84" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa86" type="CSGBox3D" parent="Fundo"]
 position = Vector3(173, 1.75, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("loja_a")
 
-[node name="Caixa85" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa87" type="CSGBox3D" parent="Fundo"]
 position = Vector3(173, 5.25, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("andar_b")
 
-[node name="Objeto86" type="Sprite3D" parent="Fundo"]
+[node name="Objeto88" type="Sprite3D" parent="Fundo"]
 position = Vector3(171, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa87" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa89" type="CSGBox3D" parent="Fundo"]
 position = Vector3(180.5, 1.75, -10.5)
 size = Vector3(6.9, 3.5, 5)
 material = SubResource("loja_b")
 
-[node name="Caixa88" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa90" type="CSGBox3D" parent="Fundo"]
 position = Vector3(180.5, 8, -10.5)
 size = Vector3(6.9, 9, 5)
 material = SubResource("andar_c")
 
-[node name="Objeto89" type="Sprite3D" parent="Fundo"]
+[node name="Objeto91" type="Sprite3D" parent="Fundo"]
 position = Vector3(178.75, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa90" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa92" type="CSGBox3D" parent="Fundo"]
 position = Vector3(187, 1.75, -10.5)
 size = Vector3(5.9, 3.5, 5)
 material = SubResource("loja_c")
 
-[node name="Caixa91" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa93" type="CSGBox3D" parent="Fundo"]
 position = Vector3(187, 7.25, -10.5)
 size = Vector3(5.9, 7.5, 5)
 material = SubResource("andar_a")
 
-[node name="Objeto92" type="Sprite3D" parent="Fundo"]
+[node name="Objeto94" type="Sprite3D" parent="Fundo"]
 position = Vector3(185.5, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Letreiro93" type="Label3D" parent="Fundo"]
+[node name="Letreiro95" type="Label3D" parent="Fundo"]
 position = Vector3(8.5, 5, -7.9)
 pixel_size = 0.01
 modulate = Color(1, 0.95, 0.75, 1)
@@ -1426,7 +1452,7 @@ text = "ASSISTÊNCIA TÉCNICA"
 font_size = 64
 outline_size = 16
 
-[node name="Letreiro94" type="Label3D" parent="Fundo"]
+[node name="Letreiro96" type="Label3D" parent="Fundo"]
 position = Vector3(8.5, 4.45, -7.9)
 pixel_size = 0.01
 modulate = Color(0.75, 0.9, 1, 1)
@@ -1434,49 +1460,49 @@ text = "CONSERTO DE NOTEBOOK"
 font_size = 40
 outline_size = 16
 
-[node name="Objeto95" type="Sprite3D" parent="Fundo"]
+[node name="Objeto97" type="Sprite3D" parent="Fundo"]
 position = Vector3(9.5, 1.12, -6.8)
 pixel_size = 0.06
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("72_banca")
 
-[node name="Objeto96" type="Sprite3D" parent="Fundo"]
+[node name="Objeto98" type="Sprite3D" parent="Fundo"]
 position = Vector3(23, 1.12, -6.9)
 pixel_size = 0.06
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("73_orelhao")
 
-[node name="Objeto97" type="Sprite3D" parent="Fundo"]
+[node name="Objeto99" type="Sprite3D" parent="Fundo"]
 position = Vector3(30, 2.08, -6.6)
 pixel_size = 0.09
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("79_arvore")
 
-[node name="Objeto98" type="Sprite3D" parent="Fundo"]
+[node name="Objeto100" type="Sprite3D" parent="Fundo"]
 position = Vector3(-2.5, 0.53, -1.6)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("21_lixeira")
 
-[node name="Objeto99" type="Sprite3D" parent="Fundo"]
+[node name="Objeto101" type="Sprite3D" parent="Fundo"]
 position = Vector3(-1, 1.855, -1.8)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("23_poste")
 
-[node name="Objeto100" type="Sprite3D" parent="Fundo"]
+[node name="Objeto102" type="Sprite3D" parent="Fundo"]
 position = Vector3(20, 1.855, -1.8)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("23_poste")
 
-[node name="Letreiro101" type="Label3D" parent="Fundo"]
+[node name="Letreiro103" type="Label3D" parent="Fundo"]
 position = Vector3(17, 4.6, -7.9)
 pixel_size = 0.01
 modulate = Color(1, 0.85, 0.4, 1)
@@ -1484,42 +1510,42 @@ text = "BAR"
 font_size = 64
 outline_size = 16
 
-[node name="Objeto102" type="Sprite3D" parent="Fundo"]
+[node name="Objeto104" type="Sprite3D" parent="Fundo"]
 position = Vector3(37.4, 0.318, -1.7)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_saco")
 
-[node name="Objeto103" type="Sprite3D" parent="Fundo"]
+[node name="Objeto105" type="Sprite3D" parent="Fundo"]
 position = Vector3(38.2, 0.318, -1.7)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_saco")
 
-[node name="Objeto104" type="Sprite3D" parent="Fundo"]
+[node name="Objeto106" type="Sprite3D" parent="Fundo"]
 position = Vector3(48, 0.318, -1.7)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_saco")
 
-[node name="Objeto105" type="Sprite3D" parent="Fundo"]
+[node name="Objeto107" type="Sprite3D" parent="Fundo"]
 position = Vector3(48.7, 0.318, -1.7)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_saco")
 
-[node name="Objeto106" type="Sprite3D" parent="Fundo"]
+[node name="Objeto108" type="Sprite3D" parent="Fundo"]
 position = Vector3(55.3, 0.318, -1.7)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_saco")
 
-[node name="Letreiro107" type="Label3D" parent="Fundo"]
+[node name="Letreiro109" type="Label3D" parent="Fundo"]
 position = Vector3(50, 2.9, -7.9)
 pixel_size = 0.01
 modulate = Color(1, 0.6, 0.5, 1)
@@ -1527,140 +1553,140 @@ text = "PROIBIDO JOGAR LIXO"
 font_size = 44
 outline_size = 16
 
-[node name="Objeto108" type="Sprite3D" parent="Fundo"]
+[node name="Objeto110" type="Sprite3D" parent="Fundo"]
 position = Vector3(36.6, 0.53, -1.6)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("21_lixeira")
 
-[node name="Objeto109" type="Sprite3D" parent="Fundo"]
+[node name="Objeto111" type="Sprite3D" parent="Fundo"]
 position = Vector3(86.5, 0.9, -1.8)
 pixel_size = 0.06
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("75_sucata")
 
-[node name="Objeto110" type="Sprite3D" parent="Fundo"]
+[node name="Objeto112" type="Sprite3D" parent="Fundo"]
 position = Vector3(92.2, 0.53, -1.7)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("76_bobina")
 
-[node name="Objeto111" type="Sprite3D" parent="Fundo"]
+[node name="Objeto113" type="Sprite3D" parent="Fundo"]
 position = Vector3(105.4, 0.371, -1.5)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("74_cone")
 
-[node name="Objeto112" type="Sprite3D" parent="Fundo"]
+[node name="Objeto114" type="Sprite3D" parent="Fundo"]
 position = Vector3(105.9, 0.371, -1.5)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("74_cone")
 
-[node name="Objeto113" type="Sprite3D" parent="Fundo"]
+[node name="Objeto115" type="Sprite3D" parent="Fundo"]
 position = Vector3(118.5, 0.371, -1.5)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("74_cone")
 
-[node name="Objeto114" type="Sprite3D" parent="Fundo"]
+[node name="Objeto116" type="Sprite3D" parent="Fundo"]
 position = Vector3(119, 0.371, -1.5)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("74_cone")
 
-[node name="Objeto115" type="Sprite3D" parent="Fundo"]
+[node name="Objeto117" type="Sprite3D" parent="Fundo"]
 position = Vector3(120, 2.1, -2.6)
 pixel_size = 0.06
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("23_poste")
 
-[node name="Objeto116" type="Sprite3D" parent="Fundo"]
+[node name="Objeto118" type="Sprite3D" parent="Fundo"]
 position = Vector3(128, 2.1, -2.6)
 pixel_size = 0.06
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("23_poste")
 
-[node name="Objeto117" type="Sprite3D" parent="Fundo"]
+[node name="Objeto119" type="Sprite3D" parent="Fundo"]
 position = Vector3(136, 2.1, -2.6)
 pixel_size = 0.06
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("23_poste")
 
-[node name="Objeto118" type="Sprite3D" parent="Fundo"]
+[node name="Objeto120" type="Sprite3D" parent="Fundo"]
 position = Vector3(144, 2.1, -2.6)
 pixel_size = 0.06
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("23_poste")
 
-[node name="Objeto119" type="Sprite3D" parent="Fundo"]
+[node name="Objeto121" type="Sprite3D" parent="Fundo"]
 position = Vector3(152, 2.1, -2.6)
 pixel_size = 0.06
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("23_poste")
 
-[node name="Objeto120" type="Sprite3D" parent="Fundo"]
+[node name="Objeto122" type="Sprite3D" parent="Fundo"]
 position = Vector3(160, 2.1, -2.6)
 pixel_size = 0.06
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("23_poste")
 
-[node name="Objeto121" type="Sprite3D" parent="Fundo"]
+[node name="Objeto123" type="Sprite3D" parent="Fundo"]
 position = Vector3(124, 3.45, -2.65)
 pixel_size = 0.03125
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("78_fiacao")
 
-[node name="Objeto122" type="Sprite3D" parent="Fundo"]
+[node name="Objeto124" type="Sprite3D" parent="Fundo"]
 position = Vector3(132, 3.45, -2.65)
 pixel_size = 0.03125
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("78_fiacao")
 
-[node name="Objeto123" type="Sprite3D" parent="Fundo"]
+[node name="Objeto125" type="Sprite3D" parent="Fundo"]
 position = Vector3(140, 3.45, -2.65)
 pixel_size = 0.03125
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("78_fiacao")
 
-[node name="Objeto124" type="Sprite3D" parent="Fundo"]
+[node name="Objeto126" type="Sprite3D" parent="Fundo"]
 position = Vector3(148, 3.45, -2.65)
 pixel_size = 0.03125
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("78_fiacao")
 
-[node name="Objeto125" type="Sprite3D" parent="Fundo"]
+[node name="Objeto127" type="Sprite3D" parent="Fundo"]
 position = Vector3(156, 3.45, -2.65)
 pixel_size = 0.03125
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("78_fiacao")
 
-[node name="Objeto126" type="Sprite3D" parent="Fundo"]
+[node name="Objeto128" type="Sprite3D" parent="Fundo"]
 position = Vector3(146.8, 0.53, -1.7)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("76_bobina")
 
-[node name="Letreiro127" type="Label3D" parent="Fundo"]
+[node name="Letreiro129" type="Label3D" parent="Fundo"]
 position = Vector3(169, 5.6, -7.6)
 pixel_size = 0.01
 modulate = Color(0.6, 1, 0.65, 1)
@@ -1668,42 +1694,42 @@ text = "COOPERATIVA DE RECICLAGEM"
 font_size = 64
 outline_size = 16
 
-[node name="Objeto128" type="Sprite3D" parent="Fundo"]
+[node name="Objeto130" type="Sprite3D" parent="Fundo"]
 position = Vector3(161.5, 0.82, -6.7)
 pixel_size = 0.06
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("77_bag")
 
-[node name="Objeto129" type="Sprite3D" parent="Fundo"]
+[node name="Objeto131" type="Sprite3D" parent="Fundo"]
 position = Vector3(163, 0.82, -6.7)
 pixel_size = 0.06
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("77_bag")
 
-[node name="Objeto130" type="Sprite3D" parent="Fundo"]
+[node name="Objeto132" type="Sprite3D" parent="Fundo"]
 position = Vector3(170, 0.82, -6.7)
 pixel_size = 0.06
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("77_bag")
 
-[node name="Objeto131" type="Sprite3D" parent="Fundo"]
+[node name="Objeto133" type="Sprite3D" parent="Fundo"]
 position = Vector3(171.4, 0.82, -6.7)
 pixel_size = 0.06
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("77_bag")
 
-[node name="Objeto132" type="Sprite3D" parent="Fundo"]
+[node name="Objeto134" type="Sprite3D" parent="Fundo"]
 position = Vector3(169, 0.82, -1.9)
 pixel_size = 0.06
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("77_bag")
 
-[node name="Objeto133" type="Sprite3D" parent="Fundo"]
+[node name="Objeto135" type="Sprite3D" parent="Fundo"]
 position = Vector3(30, 17, -60)
 pixel_size = 0.6
 alpha_cut = 1
@@ -1711,7 +1737,7 @@ texture_filter = 0
 texture = ExtResource("80_morro")
 modulate = Color(0.85, 0.88, 0.95, 1)
 
-[node name="Objeto134" type="Sprite3D" parent="Fundo"]
+[node name="Objeto136" type="Sprite3D" parent="Fundo"]
 position = Vector3(135, 19.25, -65)
 pixel_size = 0.65
 alpha_cut = 1
@@ -1719,118 +1745,272 @@ texture_filter = 0
 texture = ExtResource("80_morro")
 modulate = Color(0.82, 0.86, 0.94, 1)
 
-[node name="Caixa135" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa137" type="CSGBox3D" parent="Fundo"]
 position = Vector3(-24, 9.5, -34)
 size = Vector3(12, 19, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa136" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa138" type="CSGBox3D" parent="Fundo"]
 position = Vector3(-11.5, 7.5, -34)
 size = Vector3(11, 15, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa137" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa139" type="CSGBox3D" parent="Fundo"]
 position = Vector3(-1, 9.5, -34)
 size = Vector3(6, 19, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa138" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa140" type="CSGBox3D" parent="Fundo"]
 position = Vector3(10, 9, -34)
 size = Vector3(12, 18, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa139" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa141" type="CSGBox3D" parent="Fundo"]
 position = Vector3(22, 7.5, -34)
 size = Vector3(10, 15, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa140" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa142" type="CSGBox3D" parent="Fundo"]
 position = Vector3(33, 6.5, -34)
 size = Vector3(6, 13, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa141" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa143" type="CSGBox3D" parent="Fundo"]
 position = Vector3(41.5, 4, -34)
 size = Vector3(7, 8, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa142" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa144" type="CSGBox3D" parent="Fundo"]
 position = Vector3(52, 11, -34)
 size = Vector3(10, 22, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa143" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa145" type="CSGBox3D" parent="Fundo"]
 position = Vector3(65, 4.5, -34)
 size = Vector3(10, 9, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa144" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa146" type="CSGBox3D" parent="Fundo"]
 position = Vector3(76.5, 4, -34)
 size = Vector3(9, 8, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa145" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa147" type="CSGBox3D" parent="Fundo"]
 position = Vector3(85, 6.5, -34)
 size = Vector3(6, 13, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa146" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa148" type="CSGBox3D" parent="Fundo"]
 position = Vector3(95, 7, -34)
 size = Vector3(8, 14, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa147" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa149" type="CSGBox3D" parent="Fundo"]
 position = Vector3(107.5, 9.5, -34)
 size = Vector3(11, 19, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa148" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa150" type="CSGBox3D" parent="Fundo"]
 position = Vector3(122, 5, -34)
 size = Vector3(12, 10, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa149" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa151" type="CSGBox3D" parent="Fundo"]
 position = Vector3(134, 11.5, -34)
 size = Vector3(10, 23, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa150" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa152" type="CSGBox3D" parent="Fundo"]
 position = Vector3(144.5, 10.5, -34)
 size = Vector3(9, 21, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa151" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa153" type="CSGBox3D" parent="Fundo"]
 position = Vector3(155.5, 7, -34)
 size = Vector3(11, 14, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa152" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa154" type="CSGBox3D" parent="Fundo"]
 position = Vector3(167.5, 9, -34)
 size = Vector3(7, 18, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa153" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa155" type="CSGBox3D" parent="Fundo"]
 position = Vector3(180, 5, -34)
 size = Vector3(12, 10, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa154" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa156" type="CSGBox3D" parent="Fundo"]
 position = Vector3(191.5, 11.5, -34)
 size = Vector3(7, 23, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa155" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa157" type="CSGBox3D" parent="Fundo"]
 position = Vector3(201.5, 7.5, -34)
 size = Vector3(11, 15, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa156" type="CSGBox3D" parent="Fundo"]
+[node name="Caixa158" type="CSGBox3D" parent="Fundo"]
 position = Vector3(214.5, 9.5, -34)
 size = Vector3(13, 19, 4)
 material = SubResource("horizonte")
 
+[node name="Caixa159" type="CSGBox3D" parent="Fundo"]
+position = Vector3(-14.5, 1.75, -10.5)
+size = Vector3(4.9, 3.5, 5)
+material = SubResource("loja_a")
+
+[node name="Caixa160" type="CSGBox3D" parent="Fundo"]
+position = Vector3(-14.5, 5.75, -10.5)
+size = Vector3(4.9, 4.5, 5)
+material = SubResource("andar_b")
+
+[node name="Objeto161" type="Sprite3D" parent="Fundo"]
+position = Vector3(-15.75, 3.53, -7.95)
+pixel_size = 0.12
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("71_toldo")
+
+[node name="Caixa162" type="CSGBox3D" parent="Fundo"]
+position = Vector3(-19.5, 1.75, -10.5)
+size = Vector3(4.9, 3.5, 5)
+material = SubResource("loja_b")
+
+[node name="Caixa163" type="CSGBox3D" parent="Fundo"]
+position = Vector3(-19.5, 8, -10.5)
+size = Vector3(4.9, 9, 5)
+material = SubResource("andar_c")
+
+[node name="Objeto164" type="Sprite3D" parent="Fundo"]
+position = Vector3(-20.75, 3.53, -7.95)
+pixel_size = 0.12
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("71_toldo")
+
+[node name="Caixa165" type="CSGBox3D" parent="Fundo"]
+position = Vector3(-24.5, 1.75, -10.5)
+size = Vector3(4.9, 3.5, 5)
+material = SubResource("loja_c")
+
+[node name="Caixa166" type="CSGBox3D" parent="Fundo"]
+position = Vector3(-24.5, 7.25, -10.5)
+size = Vector3(4.9, 7.5, 5)
+material = SubResource("andar_a")
+
+[node name="Objeto167" type="Sprite3D" parent="Fundo"]
+position = Vector3(-25.75, 3.53, -7.95)
+pixel_size = 0.12
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("71_toldo")
+
+[node name="Caixa168" type="CSGBox3D" parent="Fundo"]
+position = Vector3(-30.5, 1.75, -10.5)
+size = Vector3(6.9, 3.5, 5)
+material = SubResource("loja_a")
+
+[node name="Caixa169" type="CSGBox3D" parent="Fundo"]
+position = Vector3(-30.5, 7.25, -10.5)
+size = Vector3(6.9, 7.5, 5)
+material = SubResource("andar_b")
+
+[node name="Objeto170" type="Sprite3D" parent="Fundo"]
+position = Vector3(-32.25, 3.53, -7.95)
+pixel_size = 0.12
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("71_toldo")
+
+[node name="Caixa171" type="CSGBox3D" parent="Fundo"]
+position = Vector3(-37, 1.75, -10.5)
+size = Vector3(5.9, 3.5, 5)
+material = SubResource("loja_b")
+
+[node name="Caixa172" type="CSGBox3D" parent="Fundo"]
+position = Vector3(-37, 6.5, -10.5)
+size = Vector3(5.9, 6, 5)
+material = SubResource("andar_c")
+
+[node name="Objeto173" type="Sprite3D" parent="Fundo"]
+position = Vector3(-38.5, 3.53, -7.95)
+pixel_size = 0.12
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("71_toldo")
+
+[node name="Caixa174" type="CSGBox3D" parent="Fundo"]
+position = Vector3(193, 1.75, -10.5)
+size = Vector3(5.9, 3.5, 5)
+material = SubResource("loja_c")
+
+[node name="Caixa175" type="CSGBox3D" parent="Fundo"]
+position = Vector3(193, 5.25, -10.5)
+size = Vector3(5.9, 3.5, 5)
+material = SubResource("andar_a")
+
+[node name="Objeto176" type="Sprite3D" parent="Fundo"]
+position = Vector3(191.5, 3.53, -7.95)
+pixel_size = 0.12
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("71_toldo")
+
+[node name="Caixa177" type="CSGBox3D" parent="Fundo"]
+position = Vector3(200, 1.75, -10.5)
+size = Vector3(7.9, 3.5, 5)
+material = SubResource("loja_a")
+
+[node name="Caixa178" type="CSGBox3D" parent="Fundo"]
+position = Vector3(200, 6.5, -10.5)
+size = Vector3(7.9, 6, 5)
+material = SubResource("andar_b")
+
+[node name="Objeto179" type="Sprite3D" parent="Fundo"]
+position = Vector3(198, 3.53, -7.95)
+pixel_size = 0.12
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("71_toldo")
+
+[node name="Caixa180" type="CSGBox3D" parent="Fundo"]
+position = Vector3(207.5, 1.75, -10.5)
+size = Vector3(6.9, 3.5, 5)
+material = SubResource("loja_b")
+
+[node name="Caixa181" type="CSGBox3D" parent="Fundo"]
+position = Vector3(207.5, 8, -10.5)
+size = Vector3(6.9, 9, 5)
+material = SubResource("andar_c")
+
+[node name="Objeto182" type="Sprite3D" parent="Fundo"]
+position = Vector3(205.75, 3.53, -7.95)
+pixel_size = 0.12
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("71_toldo")
+
+[node name="Caixa183" type="CSGBox3D" parent="Fundo"]
+position = Vector3(215, 1.75, -10.5)
+size = Vector3(7.9, 3.5, 5)
+material = SubResource("loja_c")
+
+[node name="Caixa184" type="CSGBox3D" parent="Fundo"]
+position = Vector3(215, 8, -10.5)
+size = Vector3(7.9, 9, 5)
+material = SubResource("andar_a")
+
+[node name="Objeto185" type="Sprite3D" parent="Fundo"]
+position = Vector3(213, 3.53, -7.95)
+pixel_size = 0.12
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("71_toldo")
+
 [connection signal="finished" from="Sons/Musica" to="Sons/Musica" method="play"]
 [connection signal="body_entered" from="Chegada" to="Telas" method="_ao_chegar"]
+[connection signal="concluida" from="Fase2" to="Telas" method="_ao_concluir_fase2"]
 [connection signal="derrotado" from="Inimigos/MicroondasFinal" to="Pista/Cerca" method="queue_free"]
 [connection signal="derrotado" from="Inimigos/MicroondasFinal" to="Sons/Cerca" method="play"]
 [connection signal="ligado" from="Pista/Gerador" to="Pista/Portao" method="abrir"]

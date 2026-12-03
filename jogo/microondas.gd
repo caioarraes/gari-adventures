@@ -13,7 +13,7 @@ const DURACAO_CLARAO := 0.2
 
 var tempo := INTERVALO
 
-@onready var gari: Node3D = $"../../Gari"
+@onready var gari: Node3D = get_tree().get_first_node_in_group("gari")
 @onready var sprite: Sprite3D = $Sprite
 
 
@@ -30,7 +30,7 @@ func _physics_process(delta: float) -> void:
 	if absf(distancia.x) > ALCANCE_X or absf(distancia.y) > ALCANCE_Y:
 		return
 	tempo = INTERVALO
-	$"../../Sons/FaiscaInimiga".play()
+	get_tree().get_first_node_in_group("sons").get_node("FaiscaInimiga").play()
 	var faisca := FAISCA.instantiate()
 	faisca.position = position + Vector3(0.0, ALTURA_FAISCA, 0.0)
 	faisca.velocidade = Vector3(signf(distancia.x) * VELOCIDADE_FAISCA, 0.0, 0.0)
@@ -40,7 +40,7 @@ func _physics_process(delta: float) -> void:
 func derrotar() -> void:
 	if is_queued_for_deletion():
 		return
-	$"../../Sons/Acerto".play()
+	get_tree().get_first_node_in_group("sons").get_node("Acerto").play()
 	var motor := MOTOR.instantiate()
 	motor.position = position
 	get_parent().add_child(motor)

@@ -28,7 +28,7 @@ func _physics_process(delta: float) -> void:
 func derrotar() -> void:
 	if is_queued_for_deletion():
 		return
-	$"../../Sons/Acerto".play()
+	get_tree().get_first_node_in_group("sons").get_node("Acerto").play()
 	var celula := CELULA.instantiate()
 	celula.position = position
 	get_parent().add_child(celula)

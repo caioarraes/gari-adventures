@@ -67,25 +67,47 @@ sub letreiro {
 }
 
 # Rua, calçada de trás e meio-fio da rua.
-caixa(85, -0.15, -4.5, 200, 0.3, 5, "rua");
-caixa(85, 0.0, -7.75, 200, 0.3, 1.5, "chao");
+caixa(90, -0.15, -4.5, 250, 0.3, 5, "rua");
+caixa(90, 0.0, -7.75, 250, 0.3, 1.5, "chao");
+# Concreto embaixo da rua e no fundo das valas, para não aparecer vazio.
+caixa(90, -8, -4.5, 250, 15.4, 4.9, "concreto");
+caixa(90, -17, 0, 250, 6, 4, "concreto");
 
 # Fachada contínua de prédios com loja no térreo.
-my $x = -12;
 my @variantes = qw(a b c);
 my $i = 0;
-while ($x < 186) {
-	my @larguras = (5, 6, 7, 8);
-	my $w = $larguras[int(rand(@larguras))];
-	my @alturas = (3.5, 4.5, 6, 7.5, 9);
-	my $h = $alturas[int(rand(@alturas))];
-	my $v = $variantes[$i % 3];
-	my $c = $x + $w / 2;
-	caixa($c, 1.75, -10.5, $w - 0.1, 3.5, 5, "loja_$v");
-	caixa($c, 3.5 + $h / 2, -10.5, $w - 0.1, $h, 5, "andar_" . $variantes[($i + 1) % 3]);
-	sprite("toldo", $c - $w / 4, 3.05, -7.95, 0.12, 8);
-	$x += $w;
-	$i++;
+sub fachada {
+	my ($x, $fim) = @_;
+	while ($x < $fim) {
+		my @larguras = (5, 6, 7, 8);
+		my $w = $larguras[int(rand(@larguras))];
+		my @alturas = (3.5, 4.5, 6, 7.5, 9);
+		my $h = $alturas[int(rand(@alturas))];
+		my $v = $variantes[$i % 3];
+		my $c = $x + $w / 2;
+		caixa($c, 1.75, -10.5, $w - 0.1, 3.5, 5, "loja_$v");
+		caixa($c, 3.5 + $h / 2, -10.5, $w - 0.1, $h, 5, "andar_" . $variantes[($i + 1) % 3]);
+		sprite("toldo", $c - $w / 4, 3.05, -7.95, 0.12, 8);
+		$x += $w;
+		$i++;
+	}
+	return $x;
+}
+my $fim_fachada = fachada(-12, 186);
+
+# Mesma fachada, mas crescendo para a esquerda a partir de $x.
+sub fachada_para_esquerda {
+	my ($x, $fim) = @_;
+	while ($x > $fim) {
+		my $w = (5, 6, 7, 8)[int(rand(4))];
+		my $h = (3.5, 4.5, 6, 7.5, 9)[int(rand(5))];
+		my $c = $x - $w / 2;
+		caixa($c, 1.75, -10.5, $w - 0.1, 3.5, 5, "loja_" . $variantes[$i % 3]);
+		caixa($c, 3.5 + $h / 2, -10.5, $w - 0.1, $h, 5, "andar_" . $variantes[($i + 1) % 3]);
+		sprite("toldo", $c - $w / 4, 3.05, -7.95, 0.12, 8);
+		$x -= $w;
+		$i++;
+	}
 }
 
 # Trecho 1, rua comercial: assistência técnica, banca, orelhão e ipê.
@@ -140,6 +162,10 @@ while ($hx < 210) {
 	caixa($hx + $w / 2, $h / 2, -34, $w, $h, 4, "horizonte");
 	$hx += $w + 1 + int(rand(3));
 }
+
+# Prédios extras nas pontas, sorteados por último para não mudar o resto do cenário.
+fachada_para_esquerda(-12, -40);
+fachada($fim_fachada, 215);
 
 $t =~ s/(\[node name="Fundo" type="Node3D" parent="\."\]\n\n)/$1$f/ or die "fundo";
 

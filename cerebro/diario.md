@@ -2,10 +2,10 @@
 
 ## Estado atual
 
-- **Fase:** 1 a 3 aprovadas. Fase 4 elogiada pelo usuário, ainda sem teste com outra pessoa. Fase 5 em andamento.
+- **Fase:** 1 a 3 aprovadas. Fase 4 elogiada pelo usuário, ainda sem teste com outra pessoa. Fase 5 em andamento, com a segunda fase do jogo aguardando avaliação.
 - **Projeto Godot:** criado na raiz, com cena principal em `jogo/main.tscn`.
 - **Repositório:** público em https://github.com/caioarraes/gari-adventures, com tudo enviado, incluindo a pasta `entrega/` e a release com o jogo para Windows.
-- **Próximo passo:** o usuário envia os próximos inimigos. Cada mudança atualiza [reciclagem.md](reciclagem.md) e, quando afetar o jogador, o manual e o relatório de [entrega.md](entrega.md). Entrega em 10/12/2026.
+- **Próximo passo:** o usuário joga e avalia a fase 2 e as regras novas de cobre e células. Cada mudança atualiza [reciclagem.md](reciclagem.md) e, quando afetar o jogador, o manual e o relatório de [entrega.md](entrega.md). Entrega em 10/12/2026.
 
 ## Registro
 
@@ -63,3 +63,10 @@
 - Executável de Windows gerado em `export/GariAdventures.exe`, com pacote `export/GariAdventures-Windows.zip` e código em `export/GariAdventures-codigo-fonte.zip`. A pasta `export/` fica fora do git.
 - Usuário pediu para manter o manual e o relatório atualizados conforme o projeto mudar, e para não gerar executável sem pedido. Regras em AGENTS.md e links em [entrega.md](entrega.md).
 - Manual e relatório exportados para `entrega/` e pacotes de Windows publicados como release no GitHub.
+
+### 2026-12-02
+
+- A pedido do usuário, a malha passou a se gastar e o cobre virou consumível (D-020). As células passaram a ser necessárias, porque a pistola só guarda carga nos powerbanks (D-021).
+- Fase 2, rua da subestação, criada com duas arenas em ondas, campo elétrico, subida e subestação (D-022). Ela fica mais adiante na mesma cena, e o gari chega com o que montou.
+- Chão, rua e fachadas estendidos nas duas fases para não aparecer vazio (D-023).
+- Teste das regras novas e jogador automático da fase 2 aprovados. Detalhes em [tecnico-godot.md](tecnico-godot.md).

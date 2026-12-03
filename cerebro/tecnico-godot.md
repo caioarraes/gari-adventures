@@ -103,4 +103,15 @@ O chão eletrificado usa uma zona de 0,3 de altura e filtra os corpos com `is_on
 
 ## Exportação para Windows (2026-11-24)
 
-Modelos oficiais 4.7.2 conferidos pelo SHA-512 publicado e instalados só com os arquivos de Windows em `%APPDATA%\Godotxport_templates.7.2.stable`. A predefinição `Windows Desktop` em `export_presets.cfg` embute o pacote no executável e exclui notas e ferramentas. Para gerar de novo: `--headless --export-release "Windows Desktop" export/GariAdventures.exe`. O executável abriu sozinho, iniciou sem erros e mostrou a janela. A versão de exportação não aceitou rodar o jogador automático por `--script`, então esse teste continua sendo feito no projeto.
+Modelos oficiais 4.7.2 conferidos pelo SHA-512 publicado e instalados só com os arquivos de Windows em `%APPDATA%\Godot\export_templates\4.7.2.stable`. A predefinição `Windows Desktop` em `export_presets.cfg` embute o pacote no executável e exclui notas e ferramentas. Para gerar de novo: `--headless --export-release "Windows Desktop" export/GariAdventures.exe`. O executável abriu sozinho, iniciou sem erros e mostrou a janela. A versão de exportação não aceitou rodar o jogador automático por `--script`, então esse teste continua sendo feito no projeto.
+
+## Fase 2 e novas regras (2026-12-02)
+
+- **Cena:** `jogo/fase2.tscn` é gerada por `ferramentas/montar_fase2.pl` e instanciada em `main.tscn` em x = 320, longe da câmera da fase 1. Assim o gari passa de fase sem trocar de cena e mantém o que montou, sem autoload.
+- **Grupos:** o gari está no grupo `gari` e o nó `Sons` no grupo `sons`. Inimigos, gerador, portão e arenas os acham com `get_tree().get_first_node_in_group()`, porque os caminhos `../../Gari` só funcionavam com os inimigos direto em `Inimigos`.
+- **Ids no gerador da cena:** script e textura com o mesmo nome, como `portao`, geravam o mesmo id e a Godot acusava "Cannot set object script". Os scripts usam a chave `script_<nome>`.
+- **Arenas:** `jogo/arena.gd` desliga as ondas futuras com `process_mode` desativado e `visible` falso. Desativada, a `Area3D` sai da física, então o inimigo não anda, não atira e não pode ser atingido. Barreiras usam a camada 16, como a cerca.
+- **Sem vazio:** chãos com 6 (fase 2) e 14 (fase 1) de altura, concreto embaixo do chão eletrificado, da rua e no fundo das valas. Fachada e rua vão de -40 a 215 na fase 1 e de -45 a 225 na fase 2. Na fase 1, os prédios novos das pontas são sorteados por último para não mudar o resto do cenário aprovado.
+- **Teste das regras:** 16 verificações passaram: pistola sem powerbank sem carga, terceiro powerbank em 9, célula extra recarregando, malha com 3 pontos, chicotada tirando 1, tecla F repondo 1 cobre por ponto, gerador da fase 1 aberto, chão de 8 unidades sem gasto de ponto, transição com itens mantidos, 1,5 s no chão gastando 1 ponto, choque sem aterramento e derrota devolvendo 1 ponto.
+- **Jogador automático da fase 2:** venceu em cerca de 76 s, começando com 2 powerbanks e a malha com 2 pontos. Venceu as duas arenas, inclusive voltando à arena final depois de perder a vida, subiu o muro pelas plataformas e voltou ao chão para levar a corrente ao gerador. Levou 16 danos, por jogar sem cuidado.
+- **Não testado:** a fase 1 inteira com o jogador automático depois das regras novas. O layout jogável dela não mudou.

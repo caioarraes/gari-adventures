@@ -23,11 +23,16 @@ const VIDA_MAXIMA := 3
 
 const MOTORES_PARA_PISTOLA := 3
 const CELULAS_POR_POWERBANK := 3
-const MAXIMO_POWERBANKS := 2
-const ENERGIA_INICIAL := 3
+const MAXIMO_POWERBANKS := 3
+# A pistola só guarda carga nos powerbanks: sem nenhum, ela não atira.
+const ENERGIA_INICIAL := 0
 const ENERGIA_POR_POWERBANK := 3
 const ENERGIA_MAXIMA_TOTAL := 9
 const COBRE_PARA_MALHA := 3
+# A malha se gasta. Cada ponto aguenta TEMPO_POR_PONTO de pé no chão
+# eletrificado, e cada chicotada de fio tira um ponto. Cada cobre repõe um.
+const ATERRAMENTO_MAXIMO := 3
+const TEMPO_POR_PONTO := 1.5
 const CHOQUE := Vector2(-9.0, 6.0)
 const DURACAO_CHOQUE := 0.3
 const DURACAO_CARGA := 4.0
@@ -66,6 +71,8 @@ var energia := 0
 var energia_maxima := ENERGIA_INICIAL
 var cobre := 0
 var tem_malha := false
+var aterramento := 0
+var desgaste := 0.0
 var tempo_aterrado := 0.0
 var carga_eletrica := 0.0
 
@@ -75,7 +82,7 @@ var carga_eletrica := 0.0
 @onready var golpe: Area3D = $Golpe
 @onready var vassoura: Sprite3D = $Golpe/Vassoura
 @onready var powerbank: Sprite3D = $Powerbank
-@onready var aterramento: GPUParticles3D = $Aterramento
+@onready var faiscas_aterramento: GPUParticles3D = $Aterramento
 @onready var sons: Node = $"../Sons"
 @onready var cutscene: CanvasLayer = $"../Cutscene"
 
@@ -116,7 +123,7 @@ func _physics_process(delta: float) -> void:
 	tempo_protecao = maxf(tempo_protecao - delta, 0.0)
 	tempo_aterrado = maxf(tempo_aterrado - delta, 0.0)
 	carga_eletrica = maxf(carga_eletrica - delta, 0.0)
-	aterramento.emitting = tempo_aterrado > 0.0 or carga_eletrica > 0.0
+	faiscas_aterramento.emitting = tempo_aterrado > 0.0 or carga_eletrica > 0.0
 	_atualizar_golpe(delta)
 	_atualizar_tiro(delta)
 	_atualizar_visual(delta)
@@ -145,11 +152,24 @@ func _voltar() -> void:
 	precisa_voltar = false
 	if vida <= 0:
 		vida = VIDA_MAXIMA
+		# Rede de segurança: sem cobre e sem aterramento, o gari ficaria preso
+		# antes de um chão eletrificado. Na derrota, a malha volta com 1 ponto.
+		if tem_malha:
+			aterramento = maxi(aterramento, 1)
 	global_position = ponto_retorno
 	velocity = Vector3.ZERO
 	tempo_empurrao = 0.0
 	tempo_protecao = DURACAO_PROTECAO
 	reset_physics_interpolation()
+
+
+# Chamado pela tela entre fases: leva o gari, com tudo o que montou, ao início
+# da próxima fase.
+func levar_para(posicao: Vector3) -> void:
+	ponto_retorno = posicao
+	vida = VIDA_MAXIMA
+	carga_eletrica = 0.0
+	_voltar()
 
 
 func marcar_retorno(posicao: Vector3) -> void:
@@ -211,7 +231,7 @@ func _atualizar_visual(delta: float) -> void:
 	elif absf(velocity.x) > 0.5:
 		tempo_passos += delta
 		quadro = QUADRO_ANDANDO + int(tempo_passos * 10.0) % 2
-	sprite.frame = quadro + (QUADROS_POR_LINHA if tem_malha else 0)
+	sprite.frame = quadro + (QUADROS_POR_LINHA if aterrado() else 0)
 
 
 func _montar_pistola() -> void:
@@ -240,20 +260,50 @@ func _montar_powerbank() -> void:
 
 
 func _fazer_malha() -> void:
-	if tem_malha or cobre < COBRE_PARA_MALHA:
+	if tem_malha:
+		_repor_aterramento()
+		return
+	if cobre < COBRE_PARA_MALHA:
 		return
 	cobre -= COBRE_PARA_MALHA
 	tem_malha = true
+	aterramento = ATERRAMENTO_MAXIMO
 	sons.get_node("Fabricar").play()
 	cutscene.mostrar("malha")
 
 
+# Gasta 1 cobre por ponto de aterramento que falta, até acabar o cobre.
+func _repor_aterramento() -> void:
+	var pontos := mini(ATERRAMENTO_MAXIMO - aterramento, cobre)
+	if pontos == 0:
+		return
+	cobre -= pontos
+	aterramento += pontos
+	desgaste = 0.0
+	sons.get_node("Fabricar").play()
+
+
+func aterrado() -> bool:
+	return tem_malha and aterramento > 0
+
+
+func _perder_aterramento() -> void:
+	if not aterrado():
+		return
+	aterramento -= 1
+	desgaste = 0.0
+	sons.get_node("Choque").play()
+
+
 func pisar_chao_eletrico(inicio_x: float) -> void:
-	if tem_malha:
+	if aterrado():
 		if tempo_aterrado == 0.0:
 			sons.get_node("Aterrado").play()
 		tempo_aterrado = 0.15
 		carga_eletrica = DURACAO_CARGA
+		desgaste += get_physics_process_delta_time()
+		if desgaste >= TEMPO_POR_PONTO:
+			_perder_aterramento()
 		return
 	if tempo_protecao == 0.0:
 		tempo_protecao = DURACAO_PROTECAO
@@ -277,6 +327,11 @@ func guardar_cobre() -> void:
 
 
 func guardar_celula() -> bool:
+	# Com todos os powerbanks montados, a célula recarrega a pistola na hora.
+	if powerbanks >= MAXIMO_POWERBANKS and tem_arma:
+		energia = energia_maxima
+		sons.get_node("Coleta").play()
+		return true
 	celulas += 1
 	sons.get_node("Coleta").play()
 	return true
@@ -292,10 +347,13 @@ func guardar_motor() -> bool:
 	return true
 
 
-func empurrar(origem_x: float) -> void:
+# eletrico: golpes elétricos, como a chicotada do fio, também tiram aterramento.
+func empurrar(origem_x: float, eletrico := false) -> void:
 	if tempo_protecao > 0.0:
 		return
 	tempo_protecao = DURACAO_PROTECAO
+	if eletrico:
+		_perder_aterramento()
 	_perder_vida()
 	var lado := signf(global_position.x - origem_x)
 	if lado == 0.0:

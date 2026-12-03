@@ -77,3 +77,19 @@ Pedido do usuário para melhorar a experiência. A área de dano virou uma camad
 ## D-019: Cenário de rua brasileira em camadas, com tema por trecho (2026-11-21)
 
 Pedido do usuário para um cenário mais rico e coeso, com referências. Cada trecho ganhou um tema ligado ao inimigo, e o cenário inteiro segue uma paleta e luz únicas. A direção visual está em [visao.md](visao.md).
+
+## D-020: Cobre consumível e aterramento que se gasta (2026-12-02)
+
+Pedido do usuário. A malha passou a ter 3 pontos de aterramento. Cada 1,5 segundo de pé no chão eletrificado tira 1 ponto, e cada chicotada de fio tira 1. A tecla F gasta 1 cobre por ponto que falta. Sem pontos, o chão volta a dar choque. Para não travar o jogo sem cobre, a derrota devolve a malha com 1 ponto. Substitui a malha permanente de D-013.
+
+## D-021: Células necessárias para a pistola (2026-12-02)
+
+Pedido do usuário para que as células não possam ser ignoradas. A pistola só guarda carga nos powerbanks: sem nenhum, ela não atira. O máximo passou de 2 para 3 powerbanks, ainda com 9 de carga no total, e cada célula recolhida com os 3 montados recarrega a pistola. Na fase 1, atirar é obrigatório para abrir a cerca, então ao menos 3 células são obrigatórias.
+
+## D-022: Fase 2 focada em combate, na mesma cena da fase 1 (2026-12-02)
+
+Pedido do usuário. A fase 2, rua da subestação, é a cena `jogo/fase2.tscn`, instanciada em `main.tscn` mais adiante na rua. Ao chegar ao caminhão da fase 1, uma tela leva o gari ao começo da fase 2 com tudo o que ele montou, sem autoload nem troca de cena. A fase tem duas arenas, em que grades fecham e os inimigos vêm em ondas, além de campo elétrico com ilhas, subida por caixas até um muro e subestação com três ondas, gerador e portão. Inimigo novo entra numa arena só sendo instanciado numa onda: conta todo filho com o método `derrotar()`, o mesmo contrato da vassourada e das faíscas. `arena.gd` é um script concreto, usado só pelas duas arenas, e não um sistema genérico de spawn.
+
+## D-023: Nada de vazio atrás ou embaixo do cenário (2026-12-02)
+
+Pedido do usuário. Chãos mais fundos, concreto embaixo do chão eletrificado, da rua e nas valas, e fachada e rua estendidas além das pontas das duas fases.

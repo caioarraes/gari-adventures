@@ -5,6 +5,7 @@ const COR_CELULA := Color(0.3, 0.95, 0.55, 1)
 const COR_MOTOR := Color(0.85, 0.5, 0.25, 1)
 const COR_ENERGIA := Color(1.0, 0.86, 0.3, 1)
 const COR_COBRE := Color(0.95, 0.6, 0.3, 1)
+const COR_ATERRAMENTO := Color(0.45, 0.75, 1.0, 1)
 const COR_VIDA := Color(0.95, 0.25, 0.25, 1)
 
 @onready var gari = $"../Gari"
@@ -16,6 +17,7 @@ const COR_VIDA := Color(0.95, 0.25, 0.25, 1)
 @onready var controles: Label = $Controles
 @onready var linha_cobre: Control = $Linhas/LinhaCobre
 @onready var info_cobre: Label = $Linhas/LinhaCobre/Info
+@onready var titulo_cobre: Label = $Linhas/LinhaCobre/Titulo
 
 var pips_celulas: Array[ColorRect] = []
 var pips_motores: Array[ColorRect] = []
@@ -53,6 +55,8 @@ func _process(_delta: float) -> void:
 	controles.text = "A/D: andar   Espaço: pular   J: vassourada"
 	if gari.tem_arma:
 		controles.text += "   K: atirar"
+	if gari.tem_malha:
+		controles.text += "   F: repor aterramento"
 
 
 func _mostrar_celulas() -> void:
@@ -62,7 +66,7 @@ func _mostrar_celulas() -> void:
 		pips_celulas[i].color = COR_CELULA if i < gari.celulas else COR_VAZIO
 
 	if no_maximo:
-		info_celulas.text = "%d powerbanks nas costas" % gari.powerbanks
+		info_celulas.text = "%d powerbanks nas costas. Cada célula nova recarrega a pistola" % gari.powerbanks
 	elif gari.celulas >= gari.CELULAS_POR_POWERBANK:
 		info_celulas.text = "[Q] Montar powerbank: +%d de energia" % gari.ENERGIA_POR_POWERBANK
 	else:
@@ -88,7 +92,9 @@ func _mostrar_energia() -> void:
 		pips_energia[i].visible = i < gari.energia_maxima
 		pips_energia[i].color = COR_ENERGIA if i < gari.energia else COR_VAZIO
 
-	if gari.energia < gari.energia_maxima:
+	if gari.energia_maxima == 0:
+		info_energia.text = "Sem powerbank a pistola não guarda carga. Junte células e aperte [Q]"
+	elif gari.energia < gari.energia_maxima:
 		info_energia.text = "[K] Atirar. O dínamo gera mais carga"
 	else:
 		info_energia.text = "[K] Atirar. Carga cheia"
@@ -96,12 +102,23 @@ func _mostrar_energia() -> void:
 
 func _mostrar_cobre() -> void:
 	linha_cobre.visible = gari.cobre > 0 or gari.tem_malha
+	# Antes da malha, os quadrados contam o cobre. Depois, mostram o aterramento.
 	for i in pips_cobre.size():
-		pips_cobre[i].visible = not gari.tem_malha
-		pips_cobre[i].color = COR_COBRE if i < gari.cobre else COR_VAZIO
+		if gari.tem_malha:
+			pips_cobre[i].color = COR_ATERRAMENTO if i < gari.aterramento else COR_VAZIO
+		else:
+			pips_cobre[i].color = COR_COBRE if i < gari.cobre else COR_VAZIO
 
 	if gari.tem_malha:
-		info_cobre.text = "Malha de aterramento: o chão eletrificado carrega você para o gerador"
+		titulo_cobre.text = "Aterramento"
+		titulo_cobre.add_theme_color_override("font_color", COR_ATERRAMENTO)
+		var cobres := "%d cobre%s" % [gari.cobre, "" if gari.cobre == 1 else "s"]
+		if gari.aterramento < gari.ATERRAMENTO_MAXIMO and gari.cobre > 0:
+			info_cobre.text = "%s. [F] Repor aterramento (1 cobre por ponto)" % cobres
+		elif gari.aterramento == 0:
+			info_cobre.text = "Sem aterramento! Derrote fios para pegar cobre"
+		else:
+			info_cobre.text = "%s. O chão eletrificado gasta a malha" % cobres
 	elif gari.cobre >= gari.COBRE_PARA_MALHA:
 		info_cobre.text = "[F] Fazer malha de aterramento"
 	else:

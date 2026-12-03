@@ -10,7 +10,7 @@ const ITENS := {
 		],
 		"real": "quando a bateria de um notebook para, quase sempre só algumas células estragaram, e o circuito de proteção desliga o conjunto inteiro. Técnicos e cooperativas abrem a carcaça, testam cada célula 18650 e usam as boas em powerbanks e lanternas de LED.",
 		"cuidado": "Cuidado real: células de lítio inchadas ou danificadas podem esquentar e pegar fogo. Elas devem ir para o descarte correto.",
-		"jogo": "No jogo: cada powerbank aumenta a carga máxima da pistola.",
+		"jogo": "No jogo: a pistola só guarda carga nos powerbanks. Cada um guarda 3 tiros.",
 	},
 	"pistola": {
 		"titulo": "Dínamo de motor de micro-ondas",
@@ -21,7 +21,7 @@ const ITENS := {
 		],
 		"real": "o pequeno motor que gira o prato do micro-ondas também funciona como gerador. Girando o eixo com uma manivela, ele produz eletricidade suficiente para carregar um celular ou acender uma lâmpada pequena.",
 		"cuidado": "Cuidado real: o capacitor do micro-ondas guarda alta tensão mesmo com o aparelho desligado. Só profissionais devem abrir a carcaça.",
-		"jogo": "No jogo: a pistola-dínamo gera a própria carga aos poucos.",
+		"jogo": "No jogo: o dínamo gera carga aos poucos, mas ela só fica guardada nos powerbanks.",
 	},
 	"malha": {
 		"titulo": "Malha de aterramento de cobre",
@@ -32,7 +32,7 @@ const ITENS := {
 		],
 		"real": "desencapar fios descartados para recuperar o cobre é uma das reciclagens mais comuns no Brasil. O cobre pode ser reciclado muitas vezes sem perder qualidade e evita a mineração, que é a etapa de maior impacto ambiental do metal.",
 		"cuidado": "Cuidado real: queimar fios para tirar o plástico solta fumaça tóxica. O certo é desencapar o fio.",
-		"jogo": "No jogo: a malha deixa você atravessar o chão eletrificado e levar a corrente até o gerador.",
+		"jogo": "No jogo: a malha deixa você atravessar o chão eletrificado e levar a corrente ao gerador. Ela se gasta, e cada cobre repõe um ponto.",
 	},
 }
 

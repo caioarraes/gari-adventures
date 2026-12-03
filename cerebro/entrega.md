@@ -25,5 +25,5 @@ O documento é editado pelo usuário e pelo grupo. Antes de mudar um trecho, lei
 
 - Preencher os nomes dos 4 integrantes no relatório.
 - Abrir e confirmar as fontes do relatório. Só a página da ITU foi lida por completo.
-- Cronometrar uma partida e ajustar a estimativa de 5 a 10 minutos no manual e no relatório.
+- Cronometrar uma partida com as duas fases e ajustar a estimativa de tempo no manual e no relatório.
 - Jogar uma partida pelo executável e testá-lo nos computadores da apresentação.

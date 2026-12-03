@@ -38,6 +38,7 @@ Uma fase curta com arte, som e os dois ciclos anteriores.
 - Notebook básico com células e powerbanks, micro-ondas atirador e pistola-dínamo, sem PET: implementado, aguardando avaliação.
 - Fios usados → cobre → malha de aterramento, chão eletrificado, gerador e portão: aprovados.
 - Fase 1 refeita com cerca de 172 unidades, micro-ondas reposicionados e choque só ao pisar: aprovada pelo usuário.
+- Cobre consumível no aterramento, células necessárias para a pistola e fase 2 com arenas, sem vazio no cenário: implementados em 2026-12-02, aguardando avaliação do usuário.
 
 Novos inimigos, melhorias e fases, conforme o resultado da fatia vertical.
 
