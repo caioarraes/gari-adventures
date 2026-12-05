@@ -24,6 +24,8 @@ var pips_motores: Array[ColorRect] = []
 var pips_energia: Array[ColorRect] = []
 var pips_cobre: Array[ColorRect] = []
 var pips_vida: Array[ColorRect] = []
+# Verdadeiro quando o último botão apertado foi de um controle.
+var usando_controle := false
 
 
 func _ready() -> void:
@@ -45,6 +47,18 @@ func _criar_pips(linha: HBoxContainer, quantidade: int) -> Array[ColorRect]:
 	return pips
 
 
+# Troca as dicas de tecla pelas de controle conforme o último aparelho usado.
+func _input(evento: InputEvent) -> void:
+	if evento is InputEventJoypadButton or (evento is InputEventJoypadMotion and absf(evento.axis_value) > 0.5):
+		usando_controle = true
+	elif evento is InputEventKey:
+		usando_controle = false
+
+
+func _botao(tecla: String, botao: String) -> String:
+	return botao if usando_controle else tecla
+
+
 func _process(_delta: float) -> void:
 	for i in pips_vida.size():
 		pips_vida[i].color = COR_VIDA if i < gari.vida else COR_VAZIO
@@ -52,11 +66,11 @@ func _process(_delta: float) -> void:
 	_mostrar_motores()
 	_mostrar_energia()
 	_mostrar_cobre()
-	controles.text = "A/D: andar   Espaço: pular   J: vassourada"
+	controles.text = _botao("A/D: andar   Espaço: pular   J: vassourada", "Analógico: andar   A: pular   X: vassourada")
 	if gari.tem_arma:
-		controles.text += "   K: atirar"
+		controles.text += "   %s: atirar" % _botao("K", "B")
 	if gari.tem_malha:
-		controles.text += "   F: repor aterramento"
+		controles.text += "   %s: repor aterramento" % _botao("F", "Y")
 
 
 func _mostrar_celulas() -> void:
@@ -68,7 +82,7 @@ func _mostrar_celulas() -> void:
 	if no_maximo:
 		info_celulas.text = "%d powerbanks nas costas. Cada célula nova recarrega a pistola" % gari.powerbanks
 	elif gari.celulas >= gari.CELULAS_POR_POWERBANK:
-		info_celulas.text = "[Q] Montar powerbank: +%d de energia" % gari.ENERGIA_POR_POWERBANK
+		info_celulas.text = "[%s] Montar powerbank: +%d de energia" % [_botao("Q", "LB"), gari.ENERGIA_POR_POWERBANK]
 	else:
 		var faltam: int = gari.CELULAS_POR_POWERBANK - gari.celulas
 		info_celulas.text = "%s %d para o powerbank (+%d de energia)" % [_verbo_faltar(faltam), faltam, gari.ENERGIA_POR_POWERBANK]
@@ -80,7 +94,7 @@ func _mostrar_motores() -> void:
 		pips_motores[i].color = COR_MOTOR if i < gari.motores else COR_VAZIO
 
 	if gari.motores >= gari.MOTORES_PARA_PISTOLA:
-		info_motores.text = "[R] Montar pistola-dínamo"
+		info_motores.text = "[%s] Montar pistola-dínamo" % _botao("R", "RB")
 	else:
 		var faltam: int = gari.MOTORES_PARA_PISTOLA - gari.motores
 		info_motores.text = "%s %d para a pistola-dínamo" % [_verbo_faltar(faltam), faltam]
@@ -93,11 +107,11 @@ func _mostrar_energia() -> void:
 		pips_energia[i].color = COR_ENERGIA if i < gari.energia else COR_VAZIO
 
 	if gari.energia_maxima == 0:
-		info_energia.text = "Sem powerbank a pistola não guarda carga. Junte células e aperte [Q]"
+		info_energia.text = "Sem powerbank a pistola não guarda carga. Junte células e aperte [%s]" % _botao("Q", "LB")
 	elif gari.energia < gari.energia_maxima:
-		info_energia.text = "[K] Atirar. O dínamo gera mais carga"
+		info_energia.text = "[%s] Atirar. O dínamo gera mais carga" % _botao("K", "B")
 	else:
-		info_energia.text = "[K] Atirar. Carga cheia"
+		info_energia.text = "[%s] Atirar. Carga cheia" % _botao("K", "B")
 
 
 func _mostrar_cobre() -> void:
@@ -114,13 +128,13 @@ func _mostrar_cobre() -> void:
 		titulo_cobre.add_theme_color_override("font_color", COR_ATERRAMENTO)
 		var cobres := "%d cobre%s" % [gari.cobre, "" if gari.cobre == 1 else "s"]
 		if gari.aterramento < gari.ATERRAMENTO_MAXIMO and gari.cobre > 0:
-			info_cobre.text = "%s. [F] Repor aterramento (1 cobre por ponto)" % cobres
+			info_cobre.text = "%s. [%s] Repor aterramento (1 cobre por ponto)" % [cobres, _botao("F", "Y")]
 		elif gari.aterramento == 0:
 			info_cobre.text = "Sem aterramento! Derrote fios para pegar cobre"
 		else:
 			info_cobre.text = "%s. O chão eletrificado gasta a malha" % cobres
 	elif gari.cobre >= gari.COBRE_PARA_MALHA:
-		info_cobre.text = "[F] Fazer malha de aterramento"
+		info_cobre.text = "[%s] Fazer malha de aterramento" % _botao("F", "Y")
 	else:
 		var faltam: int = gari.COBRE_PARA_MALHA - gari.cobre
 		info_cobre.text = "%s %d para a malha de aterramento" % [_verbo_faltar(faltam), faltam]

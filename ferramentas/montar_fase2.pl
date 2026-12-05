@@ -173,7 +173,7 @@ $nos .= "[node name=\"Placas\" type=\"Node3D\" parent=\".\"]\n\n";
 placa("Placa1", 2, 3.6, "Fase 2: rua da subestação");
 placa("Placa2", 9.5, 2.8, "Um terceiro powerbank guarda mais carga");
 placa("Placa3", 17, 3.8, "A malha se gasta no chão eletrificado e nas chicotadas");
-placa("Placa4", 17, 3.2, "[F] Cada cobre repõe um ponto de aterramento");
+placa("Placa4", 17, 3.2, "[F ou Y] Cada cobre repõe um ponto de aterramento");
 placa("Placa5", 25.5, 4.2, "Pátio: as grades só abrem quando o último inimigo cair");
 placa("Placa6", 60, 3.8, "Campo elétrico: reponha o aterramento no caminho");
 placa("Placa7", 101, 4.2, "Suba pelas caixas para passar o muro");

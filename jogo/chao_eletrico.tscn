@@ -119,6 +119,7 @@ light_energy = 0.6
 omni_range = 5.0
 
 [node name="Zumbido" type="AudioStreamPlayer3D" parent="."]
+bus = &"Efeitos"
 position = Vector3(0, 0.5, 0)
 stream = ExtResource("5_zumbido")
 volume_db = -9.0
@@ -132,6 +133,7 @@ cast_shadow = 0
 mesh = SubResource("malha_raios")
 
 [node name="Raio" type="AudioStreamPlayer3D" parent="."]
+bus = &"Efeitos"
 stream = ExtResource("6_raio")
 volume_db = -2.0
 unit_size = 5.0

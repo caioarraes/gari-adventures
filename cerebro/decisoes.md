@@ -93,3 +93,15 @@ Pedido do usuário. A fase 2, rua da subestação, é a cena `jogo/fase2.tscn`, 
 ## D-023: Nada de vazio atrás ou embaixo do cenário (2026-12-02)
 
 Pedido do usuário. Chãos mais fundos, concreto embaixo do chão eletrificado, da rua e nas valas, e fachada e rua estendidas além das pontas das duas fases.
+
+## D-024: Menu inicial, pausa e créditos finais (2026-12-04)
+
+Pedido do usuário. O jogo abre num menu, Esc pausa e a vitória leva a créditos que sobem e voltam ao menu. Tudo fica em `jogo/tela.gd`, no mesmo CanvasLayer das telas de fase, com estados em texto e botões simples da Godot, sem cena nova nem gerenciador de telas. Voltar ao menu recarrega a cena, que é o jeito mais direto de zerar as duas fases.
+
+## D-025: Suporte a controle de videogame (2026-12-04)
+
+Pedido do usuário. Os botões seguem o padrão Xbox, que a Godot reconhece em controles compatíveis: direcional ou analógico esquerdo para andar, A para pular, X para a vassourada, B para atirar, LB para o powerbank, RB para a pistola, Y para a malha e Start para pausar. A pausa ganhou a ação própria `pausar` (Esc e Start), porque B, que atira, também é o "voltar" dos menus. `ui_accept` e `ui_cancel` foram redefinidos em `project.godot` para incluir A e B, que a Godot não traz por padrão. O HUD troca as dicas de tecla pelas de botão conforme o último aparelho usado.
+
+## D-026: Tela de configurações com volume e tela cheia (2026-12-04)
+
+Pedido do usuário. O menu inicial e a pausa ganharam Configurações, com volume geral, da música e dos efeitos, e tela cheia. Para separar música e efeitos, `default_bus_layout.tres` criou os canais Musica e Efeitos, e cada AudioStreamPlayer aponta para um deles. As escolhas ficam em `user://configuracoes.cfg`, num ConfigFile salvo a cada mudança e lido ao abrir o jogo. Tudo fica em `jogo/tela.gd`, sem autoload.

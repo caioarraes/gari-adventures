@@ -115,3 +115,23 @@ Modelos oficiais 4.7.2 conferidos pelo SHA-512 publicado e instalados só com os
 - **Teste das regras:** 16 verificações passaram: pistola sem powerbank sem carga, terceiro powerbank em 9, célula extra recarregando, malha com 3 pontos, chicotada tirando 1, tecla F repondo 1 cobre por ponto, gerador da fase 1 aberto, chão de 8 unidades sem gasto de ponto, transição com itens mantidos, 1,5 s no chão gastando 1 ponto, choque sem aterramento e derrota devolvendo 1 ponto.
 - **Jogador automático da fase 2:** venceu em cerca de 76 s, começando com 2 powerbanks e a malha com 2 pontos. Venceu as duas arenas, inclusive voltando à arena final depois de perder a vida, subiu o muro pelas plataformas e voltou ao chão para levar a corrente ao gerador. Levou 16 danos, por jogar sem cuidado.
 - **Não testado:** a fase 1 inteira com o jogador automático depois das regras novas. O layout jogável dela não mudou.
+
+## Menu, pausa e créditos (2026-12-04)
+
+- `jogo/tela.gd` guarda o estado da tela num texto: menu, controles, creditos, jogando, pausa, entre_fases, fim ou creditos_finais. O CanvasLayer `Telas` processa sempre, porque quase todas essas telas pausam a árvore.
+- No quadro em que a tela troca, a entrada é ignorada. Sem isso, o mesmo Espaço que escolhe um botão fecharia a tela aberta por ele.
+- Para testar botões por script, use `Input.parse_input_event` com `InputEventAction`. `Input.action_press` não move o foco da interface.
+- Voltar ao menu usa `reload_current_scene`.
+
+## Controle de videogame (2026-12-04)
+
+- Os botões ficam no mapa de entradas de `project.godot`, ao lado das teclas. `ui_accept` e `ui_cancel` foram redefinidos ali porque a Godot 4.7 não liga A e B a eles por padrão. `ui_up` e `ui_down` já vêm com direcional e analógico.
+- Para testar, crie `InputEventJoypadButton` e `InputEventJoypadMotion` e passe a `Input.parse_input_event`.
+- Testes que contam quadros e dependem de física devem rodar com `--fixed-fps 60`. Sem isso, o número de passos de física por quadro varia e o resultado muda entre execuções.
+- As artes `arte/teclado.png` e `arte/controle.png` saem de `ferramentas/gerar_controles.gd`, separado de `gerar_assets.gd` para não regerar o resto. O controle é genérico, sem logotipo. As cores das ações estão no script e na constante `LEGENDA` de `jogo/tela.gd`, e as duas precisam bater.
+
+## Configurações (2026-12-04)
+
+- Canais de áudio em `default_bus_layout.tres`: Master, Musica e Efeitos. Som novo precisa de `bus = &"Efeitos"`, ou de `&"Musica"` se for música, senão escapa do volume dos efeitos.
+- `user://configuracoes.cfg` fica em `%APPDATA%\Godot\app_userdata\Gari Adventures`. Testes que mexem nas configurações devem guardar e devolver esse arquivo.
+- A troca de tela cheia deixa a captura de tela daquele quadro preta. Tire a foto antes de trocar.

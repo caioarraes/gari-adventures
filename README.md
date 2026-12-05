@@ -59,6 +59,11 @@ O primeiro comando só é necessário depois de baixar o projeto ou quando a art
 | Montar powerbank | Q |
 | Fazer a malha e repor o aterramento | F |
 | Atirar | K ou C |
+| Pausar | Esc |
+
+Também dá para jogar com controle de videogame no padrão Xbox: direcional ou analógico esquerdo para andar, A para pular, X para a vassourada, B para atirar, LB para o powerbank, RB para a pistola-dínamo, Y para a malha e Start para pausar. Nos menus, A confirma e B volta. As dicas do HUD mudam para os botões do controle quando ele é usado.
+
+O jogo abre num menu com Jogar, Controles, Configurações, Créditos e Sair. Em Configurações dá para ajustar o volume geral, da música e dos efeitos, e ligar a tela cheia. As escolhas ficam salvas. Esc pausa a partida, com opções de continuar, ver os controles ou voltar ao menu. Depois da vitória na fase 2, os créditos sobem na tela e o jogo volta ao menu.
 
 ## Como jogar
 

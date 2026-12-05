@@ -66,6 +66,11 @@
 [ext_resource type="Texture2D" path="res://arte/fiacao.png" id="78_fiacao"]
 [ext_resource type="Texture2D" path="res://arte/arvore.png" id="79_arvore"]
 [ext_resource type="Texture2D" path="res://arte/morro.png" id="80_morro"]
+[ext_resource type="Texture2D" path="res://arte/notebook.png" id="menu_notebook"]
+[ext_resource type="Texture2D" path="res://arte/microondas.png" id="menu_microondas"]
+[ext_resource type="Texture2D" path="res://arte/fio.png" id="menu_fio"]
+[ext_resource type="Texture2D" path="res://arte/teclado.png" id="controles_teclado"]
+[ext_resource type="Texture2D" path="res://arte/controle.png" id="controles_controle"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ceu_material"]
 sky_top_color = Color(0.36, 0.62, 0.86, 1)
@@ -247,6 +252,87 @@ uv1_scale = Vector3(0.25, -0.25, 0.25)
 uv1_triplanar = true
 uv1_world_triplanar = true
 texture_filter = 0
+
+[sub_resource type="StyleBoxFlat" id="botao_ativo"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.95, 0.42, 0.08, 1)
+border_width_bottom = 4
+border_color = Color(0.6, 0.24, 0.03, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="fundo_botoes"]
+bg_color = Color(0.07, 0.09, 0.12, 0.82)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.95, 0.42, 0.08, 0.6)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="interruptor"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.17, 0.19, 0.22, 1)
+border_width_bottom = 4
+border_color = Color(0.1, 0.11, 0.13, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="trilho"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.17, 0.19, 0.22, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="trilho_cheio"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.95, 0.42, 0.08, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="AtlasTexture" id="menu_gari"]
+atlas = ExtResource("10_gari")
+region = Rect2(24, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="menu_notebook"]
+atlas = ExtResource("menu_notebook")
+region = Rect2(0, 0, 26, 20)
+
+[sub_resource type="AtlasTexture" id="menu_microondas"]
+atlas = ExtResource("menu_microondas")
+region = Rect2(0, 0, 28, 20)
+
+[sub_resource type="AtlasTexture" id="menu_fio"]
+atlas = ExtResource("menu_fio")
+region = Rect2(0, 0, 40, 22)
+
+[sub_resource type="StyleBoxFlat" id="faixa_dica"]
+bg_color = Color(0.05, 0.06, 0.08, 1)
+
+[sub_resource type="StyleBoxEmpty" id="sem_foco"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 2.0
+content_margin_bottom = 6.0
 
 [node name="Main" type="Node3D"]
 
@@ -677,53 +763,69 @@ outline_size = 14
 process_mode = 3
 
 [node name="Pulo" type="AudioStreamPlayer" parent="Sons"]
+bus = &"Efeitos"
 stream = ExtResource("30_pulo")
 
 [node name="Golpe" type="AudioStreamPlayer" parent="Sons"]
+bus = &"Efeitos"
 stream = ExtResource("31_golpe")
 
 [node name="Acerto" type="AudioStreamPlayer" parent="Sons"]
+bus = &"Efeitos"
 stream = ExtResource("32_acerto")
 
 [node name="Coleta" type="AudioStreamPlayer" parent="Sons"]
+bus = &"Efeitos"
 stream = ExtResource("33_coleta")
 
 [node name="Fabricar" type="AudioStreamPlayer" parent="Sons"]
+bus = &"Efeitos"
 stream = ExtResource("34_fabricar")
 
 [node name="Tiro" type="AudioStreamPlayer" parent="Sons"]
+bus = &"Efeitos"
 stream = ExtResource("35_tiro")
 
 [node name="FaiscaInimiga" type="AudioStreamPlayer" parent="Sons"]
+bus = &"Efeitos"
 stream = ExtResource("36_faisca")
 volume_db = -5.0
 
 [node name="Dano" type="AudioStreamPlayer" parent="Sons"]
+bus = &"Efeitos"
 stream = ExtResource("37_dano")
 
 [node name="Cerca" type="AudioStreamPlayer" parent="Sons"]
+bus = &"Efeitos"
 stream = ExtResource("38_cerca")
 
 [node name="Choque" type="AudioStreamPlayer" parent="Sons"]
+bus = &"Efeitos"
 stream = ExtResource("41_choque")
 
 [node name="Chicote" type="AudioStreamPlayer" parent="Sons"]
+bus = &"Efeitos"
 stream = ExtResource("42_chicote")
 volume_db = -4.0
 
 [node name="Aterrado" type="AudioStreamPlayer" parent="Sons"]
+bus = &"Efeitos"
 stream = ExtResource("43_aterrado")
 
 [node name="Gerador" type="AudioStreamPlayer" parent="Sons"]
+bus = &"Efeitos"
 stream = ExtResource("44_gerador")
 
 [node name="Portao" type="AudioStreamPlayer" parent="Sons"]
+bus = &"Efeitos"
 stream = ExtResource("45_portao")
 
 [node name="Vitoria" type="AudioStreamPlayer" parent="Sons"]
+bus = &"Efeitos"
 stream = ExtResource("39_vitoria")
 
 [node name="Musica" type="AudioStreamPlayer" parent="Sons"]
+bus = &"Musica"
 stream = ExtResource("40_musica")
 volume_db = -9.0
 
@@ -890,10 +992,99 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color(0.07, 0.09, 0.12, 0.78)
 
+[node name="Arte" type="Control" parent="Telas/Painel"]
+texture_filter = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Predios" type="TextureRect" parent="Telas/Painel/Arte"]
+modulate = Color(0.32, 0.35, 0.42, 1)
+offset_right = 384.0
+offset_bottom = 128.0
+scale = Vector2(3, 3)
+texture = ExtResource("17_predio_a")
+stretch_mode = 1
+
+[node name="Lojas" type="TextureRect" parent="Telas/Painel/Arte"]
+modulate = Color(0.45, 0.45, 0.5, 1)
+offset_top = 426.0
+offset_right = 384.0
+offset_bottom = 458.0
+scale = Vector2(3, 3)
+texture = ExtResource("63_loja_a")
+stretch_mode = 1
+
+[node name="Toldos" type="TextureRect" parent="Telas/Painel/Arte"]
+modulate = Color(0.6, 0.55, 0.55, 1)
+offset_top = 384.0
+offset_right = 384.0
+offset_bottom = 398.0
+scale = Vector2(3, 3)
+texture = ExtResource("71_toldo")
+stretch_mode = 1
+
+[node name="Meio-fio" type="ColorRect" parent="Telas/Painel/Arte"]
+offset_top = 522.0
+offset_right = 1152.0
+offset_bottom = 534.0
+color = Color(0.62, 0.62, 0.6, 1)
+
+[node name="Calcada" type="TextureRect" parent="Telas/Painel/Arte"]
+offset_top = 534.0
+offset_right = 384.0
+offset_bottom = 558.0
+scale = Vector2(3, 3)
+texture = ExtResource("60_calcada")
+stretch_mode = 1
+
+[node name="FundoBotoes" type="Panel" parent="Telas/Painel/Arte"]
+offset_left = 380.0
+offset_top = 264.0
+offset_right = 772.0
+offset_bottom = 528.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("fundo_botoes")
+
+[node name="Gari" type="TextureRect" parent="Telas/Painel/Arte"]
+offset_left = 150.0
+offset_top = 336.0
+offset_right = 174.0
+offset_bottom = 368.0
+scale = Vector2(6, 6)
+texture = SubResource("menu_gari")
+
+[node name="Notebook" type="TextureRect" parent="Telas/Painel/Arte"]
+offset_left = 790.0
+offset_top = 446.0
+offset_right = 816.0
+offset_bottom = 466.0
+scale = Vector2(4, 4)
+texture = SubResource("menu_notebook")
+flip_h = true
+
+[node name="Microondas" type="TextureRect" parent="Telas/Painel/Arte"]
+offset_left = 906.0
+offset_top = 446.0
+offset_right = 934.0
+offset_bottom = 466.0
+scale = Vector2(4, 4)
+texture = SubResource("menu_microondas")
+flip_h = true
+
+[node name="Fio" type="TextureRect" parent="Telas/Painel/Arte"]
+offset_left = 1012.0
+offset_top = 438.0
+offset_right = 1052.0
+offset_bottom = 460.0
+scale = Vector2(3.5, 3.5)
+texture = SubResource("menu_fio")
+flip_h = true
+
 [node name="Titulo" type="Label" parent="Telas/Painel"]
 anchor_right = 1.0
-offset_top = 190.0
-offset_bottom = 290.0
+offset_top = 110.0
+offset_bottom = 210.0
 theme_override_colors/font_color = Color(0.95, 0.42, 0.08, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 10
@@ -902,9 +1093,385 @@ horizontal_alignment = 1
 
 [node name="Texto" type="Label" parent="Telas/Painel"]
 anchor_right = 1.0
-offset_top = 310.0
-offset_bottom = 460.0
+offset_top = 225.0
+offset_bottom = 560.0
 theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+
+[node name="Menu" type="VBoxContainer" parent="Telas/Painel"]
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+offset_left = -180.0
+offset_top = 276.0
+offset_right = 180.0
+offset_bottom = 560.0
+theme_override_constants/separation = 2
+
+[node name="Jogar" type="Button" parent="Telas/Painel/Menu"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 29
+theme_override_styles/normal = SubResource("sem_foco")
+theme_override_styles/hover = SubResource("botao_ativo")
+theme_override_styles/pressed = SubResource("botao_ativo")
+theme_override_styles/focus = SubResource("botao_ativo")
+text = "Jogar"
+
+[node name="Continuar" type="Button" parent="Telas/Painel/Menu"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 29
+theme_override_styles/normal = SubResource("sem_foco")
+theme_override_styles/hover = SubResource("botao_ativo")
+theme_override_styles/pressed = SubResource("botao_ativo")
+theme_override_styles/focus = SubResource("botao_ativo")
+text = "Continuar"
+
+[node name="Controles" type="Button" parent="Telas/Painel/Menu"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 29
+theme_override_styles/normal = SubResource("sem_foco")
+theme_override_styles/hover = SubResource("botao_ativo")
+theme_override_styles/pressed = SubResource("botao_ativo")
+theme_override_styles/focus = SubResource("botao_ativo")
+text = "Controles"
+
+[node name="Configuracoes" type="Button" parent="Telas/Painel/Menu"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 29
+theme_override_styles/normal = SubResource("sem_foco")
+theme_override_styles/hover = SubResource("botao_ativo")
+theme_override_styles/pressed = SubResource("botao_ativo")
+theme_override_styles/focus = SubResource("botao_ativo")
+text = "Configurações"
+
+[node name="Creditos" type="Button" parent="Telas/Painel/Menu"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 29
+theme_override_styles/normal = SubResource("sem_foco")
+theme_override_styles/hover = SubResource("botao_ativo")
+theme_override_styles/pressed = SubResource("botao_ativo")
+theme_override_styles/focus = SubResource("botao_ativo")
+text = "Créditos"
+
+[node name="Recomecar" type="Button" parent="Telas/Painel/Menu"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 29
+theme_override_styles/normal = SubResource("sem_foco")
+theme_override_styles/hover = SubResource("botao_ativo")
+theme_override_styles/pressed = SubResource("botao_ativo")
+theme_override_styles/focus = SubResource("botao_ativo")
+text = "Voltar ao menu principal"
+
+[node name="Sair" type="Button" parent="Telas/Painel/Menu"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 29
+theme_override_styles/normal = SubResource("sem_foco")
+theme_override_styles/hover = SubResource("botao_ativo")
+theme_override_styles/pressed = SubResource("botao_ativo")
+theme_override_styles/focus = SubResource("botao_ativo")
+text = "Sair"
+
+[node name="TelaControles" type="Control" parent="Telas/Painel"]
+visible = false
+texture_filter = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Fundo" type="ColorRect" parent="Telas/Painel/TelaControles"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.07, 0.09, 0.12, 0.85)
+
+[node name="Titulo" type="Label" parent="Telas/Painel/TelaControles"]
+anchor_right = 1.0
+offset_top = 14.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(0.95, 0.42, 0.08, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 56
+text = "Controles"
+horizontal_alignment = 1
+
+[node name="Teclado" type="TextureRect" parent="Telas/Painel/TelaControles"]
+offset_left = 110.0
+offset_top = 112.0
+offset_right = 250.0
+offset_bottom = 170.0
+scale = Vector2(3, 3)
+texture = ExtResource("controles_teclado")
+
+[node name="NomeTeclado" type="Label" parent="Telas/Painel/TelaControles"]
+offset_left = 110.0
+offset_top = 292.0
+offset_right = 530.0
+offset_bottom = 322.0
+theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
+theme_override_font_sizes/font_size = 20
+text = "Teclado"
+horizontal_alignment = 1
+
+[node name="Controle" type="TextureRect" parent="Telas/Painel/TelaControles"]
+offset_left = 736.0
+offset_top = 92.0
+offset_right = 808.0
+offset_bottom = 142.0
+scale = Vector2(4, 4)
+texture = ExtResource("controles_controle")
+
+[node name="NomeControle" type="Label" parent="Telas/Painel/TelaControles"]
+offset_left = 736.0
+offset_top = 292.0
+offset_right = 1024.0
+offset_bottom = 322.0
+theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
+theme_override_font_sizes/font_size = 20
+text = "Controle (padrão Xbox)"
+horizontal_alignment = 1
+
+[node name="Centro" type="CenterContainer" parent="Telas/Painel/TelaControles"]
+anchor_right = 1.0
+offset_top = 330.0
+offset_bottom = 600.0
+mouse_filter = 2
+
+[node name="Legenda" type="GridContainer" parent="Telas/Painel/TelaControles/Centro"]
+layout_mode = 2
+theme_override_constants/h_separation = 26
+theme_override_constants/v_separation = 2
+columns = 4
+
+[node name="TelaConfiguracoes" type="Control" parent="Telas/Painel"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Fundo" type="ColorRect" parent="Telas/Painel/TelaConfiguracoes"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.07, 0.09, 0.12, 0.85)
+
+[node name="Titulo" type="Label" parent="Telas/Painel/TelaConfiguracoes"]
+anchor_right = 1.0
+offset_top = 60.0
+offset_bottom = 140.0
+theme_override_colors/font_color = Color(0.95, 0.42, 0.08, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 60
+text = "Configurações"
+horizontal_alignment = 1
+
+[node name="Centro" type="CenterContainer" parent="Telas/Painel/TelaConfiguracoes"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 150.0
+offset_bottom = -60.0
+mouse_filter = 2
+
+[node name="Lista" type="VBoxContainer" parent="Telas/Painel/TelaConfiguracoes/Centro"]
+layout_mode = 2
+theme_override_constants/separation = 26
+
+[node name="Geral" type="HBoxContainer" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Nome" type="Label" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/Geral"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Volume geral"
+
+[node name="Barra" type="HSlider" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/Geral"]
+custom_minimum_size = Vector2(340, 32)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/slider = SubResource("trilho")
+theme_override_styles/grabber_area = SubResource("trilho_cheio")
+theme_override_styles/grabber_area_highlight = SubResource("trilho_cheio")
+step = 5.0
+value = 100.0
+
+[node name="Valor" type="Label" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/Geral"]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "100%"
+horizontal_alignment = 2
+
+[node name="Musica" type="HBoxContainer" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Nome" type="Label" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/Musica"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Música"
+
+[node name="Barra" type="HSlider" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/Musica"]
+custom_minimum_size = Vector2(340, 32)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/slider = SubResource("trilho")
+theme_override_styles/grabber_area = SubResource("trilho_cheio")
+theme_override_styles/grabber_area_highlight = SubResource("trilho_cheio")
+step = 5.0
+value = 100.0
+
+[node name="Valor" type="Label" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/Musica"]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "100%"
+horizontal_alignment = 2
+
+[node name="Efeitos" type="HBoxContainer" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Nome" type="Label" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/Efeitos"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Efeitos sonoros"
+
+[node name="Barra" type="HSlider" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/Efeitos"]
+custom_minimum_size = Vector2(340, 32)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/slider = SubResource("trilho")
+theme_override_styles/grabber_area = SubResource("trilho_cheio")
+theme_override_styles/grabber_area_highlight = SubResource("trilho_cheio")
+step = 5.0
+value = 100.0
+
+[node name="Valor" type="Label" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/Efeitos"]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "100%"
+horizontal_alignment = 2
+
+[node name="TelaCheia" type="HBoxContainer" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Nome" type="Label" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/TelaCheia"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Tela cheia"
+
+[node name="Caixa" type="Button" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/TelaCheia"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("interruptor")
+theme_override_styles/hover = SubResource("interruptor")
+theme_override_styles/focus = SubResource("sem_foco")
+theme_override_styles/pressed = SubResource("botao_ativo")
+theme_override_styles/hover_pressed = SubResource("botao_ativo")
+toggle_mode = true
+text = "Desligada"
+
+[node name="Voltar" type="Button" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 29
+theme_override_styles/normal = SubResource("sem_foco")
+theme_override_styles/hover = SubResource("botao_ativo")
+theme_override_styles/pressed = SubResource("botao_ativo")
+theme_override_styles/focus = SubResource("botao_ativo")
+text = "Voltar"
+
+[node name="TextoCreditos" type="Label" parent="Telas/Painel"]
+visible = false
+anchor_right = 1.0
+offset_top = 648.0
+offset_bottom = 648.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_constants/line_spacing = 6
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+
+[node name="Dica" type="Label" parent="Telas/Painel"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -44.0
+theme_override_styles/normal = SubResource("faixa_dica")
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
+theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
 
 [node name="Cutscene" parent="." instance=ExtResource("12_cutscene")]

@@ -5,7 +5,7 @@
 - **Fase:** 1 a 3 aprovadas. Fase 4 elogiada pelo usuário, ainda sem teste com outra pessoa. Fase 5 em andamento, com a segunda fase do jogo aguardando avaliação.
 - **Projeto Godot:** criado na raiz, com cena principal em `jogo/main.tscn`.
 - **Repositório:** público em https://github.com/caioarraes/gari-adventures, com tudo enviado, incluindo a pasta `entrega/` e a release com o jogo para Windows.
-- **Próximo passo:** o usuário joga e avalia a fase 2 e as regras novas de cobre e células. Cada mudança atualiza [reciclagem.md](reciclagem.md) e, quando afetar o jogador, o manual e o relatório de [entrega.md](entrega.md). Entrega em 10/12/2026.
+- **Próximo passo:** o usuário joga e avalia a fase 2, as regras novas de cobre e células, e o menu com pausa e créditos. Cada mudança atualiza [reciclagem.md](reciclagem.md) e, quando afetar o jogador, o manual e o relatório de [entrega.md](entrega.md). Entrega em 10/12/2026.
 
 ## Registro
 
@@ -70,3 +70,14 @@
 - Fase 2, rua da subestação, criada com duas arenas em ondas, campo elétrico, subida e subestação (D-022). Ela fica mais adiante na mesma cena, e o gari chega com o que montou.
 - Chão, rua e fachadas estendidos nas duas fases para não aparecer vazio (D-023).
 - Teste das regras novas e jogador automático da fase 2 aprovados. Detalhes em [tecnico-godot.md](tecnico-godot.md).
+
+### 2026-12-04
+
+- A pedido do usuário, o jogo ganhou menu inicial, pausa com Esc, tela de controles e créditos que sobem depois da vitória e voltam ao menu (D-024).
+- Créditos com os nomes do Grupo 3, também preenchidos no relatório. A pedido do usuário, a linha sobre o Claude Code saiu dos créditos do jogo. O uso de IA continua registrado no relatório.
+- Menu inicial refeito com as artes do jogo: prédios, lojas, toldos e calçada em pixel, o gari andando e um notebook, um micro-ondas e um fio animados. Botões com destaque laranja e o HUD escondido no menu.
+- Teste do fluxo de menu, pausa e créditos com 13 verificações aprovado.
+- A pedido do usuário, cada apresentação de item ganhou a linha "Saiba mais em", com o nome de duas fontes reais. O texto "No jogo" da malha passava da tela e agora quebra linha.
+- A pedido do usuário, o jogo passou a aceitar controle de videogame no padrão Xbox, nos menus e na partida (D-025). Teste com eventos de botão e analógico aprovado em 18 verificações.
+- Tela de controles refeita com artes em pixel de um teclado e de um controle genérico no padrão Xbox, geradas por `ferramentas/gerar_controles.gd`. Cada ação tem uma cor, igual na tecla, no botão e na legenda.
+- A pedido do usuário, o menu e a pausa ganharam Configurações, com volumes de geral, música e efeitos e tela cheia, salvos entre partidas (D-026).

@@ -21,7 +21,7 @@ A garrafa PET, a bolsa, o pneu e o solado saíram do jogo em 2026-11-20. O uso r
 Valores e detalhes para teste. Não são decisões finais.
 
 - A vassourada derrota inimigos, que deixam o material no chão. Encostar o recolhe.
-- **Apresentação do item:** na primeira vez que o jogador monta o powerbank, a pistola-dínamo ou a malha, o jogo pausa e mostra uma tela animada com a cadeia inimigo → material → item, o uso real, um cuidado real e o efeito no jogo. Espaço completa a animação e depois fecha.
+- **Apresentação do item:** na primeira vez que o jogador monta o powerbank, a pistola-dínamo ou a malha, o jogo pausa e mostra uma tela animada com a cadeia inimigo → material → item, o uso real, um cuidado real, onde saber mais e o efeito no jogo. A linha "Saiba mais em" cita o nome de duas fontes de [reciclagem.md](reciclagem.md). Espaço completa a animação e depois fecha.
 - **Notebook:** inimigo básico. Anda de um lado para o outro e machuca no contato. Deixa uma célula.
 - **Powerbank:** cada 3 células montam um powerbank com a tecla Q, até 3. A pistola só guarda carga neles: 0 sem nenhum, depois 3, 6 e 9. Pode ser montado antes da pistola. Com os 3 montados, cada célula nova recarrega a pistola (D-021).
 - **Micro-ondas:** atira ondas na direção do gari quando ele está perto. Deixa um motor.
@@ -74,3 +74,10 @@ Cerca de 180 unidades, 4 ecopontos e foco em combate (D-022). Sequência:
 
 - **Arenas:** a grade fecha quando o gari entra na zona e abre quando a última onda acaba. Aberta, a grade fica suspensa no alto, à vista, e desce ou sobe deslizando com o som do portão. Antes ela surgia e sumia de uma vez, o que o usuário achou estranho. Se ele sair, por exemplo ao voltar a um ecoponto, a grade abre e a onda continua de onde parou.
 - **Entre fases:** a tela "Rua limpa!" aparece ao chegar ao caminhão da fase 1. Espaço leva o gari ao começo da fase 2, com vida cheia e todos os itens.
+
+## Menu, pausa e créditos (2026-12-04)
+
+- **Menu inicial:** o jogo abre pausado num menu com Jogar, Controles, Créditos e Sair. Setas escolhem, Espaço ou Enter confirmam (D-024). O fundo é uma rua em pixel feita com as texturas do cenário, com o gari andando no lugar e um notebook, um micro-ondas e um fio animados como na fase. O HUD fica escondido no menu e nos créditos.
+- **Pausa:** Esc durante a partida pausa o jogo, com Continuar, Controles e Voltar ao menu principal. Esc de novo volta ao jogo. Voltar ao menu recarrega a cena e perde o progresso.
+- **Configurações:** pelo menu inicial ou pela pausa. Três barras ajustam o volume geral, da música e dos efeitos, de 5 em 5%, com as setas ou o direcional. Zero deixa o canal mudo. Um botão liga e desliga a tela cheia. As escolhas ficam salvas para a próxima vez (D-026).
+- **Créditos:** abrem pelo menu ou depois da tela "Subestação religada!". Sobem sozinhos, e Espaço pula. Os do fim voltam ao menu. Os nomes do Grupo 3 ficam na constante `INTEGRANTES` de `jogo/tela.gd`.

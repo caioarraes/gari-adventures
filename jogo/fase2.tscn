@@ -508,7 +508,7 @@ outline_size = 14
 [node name="Placa4" type="Label3D" parent="Placas"]
 position = Vector3(17, 3.2, -1.9)
 pixel_size = 0.01
-text = "[F] Cada cobre repõe um ponto de aterramento"
+text = "[F ou Y] Cada cobre repõe um ponto de aterramento"
 font_size = 40
 outline_size = 14
 

@@ -9,6 +9,7 @@ const ITENS := {
 			["res://arte/powerbank.png", 1, "Powerbank"],
 		],
 		"real": "quando a bateria de um notebook para, quase sempre só algumas células estragaram, e o circuito de proteção desliga o conjunto inteiro. Técnicos e cooperativas abrem a carcaça, testam cada célula 18650 e usam as boas em powerbanks e lanternas de LED.",
+		"fonte": "Saiba mais em: Instructables, \"Re-using Lithium Ion Cells From Laptop Batteries\", e manual da GIZ",
 		"cuidado": "Cuidado real: células de lítio inchadas ou danificadas podem esquentar e pegar fogo. Elas devem ir para o descarte correto.",
 		"jogo": "No jogo: a pistola só guarda carga nos powerbanks. Cada um guarda 3 tiros.",
 	},
@@ -20,6 +21,7 @@ const ITENS := {
 			["res://arte/pistola.png", 1, "Pistola-dínamo"],
 		],
 		"real": "o pequeno motor que gira o prato do micro-ondas também funciona como gerador. Girando o eixo com uma manivela, ele produz eletricidade suficiente para carregar um celular ou acender uma lâmpada pequena.",
+		"fonte": "Saiba mais em: Instructables, \"Microwave Motor Crank Charger\", e Silicon Chip, \"The good bits in microwave ovens\"",
 		"cuidado": "Cuidado real: o capacitor do micro-ondas guarda alta tensão mesmo com o aparelho desligado. Só profissionais devem abrir a carcaça.",
 		"jogo": "No jogo: o dínamo gera carga aos poucos, mas ela só fica guardada nos powerbanks.",
 	},
@@ -31,6 +33,7 @@ const ITENS := {
 			["res://arte/malha.png", 1, "Malha de aterramento"],
 		],
 		"real": "desencapar fios descartados para recuperar o cobre é uma das reciclagens mais comuns no Brasil. O cobre pode ser reciclado muitas vezes sem perder qualidade e evita a mineração, que é a etapa de maior impacto ambiental do metal.",
+		"fonte": "Saiba mais em: UFMG, \"A reciclagem informal no Brasil\", e UNESP, estudo sobre a queima de cabos",
 		"cuidado": "Cuidado real: queimar fios para tirar o plástico solta fumaça tóxica. O certo é desencapar o fio.",
 		"jogo": "No jogo: a malha deixa você atravessar o chão eletrificado e levar a corrente ao gerador. Ela se gasta, e cada cobre repõe um ponto.",
 	},
@@ -48,6 +51,7 @@ var ja_mostrados := {}
 @onready var etapas: Array = [$Fundo/Cadeia/Etapa1, $Fundo/Cadeia/Etapa2, $Fundo/Cadeia/Etapa3]
 @onready var setas: Array = [$Fundo/Cadeia/Seta1, $Fundo/Cadeia/Seta2]
 @onready var real: Label = $Fundo/Real
+@onready var fonte: Label = $Fundo/Fonte
 @onready var cuidado: Label = $Fundo/Cuidado
 @onready var jogo: Label = $Fundo/Jogo
 @onready var continuar: Label = $Fundo/Continuar
@@ -68,6 +72,7 @@ func mostrar(item: String) -> void:
 
 	titulo.text = dados.titulo
 	real.text = "Na vida real: " + dados.real
+	fonte.text = dados.fonte
 	cuidado.text = dados.cuidado
 	jogo.text = dados.jogo
 	for i in etapas.size():
@@ -83,7 +88,7 @@ func mostrar(item: String) -> void:
 	fundo.modulate.a = 0.0
 	titulo.position.y = -60.0
 	real.visible_ratio = 0.0
-	for no in etapas + setas + [cuidado, jogo, continuar]:
+	for no in etapas + setas + [fonte, cuidado, jogo, continuar]:
 		no.modulate.a = 0.0
 	for etapa in etapas:
 		etapa.scale = Vector2(0.3, 0.3)
@@ -101,6 +106,7 @@ func mostrar(item: String) -> void:
 		tween.tween_property(etapas[i], "modulate:a", 1.0, 0.12)
 		tween.parallel().tween_property(etapas[i], "scale", Vector2.ONE, ATRASO_ETAPA).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(real, "visible_ratio", 1.0, real.text.length() / LETRAS_POR_SEGUNDO)
+	tween.tween_property(fonte, "modulate:a", 1.0, 0.3)
 	tween.tween_property(cuidado, "modulate:a", 1.0, 0.3)
 	tween.tween_property(jogo, "modulate:a", 1.0, 0.3)
 	tween.tween_callback(sons.get_node("Fabricar").play)

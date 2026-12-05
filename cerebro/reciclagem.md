@@ -2,7 +2,7 @@
 
 O que acontece de verdade com cada material e como isso aparece no jogo. Use para manter as mecânicas próximas do reaproveitamento real.
 
-Os textos das apresentações em `jogo/cutscene.gd` usam só o que está confirmado aqui. Ao mudar um item, atualize os dois.
+Os textos das apresentações em `jogo/cutscene.gd` usam só o que está confirmado aqui. A linha "Saiba mais em" de cada apresentação cita duas das fontes abaixo pelo nome. Ao mudar um item, atualize os dois.
 
 Marcações: **Confirmado** tem fonte. **Não confirmado** veio da ideia do usuário ou da prática comum, mas a pesquisa não encontrou fonte.
 
@@ -14,7 +14,7 @@ Marcações: **Confirmado** tem fonte. **Não confirmado** veio da ideia do usu�
 
 **Não confirmado:** uso em baterias de bicicletas elétricas. As fontes não trataram disso, e células de notebook costumam ser feitas para correntes baixas.
 
-**No jogo:** o notebook é o inimigo básico. Ele anda e machuca no contato, mas não atira. Derrotado, deixa uma célula boa. Cada 3 células montam um powerbank nas costas, até 2, e cada um aumenta em 3 a carga que a pistola guarda.
+**No jogo:** o notebook é o inimigo básico. Ele anda e machuca no contato, mas não atira. Derrotado, deixa uma célula boa. Cada 3 células montam um powerbank nas costas, até 3, e cada um guarda 3 de carga da pistola. Sem powerbank, a pistola não guarda carga.
 
 Fontes: [Instructables](https://www.instructables.com/Re-using-Lithium-Ion-Cells-From-Laptop-Batteries), [Hackaday](https://hackaday.com/2011/09/19/things-to-do-with-your-laptop-batteries-when-theyre-dead), [Make](https://makezine.com/article/science/18650-things-to-do-with-an-old-laptop-battery), [Roger Frost](https://www.rogerfrost.com/recycling-laptop-or-18650-lithium-batteries-in-a-diy-power-bank/), [The Hans India](https://www.thehansindia.com/news/international/smart-ways-to-reuse-old-laptop-battery-cells-safely-and-efficiently-1026731), [GIZ](https://www.giz.de/de/downloads/giz-2023-en-handbook-re-use-of-lithium-Ion-batteries-from-e-waste-ghanaian-context.pdf).
 
