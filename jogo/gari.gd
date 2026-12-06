@@ -43,6 +43,21 @@ const RECARGA_TIRO := 0.35
 const ALTURA_TIRO := 0.85
 const TEMPO_DINAMO := 1.2
 
+# Fase 2: cada item novo precisa de 3 materiais iguais. Depois do item montado,
+# o material recolhido não tem efeito.
+const PECAS_PARA_ITEM := 3
+const PLATAFORMA := preload("res://jogo/plataforma_impressa.tscn")
+# A plataforma dura 2 s. A próxima só sai 4 s depois da anterior, então nunca há duas.
+const RECARGA_IMPRESSAO := 4.0
+const ALCANCE_GANCHO := 7.5
+const VELOCIDADE_CABO := 16.0
+const TEMPO_MAXIMO_CABO := 1.2
+# O gari fica pendurado esta distância abaixo do gancho e é lançado para a frente.
+const ALTURA_PENDURADO := 1.7
+const LANCAMENTO := Vector2(8.0, 8.0)
+const DURACAO_LANCAMENTO := 0.45
+const VASSOURA_IMA := preload("res://arte/vassoura_ima.png")
+
 const QUADRO_PARADO := 0
 const QUADRO_ANDANDO := 1
 const QUADRO_SUBINDO := 3
@@ -57,6 +72,9 @@ var tempo_tiro := 0.0
 var tempo_dinamo := TEMPO_DINAMO
 var tempo_empurrao := 0.0
 var tempo_protecao := 0.0
+# Lado para onde o último choque do chão jogou o gari, e por quanto tempo ele vale.
+var lado_choque := 0.0
+var tempo_lado_choque := 0.0
 var tempo_passos := 0.0
 var olhando := 1.0
 
@@ -76,6 +94,24 @@ var desgaste := 0.0
 var tempo_aterrado := 0.0
 var carga_eletrica := 0.0
 
+var fase := 1
+var pecas := {"redutor": 0, "trilho": 0, "ima": 0, "ventoinha": 0, "placa": 0}
+var tem_guincho := false
+var tem_impressora := false
+var tem_varredor := false
+var tem_purificador := false
+var tem_fonte := false
+# Puxão do HD ou vento do ventilador neste quadro. Somado à velocidade de andar.
+var puxao := 0.0
+var gancho_mirado: Node3D = null
+var gancho_preso: Node3D = null
+var tempo_cabo := 0.0
+var tempo_impressao := 0.0
+# Gerador ligado pela fonte de bancada: o cabo fica desenhado até ele.
+var fonte_ligada_em: Node3D = null
+# Marcado pelo gerador da fase 2 a cada quadro em que o gari está encostado nele.
+var perto_do_gerador := false
+
 @onready var ponto_retorno := global_position
 @onready var sprite: Sprite3D = $Sprite
 @onready var arma: Sprite3D = $Faiscador
@@ -85,6 +121,9 @@ var carga_eletrica := 0.0
 @onready var faiscas_aterramento: GPUParticles3D = $Aterramento
 @onready var sons: Node = $"../Sons"
 @onready var cutscene: CanvasLayer = $"../Cutscene"
+@onready var carretel: Sprite3D = $Carretel
+@onready var cubo: Sprite3D = $Cubo
+@onready var cabo: MeshInstance3D = $Cabo
 
 
 func _physics_process(delta: float) -> void:
@@ -95,6 +134,44 @@ func _physics_process(delta: float) -> void:
 	else:
 		tempo_pulo = maxf(tempo_pulo - delta, 0.0)
 
+	if gancho_preso:
+		_puxar_pelo_cabo(delta)
+	else:
+		_andar(delta, no_chao)
+	puxao = 0.0
+	perto_do_gerador = false
+
+	move_and_slide()
+
+	tempo_protecao = maxf(tempo_protecao - delta, 0.0)
+	tempo_lado_choque = maxf(tempo_lado_choque - delta, 0.0)
+	tempo_aterrado = maxf(tempo_aterrado - delta, 0.0)
+	carga_eletrica = maxf(carga_eletrica - delta, 0.0)
+	faiscas_aterramento.emitting = tempo_aterrado > 0.0 or carga_eletrica > 0.0
+	_atualizar_golpe(delta)
+	_atualizar_tiro(delta)
+	_atualizar_visual(delta)
+	_mirar_gancho()
+	tempo_impressao = maxf(tempo_impressao - delta, 0.0)
+	if Input.is_action_just_pressed("montar"):
+		_montar_pistola()
+		_usar_guincho()
+	if Input.is_action_just_pressed("powerbank"):
+		_montar_powerbank()
+	if Input.is_action_just_pressed("aterramento"):
+		_fazer_malha()
+		_montar_fonte()
+	if Input.is_action_just_pressed("atirar"):
+		_usar_impressora()
+
+	if global_position.y < ALTURA_DE_RETORNO:
+		_perder_vida()
+		precisa_voltar = true
+	if precisa_voltar:
+		_voltar()
+
+
+func _andar(delta: float, no_chao: bool) -> void:
 	if not no_chao:
 		var gravidade := GRAVIDADE_QUEDA if velocity.y < 0.0 else GRAVIDADE
 		velocity.y = maxf(velocity.y - gravidade * delta, -QUEDA_MAXIMA)
@@ -116,29 +193,7 @@ func _physics_process(delta: float) -> void:
 		var taxa := ACELERACAO if direcao != 0.0 else FREIO
 		if not no_chao:
 			taxa *= CONTROLE_NO_AR
-		velocity.x = move_toward(velocity.x, direcao * VELOCIDADE, taxa * delta)
-
-	move_and_slide()
-
-	tempo_protecao = maxf(tempo_protecao - delta, 0.0)
-	tempo_aterrado = maxf(tempo_aterrado - delta, 0.0)
-	carga_eletrica = maxf(carga_eletrica - delta, 0.0)
-	faiscas_aterramento.emitting = tempo_aterrado > 0.0 or carga_eletrica > 0.0
-	_atualizar_golpe(delta)
-	_atualizar_tiro(delta)
-	_atualizar_visual(delta)
-	if Input.is_action_just_pressed("montar"):
-		_montar_pistola()
-	if Input.is_action_just_pressed("powerbank"):
-		_montar_powerbank()
-	if Input.is_action_just_pressed("aterramento"):
-		_fazer_malha()
-
-	if global_position.y < ALTURA_DE_RETORNO:
-		_perder_vida()
-		precisa_voltar = true
-	if precisa_voltar:
-		_voltar()
+		velocity.x = move_toward(velocity.x, direcao * VELOCIDADE + puxao, taxa * delta)
 
 
 func _perder_vida() -> void:
@@ -160,12 +215,14 @@ func _voltar() -> void:
 	velocity = Vector3.ZERO
 	tempo_empurrao = 0.0
 	tempo_protecao = DURACAO_PROTECAO
+	gancho_preso = null
 	reset_physics_interpolation()
 
 
 # Chamado pela tela entre fases: leva o gari, com tudo o que montou, ao início
 # da próxima fase.
 func levar_para(posicao: Vector3) -> void:
+	_soltar_cabo()
 	ponto_retorno = posicao
 	vida = VIDA_MAXIMA
 	carga_eletrica = 0.0
@@ -221,6 +278,9 @@ func _atualizar_visual(delta: float) -> void:
 	powerbank.flip_h = virado
 	arma.position.x = olhando * 0.45
 	powerbank.position.x = -olhando * 0.32
+	carretel.position.x = -olhando * 0.3
+	cubo.position.x = -olhando * 0.34
+	_desenhar_cabo()
 	sprite.visible = tempo_protecao == 0.0 or int(tempo_protecao * 12.0) % 2 == 0
 
 	var quadro := QUADRO_PARADO
@@ -295,7 +355,7 @@ func _perder_aterramento() -> void:
 	sons.get_node("Choque").play()
 
 
-func pisar_chao_eletrico(inicio_x: float) -> void:
+func pisar_chao_eletrico() -> void:
 	if aterrado():
 		if tempo_aterrado == 0.0:
 			sons.get_node("Aterrado").play()
@@ -305,13 +365,31 @@ func pisar_chao_eletrico(inicio_x: float) -> void:
 		if desgaste >= TEMPO_POR_PONTO:
 			_perder_aterramento()
 		return
+	sons.get_node("Choque").play()
+	ferir_no_chao()
+
+
+# Chão que machuca (eletrificado ou com pregos): tira 1 de vida e joga o gari
+# de volta para o lado de onde ele veio. Quem entra pela direita, como ao levar
+# um empurrão, volta para a direita.
+func ferir_no_chao() -> void:
 	if tempo_protecao == 0.0:
 		tempo_protecao = DURACAO_PROTECAO
-		sons.get_node("Choque").play()
 		_perder_vida()
-	var lado := signf(inicio_x - global_position.x)
-	velocity = Vector3(lado * absf(CHOQUE.x), CHOQUE.y, 0.0)
+	# Se cair de novo no trecho logo depois, continua indo para o mesmo lado.
+	if tempo_lado_choque == 0.0:
+		lado_choque = -signf(velocity.x) if velocity.x != 0.0 else -olhando
+	tempo_lado_choque = DURACAO_PROTECAO
+	velocity = Vector3(lado_choque * absf(CHOQUE.x), CHOQUE.y, 0.0)
 	tempo_empurrao = DURACAO_CHOQUE
+
+
+# Fumaça de cabo queimado, sem o purificador.
+func tossir() -> void:
+	if tempo_protecao > 0.0:
+		return
+	tempo_protecao = DURACAO_PROTECAO
+	_perder_vida()
 
 
 func entregar_carga() -> bool:
@@ -352,6 +430,7 @@ func empurrar(origem_x: float, eletrico := false) -> void:
 	if tempo_protecao > 0.0:
 		return
 	tempo_protecao = DURACAO_PROTECAO
+	_soltar_cabo()
 	if eletrico:
 		_perder_aterramento()
 	_perder_vida()
@@ -360,3 +439,151 @@ func empurrar(origem_x: float, eletrico := false) -> void:
 		lado = -olhando
 	velocity = Vector3(lado * EMPURRAO.x, EMPURRAO.y, 0.0)
 	tempo_empurrao = DURACAO_EMPURRAO
+
+
+# Fim da fase 1: powerbank, pistola, malha e materiais ficam no caminhão.
+func deixar_itens_no_caminhao() -> void:
+	fase = 2
+	celulas = 0
+	powerbanks = 0
+	motores = 0
+	tem_arma = false
+	energia = 0
+	energia_maxima = ENERGIA_INICIAL
+	cobre = 0
+	tem_malha = false
+	aterramento = 0
+	arma.visible = false
+	powerbank.visible = false
+
+
+func guardar_peca(tipo: String) -> void:
+	sons.get_node("Coleta").play()
+	if _item_montado(tipo):
+		return
+	pecas[tipo] = mini(pecas[tipo] + 1, PECAS_PARA_ITEM)
+	# Varredor e purificador ficam sempre ligados: montam sozinhos.
+	if tipo == "ima" and pecas.ima == PECAS_PARA_ITEM:
+		pecas.ima = 0
+		tem_varredor = true
+		vassoura.texture = VASSOURA_IMA
+		_fabricar("varredor")
+	elif tipo == "ventoinha" and pecas.ventoinha == PECAS_PARA_ITEM:
+		pecas.ventoinha = 0
+		tem_purificador = true
+		cubo.visible = true
+		_fabricar("purificador")
+
+
+func _item_montado(tipo: String) -> bool:
+	match tipo:
+		"redutor":
+			return tem_guincho
+		"trilho":
+			return tem_impressora
+		"ima":
+			return tem_varredor
+		"ventoinha":
+			return tem_purificador
+		_:
+			return tem_fonte
+
+
+func _fabricar(item: String) -> void:
+	sons.get_node("Fabricar").play()
+	cutscene.mostrar(item)
+
+
+func _usar_guincho() -> void:
+	if not tem_guincho:
+		if pecas.redutor >= PECAS_PARA_ITEM:
+			pecas.redutor = 0
+			tem_guincho = true
+			carretel.visible = true
+			_fabricar("guincho")
+		return
+	if gancho_mirado == null or gancho_preso != null:
+		return
+	gancho_preso = gancho_mirado
+	tempo_cabo = TEMPO_MAXIMO_CABO
+	tempo_empurrao = 0.0
+	sons.get_node("Chicote").play()
+
+
+# O gancho mais perto, acima do gari e à frente dele (ou quase em cima).
+func _mirar_gancho() -> void:
+	gancho_mirado = null
+	if not tem_guincho or gancho_preso:
+		return
+	var melhor := ALCANCE_GANCHO
+	for gancho: Node3D in get_tree().get_nodes_in_group("ganchos"):
+		var distancia := gancho.global_position - global_position
+		if distancia.y < 1.5 or distancia.x * olhando < -0.5:
+			continue
+		if distancia.length() < melhor:
+			melhor = distancia.length()
+			gancho_mirado = gancho
+
+
+func _puxar_pelo_cabo(delta: float) -> void:
+	tempo_cabo -= delta
+	var alvo := gancho_preso.global_position - Vector3(0.0, ALTURA_PENDURADO, 0.0)
+	var falta := alvo - global_position
+	if falta.length() < 0.4 or tempo_cabo <= 0.0:
+		_soltar_cabo()
+		velocity = Vector3(olhando * LANCAMENTO.x, LANCAMENTO.y, 0.0)
+		# Segura o impulso um pouco, para o lançamento não parar sem o jogador.
+		tempo_empurrao = DURACAO_LANCAMENTO
+		return
+	velocity = falta.normalized() * VELOCIDADE_CABO
+
+
+func _soltar_cabo() -> void:
+	gancho_preso = null
+
+
+func _usar_impressora() -> void:
+	if not tem_impressora:
+		if pecas.trilho >= PECAS_PARA_ITEM:
+			pecas.trilho = 0
+			tem_impressora = true
+			_fabricar("impressora")
+		return
+	if tempo_impressao > 0.0:
+		return
+	tempo_impressao = RECARGA_IMPRESSAO
+	# No ar, a plataforma sai embaixo dos pés. No chão, sai um degrau à frente.
+	var posicao := global_position + Vector3(olhando * 0.6, -0.05, 0.0)
+	if is_on_floor():
+		posicao = global_position + Vector3(olhando * 1.8, 1.3, 0.0)
+	var plataforma := PLATAFORMA.instantiate()
+	plataforma.position = posicao
+	get_parent().add_child(plataforma)
+	sons.get_node("Fabricar").play()
+
+
+func _montar_fonte() -> void:
+	if tem_fonte or pecas.placa < PECAS_PARA_ITEM:
+		return
+	pecas.placa = 0
+	tem_fonte = true
+	_fabricar("fonte")
+
+
+func ligar_fonte_em(alvo: Node3D) -> void:
+	fonte_ligada_em = alvo
+
+
+# Cabo do guincho até o gancho, ou da fonte de bancada até o gerador.
+func _desenhar_cabo() -> void:
+	var alvo: Node3D = gancho_preso
+	if alvo == null and fonte_ligada_em and global_position.distance_to(fonte_ligada_em.global_position) < 5.0:
+		alvo = fonte_ligada_em
+	cabo.visible = alvo != null
+	if alvo == null:
+		return
+	var de := global_position + Vector3(olhando * 0.3, 1.0, 0.1)
+	var ate := alvo.global_position + (Vector3(0.0, -0.3, 0.1) if alvo == gancho_preso else Vector3(0.0, 1.2, -0.4))
+	cabo.global_position = (de + ate) / 2.0
+	cabo.scale = Vector3(de.distance_to(ate), 1.0, 1.0)
+	cabo.rotation = Vector3(0.0, 0.0, atan2(ate.y - de.y, ate.x - de.x))

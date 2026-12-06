@@ -67,3 +67,23 @@ Fontes: [Textile World](https://www.textileworld.com/textile-world/fiber-world/2
 - **Bateria de notebook:** lanterna de LED. O usuário decidiu não usar por enquanto.
 - **Micro-ondas:** ímãs, ventoinha e transformador.
 - **Pneu:** asfalto-borracha e pisos de parquinho, caso volte ao jogo.
+
+## Candidatos a inimigo (2026-12-06)
+
+**Não confirmado:** achados por busca, sem abrir as páginas. Abra e confirme antes de pôr no jogo.
+
+- **HD:** cada HD de 3,5 polegadas tem 2 ímãs de neodímio, reaproveitados em suportes magnéticos. O ímã é quebradiço, e os dados devem ser apagados antes. [Make](https://makezine.com/article/science/energy/salvage-neodymium-magnets-old-hard-drive/), [Instructables](https://instructables.com/Reusing-Old-Hard-Drive-Magnets).
+- **Fonte de computador:** fontes ATX viram fontes de bancada. Mexer dentro tira a isolação de segurança, e a saída precisa de fusíveis. [Instructables](https://instructables.com/ATX-Bench-Power-Supply), [MakeUseOf](https://www.makeuseof.com/tag/how-to-make-a-bench-power-supply-from-an-old-atx-psu/), [Elektor](https://www.elektormagazine.com/news/atx-to-bench-top-lab-power-supply-adapter-120619).
+- **Ventilador:** o motor vira pequeno gerador eólico, com pouca energia. [Instructables](https://www.instructables.com/Old-PC-Fan-Wind-Turbine-in-10-Minutes), [Make](https://makezine.com/projects/backyard-wind-power/).
+- **Impressora:** motores reaproveitados em robôs, plotters e CNC caseiras. Muitas jato de tinta novas usam motor comum, e não de passo. [Instructables](https://www.instructables.com/How-to-Salvage-Useful-Parts-From-Old-Printers), [Hackaday](https://hackaday.com/2014/01/11/printer-up-cycled-cnc-machine-uses-more-than-just-the-stepper-motors).
+- **Parafusadeira sem fio:** baterias de ferramentas a lítio têm células 18650 que podem ser testadas e reaproveitadas. Células que perdem carga sozinhas têm curto interno. Baterias antigas de níquel-cádmio não têm 18650. [Instructables](https://www.instructables.com/How-to-Salvage-and-Repackage-Old-18650-Li-ion-Cell), [tspi.at](https://tspi.at/2025/04/15/recover18650.html).
+
+### Itens da fase 2 (2026-12-06)
+
+**Não confirmado:** achados por busca, sem abrir as páginas. Implementados no jogo, nas telas de montagem e nos créditos. A fase 2 não tem células, motores nem cobre da fase 1.
+
+- **Guincho de parafusadeira:** guinchos manuais adaptados para girar com parafusadeira puxam barcos e cargas. Parafusadeiras comuns ficam fracas com carga pesada e não aguentam chuva. [Good Old Boat](https://goodoldboat.com/?p=129589), [Tractor by Net](https://www.tractorbynet.com/forums/threads/cordless-drill-winch-from-hand-winch.444778/post-6147699).
+- **Impressora de plataformas:** em 2013, no Togo, Kodjo Afate Gnikou montou a impressora 3D W.Afate com peças de lixo eletrônico, por cerca de 100 dólares. Os motores foram comprados novos. [Global Voices](https://globalvoices.org/2013/12/18/made-in-togo-a-3d-printer-made-from-recycled-e-waste/), [3DPrint.com](https://3dprint.com/266672/tongos-woelab-has-produced-over-20-3d-printers-made-from-e-waste/).
+- **Varredor magnético:** varredores magnéticos tiram pregos e parafusos das ruas; ímãs de HD montam um caseiro. [Instructables](https://instructables.com/Magnet-Sweeper), [The Drive](https://www.thedrive.com/news/atlanta-magnet-man-trawls-nails-off-the-streets-with-his-bike-trailer).
+- **Purificador de ar:** a caixa Corsi-Rosenthal junta ventilador e 4 filtros. O NIOSH mediu até 73% menos partículas numa sala de teste, e a EPA não a recomenda como troca permanente. Usa um ventilador que funciona. [CDC/NIOSH](https://www.cdc.gov/niosh/bulletin/2023/diy-filtration.html), [Brown](https://www.brown.edu/news/2022-12-23/corsi-cubes-study).
+- **Fonte de bancada:** fontes ATX viram fontes de bancada com 3,3, 5 e 12 V. Os capacitores guardam carga com a fonte desligada. [Make](https://makezine.com/article/technology/turn-an-atx-power-supply-into), [MakeUseOf](https://www.makeuseof.com/tag/how-to-make-a-bench-power-supply-from-an-old-atx-psu/).

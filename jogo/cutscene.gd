@@ -37,6 +37,66 @@ const ITENS := {
 		"cuidado": "Cuidado real: queimar fios para tirar o plástico solta fumaça tóxica. O certo é desencapar o fio.",
 		"jogo": "No jogo: a malha deixa você atravessar o chão eletrificado e levar a corrente ao gerador. Ela se gasta, e cada cobre repõe um ponto.",
 	},
+	"guincho": {
+		"titulo": "Guincho de parafusadeira",
+		"etapas": [
+			["res://arte/parafusadeira.png", 2, "Parafusadeira"],
+			["res://arte/redutor.png", 1, "Motor com redução"],
+			["res://arte/guincho.png", 1, "Guincho"],
+		],
+		"real": "o motor de uma parafusadeira vem com uma caixa de redução, que troca velocidade por força. Com um adaptador no lugar da manivela, ela gira guinchos manuais e ajuda a puxar barcos, toras e cargas.",
+		"fonte": "Saiba mais em: Good Old Boat, guincho de veleiro com parafusadeira, e fórum Tractor by Net",
+		"cuidado": "Cuidado real: parafusadeiras comuns ficam fracas com carga pesada e não aguentam chuva.",
+		"jogo": "No jogo: perto de um gancho aceso, R ou RB lança o cabo, e o motor puxa você até lá.",
+	},
+	"impressora": {
+		"titulo": "Impressora de plataformas",
+		"etapas": [
+			["res://arte/impressora.png", 2, "Impressora"],
+			["res://arte/trilho.png", 1, "Trilho e motor"],
+			["res://arte/impressora_3d.png", 1, "Impressora 3D"],
+		],
+		"real": "em 2013, no Togo, Kodjo Afate Gnikou montou uma impressora 3D com trilhos e peças de impressoras, scanners e computadores do lixo eletrônico, por cerca de 100 dólares. O WoeLab, em Lomé, já fez mais de 20.",
+		"fonte": "Saiba mais em: Global Voices, \"Made in Togo\", e 3DPrint.com, WoeLab",
+		"cuidado": "Cuidado real: nem tudo vem do lixo. Os motores tiveram de ser comprados novos, e é difícil achar as mesmas peças para cada máquina.",
+		"jogo": "No jogo: K ou B imprime uma plataforma. No ar, ela sai embaixo dos pés. Dura 2 segundos, e a próxima sai 4 segundos depois.",
+	},
+	"varredor": {
+		"titulo": "Varredor magnético",
+		"etapas": [
+			["res://arte/hd.png", 2, "HD"],
+			["res://arte/ima.png", 1, "Ímã de neodímio"],
+			["res://arte/varredor.png", 1, "Varredor"],
+		],
+		"real": "varredores magnéticos tiram pregos e parafusos das ruas antes que furem pneus. Cada HD velho tem ímãs de neodímio muito fortes, e alguns deles numa barra já montam um varredor caseiro.",
+		"fonte": "Saiba mais em: Instructables, \"Magnet Sweeper\", e The Drive, ímã que limpa as ruas de Atlanta",
+		"cuidado": "Cuidado real: o ímã é quebradiço e belisca os dedos. Os dados do disco devem ser apagados antes.",
+		"jogo": "No jogo: fica sempre ligado. Puxa materiais de longe e limpa os pregos do chão.",
+	},
+	"purificador": {
+		"titulo": "Purificador de ar caseiro",
+		"etapas": [
+			["res://arte/ventilador.png", 2, "Ventilador"],
+			["res://arte/ventoinha.png", 1, "Ventoinha"],
+			["res://arte/purificador.png", 1, "Purificador"],
+		],
+		"real": "a caixa Corsi-Rosenthal junta um ventilador e 4 filtros de ar-condicionado num purificador barato. Em testes do NIOSH, numa sala de aula simulada, ela tirou até 73% das partículas do ar.",
+		"fonte": "Saiba mais em: CDC/NIOSH, purificadores caseiros, e Universidade Brown, estudo das caixas",
+		"cuidado": "Cuidado real: frestas na montagem tiram a eficiência, e ela não substitui para sempre um purificador comprado.",
+		"jogo": "No jogo: fica sempre ligado. Abre uma bolha de ar limpo na fumaça, que não tira mais vida.",
+	},
+	"fonte": {
+		"titulo": "Fonte de bancada",
+		"etapas": [
+			["res://arte/fonte.png", 2, "Fonte de PC"],
+			["res://arte/placa.png", 1, "Placa da fonte"],
+			["res://arte/fonte_bancada.png", 1, "Fonte de bancada"],
+		],
+		"real": "a fonte de um computador velho entrega 3,3, 5 e 12 volts com bastante corrente. Com bornes na saída, ela vira uma fonte de bancada para testar e alimentar projetos de eletrônica.",
+		"fonte": "Saiba mais em: Make, \"Turn an ATX power supply into a lab PSU\", e MakeUseOf",
+		"cuidado": "Cuidado real: os capacitores podem guardar carga mesmo com a fonte desligada, e a fonte modificada não volta para o computador.",
+		"jogo": "No jogo: encoste no gerador da subestação e aperte F ou Y para ligá-lo.",
+	},
 }
 
 const DURACAO_ENTRADA := 0.35

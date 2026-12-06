@@ -71,6 +71,16 @@
 [ext_resource type="Texture2D" path="res://arte/fio.png" id="menu_fio"]
 [ext_resource type="Texture2D" path="res://arte/teclado.png" id="controles_teclado"]
 [ext_resource type="Texture2D" path="res://arte/controle.png" id="controles_controle"]
+[ext_resource type="Texture2D" path="res://arte/carretel.png" id="gari_carretel"]
+[ext_resource type="Texture2D" path="res://arte/purificador.png" id="gari_cubo"]
+
+[sub_resource type="StandardMaterial3D" id="material_cabo"]
+shading_mode = 0
+albedo_color = Color(0.85, 0.87, 0.9, 1)
+
+[sub_resource type="BoxMesh" id="malha_cabo"]
+material = SubResource("material_cabo")
+size = Vector3(1, 0.05, 0.05)
 
 [sub_resource type="ProceduralSkyMaterial" id="ceu_material"]
 sky_top_color = Color(0.36, 0.62, 0.86, 1)
@@ -379,6 +389,26 @@ pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("12_pistola")
+
+[node name="Carretel" type="Sprite3D" parent="Gari"]
+visible = false
+position = Vector3(-0.3, 0.45, 0.06)
+pixel_size = 0.053
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("gari_carretel")
+
+[node name="Cubo" type="Sprite3D" parent="Gari"]
+visible = false
+position = Vector3(-0.34, 1.0, -0.04)
+pixel_size = 0.045
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("gari_cubo")
+
+[node name="Cabo" type="MeshInstance3D" parent="Gari"]
+visible = false
+mesh = SubResource("malha_cabo")
 
 [node name="Aterramento" type="GPUParticles3D" parent="Gari"]
 position = Vector3(0, 0.05, 0)
@@ -1042,7 +1072,7 @@ stretch_mode = 1
 offset_left = 380.0
 offset_top = 264.0
 offset_right = 772.0
-offset_bottom = 528.0
+offset_bottom = 578.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("fundo_botoes")
 
@@ -1093,10 +1123,13 @@ horizontal_alignment = 1
 
 [node name="Texto" type="Label" parent="Telas/Painel"]
 anchor_right = 1.0
+offset_left = 90.0
 offset_top = 225.0
+offset_right = -90.0
 offset_bottom = 560.0
 theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="Menu" type="VBoxContainer" parent="Telas/Painel"]
 anchor_left = 0.5
@@ -1122,7 +1155,25 @@ theme_override_styles/normal = SubResource("sem_foco")
 theme_override_styles/hover = SubResource("botao_ativo")
 theme_override_styles/pressed = SubResource("botao_ativo")
 theme_override_styles/focus = SubResource("botao_ativo")
-text = "Jogar"
+text = "Jogar fase 1"
+
+[node name="Fase2" type="Button" parent="Telas/Painel/Menu"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 29
+theme_override_styles/normal = SubResource("sem_foco")
+theme_override_styles/hover = SubResource("botao_ativo")
+theme_override_styles/pressed = SubResource("botao_ativo")
+theme_override_styles/focus = SubResource("botao_ativo")
+theme_override_styles/disabled = SubResource("sem_foco")
+text = "Jogar fase 2"
 
 [node name="Continuar" type="Button" parent="Telas/Painel/Menu"]
 layout_mode = 2

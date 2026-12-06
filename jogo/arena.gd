@@ -15,10 +15,19 @@ signal vencida
 
 const ALTURA_ABERTA := 5.0
 const DURACAO_GRADE := 0.35
+# Inimigo de onda nova pisca por este tempo antes de agir, sem tocar nem ser tocado.
+const AVISO := 1.2
+# E só começa a agir com o gari a pelo menos esta distância, ou depois de
+# AVISO_MAXIMO, para não travar a onda com o gari parado ao lado.
+const DISTANCIA_SEGURA := 2.5
+const AVISO_MAXIMO := 3.0
 
 var ondas: Array[Node3D] = []
 var onda_atual := 0
 var fechada := false
+# Inimigos da onda atual que ainda estão piscando, antes de agir.
+var chegando: Array[Node3D] = []
+var tempo_aviso := 0.0
 
 @onready var zona: Area3D = $Zona
 @onready var barreiras: Node3D = $Barreiras
@@ -35,14 +44,19 @@ func _ready() -> void:
 	_fechar(false, false)
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	var gari_dentro := not zona.get_overlapping_bodies().is_empty()
+	# A zona começa um pouco depois das grades. Com a arena fechada, encostar na
+	# grade não abre: só abre se o gari saiu de entre as grades, como ao perder a vida.
+	if fechada and not gari_dentro:
+		gari_dentro = _entre_grades()
 	if gari_dentro != fechada:
 		_fechar(gari_dentro)
 	if not fechada:
 		return
 	if not ondas[onda_atual].visible:
 		_ligar_onda(ondas[onda_atual], true)
+	_avisar_chegada(delta)
 	if _inimigos_vivos(ondas[onda_atual]) > 0:
 		return
 	onda_atual += 1
@@ -54,6 +68,12 @@ func _physics_process(_delta: float) -> void:
 	vencida.emit()
 
 
+func _entre_grades() -> bool:
+	var x: float = get_tree().get_first_node_in_group("gari").global_position.x
+	var grades := barreiras.get_children()
+	return x > grades[0].global_position.x and x < grades[1].global_position.x
+
+
 func _inimigos_vivos(onda: Node3D) -> int:
 	var vivos := 0
 	for filho in onda.get_children():
@@ -63,10 +83,35 @@ func _inimigos_vivos(onda: Node3D) -> int:
 
 
 # Onda desligada fica invisível e fora da física: não anda, não atira e não
-# pode ser atingida.
+# pode ser atingida. Ao ligar, cada inimigo começa piscando, ainda desligado.
 func _ligar_onda(onda: Node3D, ligada: bool) -> void:
 	onda.visible = ligada
 	onda.process_mode = Node.PROCESS_MODE_INHERIT if ligada else Node.PROCESS_MODE_DISABLED
+	if not ligada:
+		return
+	tempo_aviso = 0.0
+	for filho in onda.get_children():
+		if filho.has_method("derrotar"):
+			filho.process_mode = Node.PROCESS_MODE_DISABLED
+			chegando.append(filho)
+
+
+# Os inimigos que estão chegando piscam no lugar onde vão aparecer. Depois do
+# aviso, cada um passa a agir quando o gari não está em cima dele, ou ao fim
+# do aviso máximo.
+func _avisar_chegada(delta: float) -> void:
+	if chegando.is_empty():
+		return
+	tempo_aviso += delta
+	var gari: Node3D = get_tree().get_first_node_in_group("gari")
+	for inimigo in chegando.duplicate():
+		var distancia := Vector2(inimigo.global_position.x - gari.global_position.x, inimigo.global_position.y - gari.global_position.y).length()
+		if tempo_aviso >= AVISO_MAXIMO or (tempo_aviso >= AVISO and distancia > DISTANCIA_SEGURA):
+			inimigo.visible = true
+			inimigo.process_mode = Node.PROCESS_MODE_INHERIT
+			chegando.erase(inimigo)
+		else:
+			inimigo.visible = int(tempo_aviso * 10.0) % 2 == 0
 
 
 # Abertas, as grades ficam suspensas no alto, à vista, como portões de correr.

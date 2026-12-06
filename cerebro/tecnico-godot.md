@@ -116,6 +116,30 @@ Modelos oficiais 4.7.2 conferidos pelo SHA-512 publicado e instalados só com os
 - **Jogador automático da fase 2:** venceu em cerca de 76 s, começando com 2 powerbanks e a malha com 2 pontos. Venceu as duas arenas, inclusive voltando à arena final depois de perder a vida, subiu o muro pelas plataformas e voltou ao chão para levar a corrente ao gerador. Levou 16 danos, por jogar sem cuidado.
 - **Não testado:** a fase 1 inteira com o jogador automático depois das regras novas. O layout jogável dela não mudou.
 
+## Fase 2 com aparelhos e itens próprios (2026-12-06)
+
+- **Arte:** `ferramentas/gerar_fase2.gd` gera os 5 inimigos, as 5 peças, os 7 sprites de item (guincho, carretel, impressora 3D, varredor, vassoura com ímã, purificador, fonte de bancada) e os elementos papel, vento, descarga, plataforma impressa, gancho, pregos e fumaça. PNG novo precisa de `--headless --import` antes de rodar.
+- **Cenas novas em `jogo/`:** `parafusadeira`, `impressora`, `hd`, `ventilador`, `fonte`, `papel`, `peca.gd` com uma cena por peça, `gancho`, `pregos`, `fumaca` e `plataforma_impressa`. O papel reusa `faisca.gd`, que ganhou `gravidade`.
+- **Gari:** `fase`, `pecas` e os `tem_*` dos itens novos. `puxao` soma ao andar e é zerado depois do `move_and_slide()`; HD e ventilador o preenchem no mesmo quadro, porque o gari processa antes da fase 2 na árvore. O mesmo vale para `perto_do_gerador`. `deixar_itens_no_caminhao()` zera os itens da fase 1 na transição.
+- **Guincho:** o cabo é um `MeshInstance3D` esticado entre o gari e o gancho. Ao soltar, o gari é lançado com (8, 8) e `tempo_empurrao` impede que o andar freie o lançamento.
+- **Ajustes achados no teste:** o lançamento do guincho caía em cima do HD em x = 72; o HD foi para 73,3 e o gancho para 66,5. O ímã arrastava o gari até o dano de contato, que saiu (D-028). A placa dos pregos ficava atrás do muro e foi para (123, 2,4). O HUD duplicava as linhas com as bolinhas brancas da linha das células; as bolinhas copiadas são apagadas.
+- **Teste da fase 2:** 32 verificações passaram: transição sem itens, peças e montagem de cada item, peça a mais sem efeito, varredor puxando peças e limpando pregos, pregos ferindo sem varredor, travessia com o guincho e com plataformas impressas, fumaça ferindo e bolha do purificador, puxão do HD, empurrão do ventilador, folha da impressora, descarga da fonte, investida da parafusadeira, gerador com a fonte de bancada e vitória. Os testes de menu (13), configurações (15) e controle (18) continuam passando, rodados com janela porque salvam capturas.
+- **Não testado:** uma partida inteira da fase 2 jogada à mão.
+
+## Testes de jogabilidade da fase 2 (2026-12-06)
+
+- **Jogador automático por estilo:** `bot_estilos.gd`, na pasta de rascunho da sessão, joga a fase 2 sem teletransporte. O estilo vem depois de `--`: `completo`, `sem_guincho`, `sem_impressora`, `corredor` (só luta com o que está no caminho), `sem_hd` e `sem_ventilador` (pulam os HDs ou ventiladores soltos). Quando falta o varredor ou o purificador antes do trecho que o exige, ele volta para caçar o aparelho, como quem lê a placa. Para sozinho depois de 25 s sem avançar.
+- **Resultado:** completo, sem guincho, sem impressora e corredor venceram em 57 a 69 s, com 3 ou 4 perdas de vida. Sem HD e sem ventilador não venceram.
+- **Sem ventilador:** a fumaça tira 1 de vida a cada 1,5 s. Do ecoponto em x = 127, o gari chega às fontes e impressoras em x = 160 com 1 de vida e morre. Em 100 s, o bot perdeu 13 vidas e não terminou a subestação. Os 3 ventiladores soltos ficam antes dela (87, 108 e 120).
+- **Sem HD:** o ventilador em x = 120 fica sobre os pregos, e a ventoinha dele cai nos pregos. O bot não a pegou. Um teste à parte mostrou que dá para pegá-la pulando da direita, ao custo de 1 ou 2 de vida.
+- **Corredor:** os inimigos soltos da subida ficam no caminho, sobre as plataformas, então quem só luta com o que bloqueia acaba derrotando quase todos e montando todos os itens.
+- **Mortes comuns a todos:** a descarga da fonte em x = 50, na onda 2 do pátio. A vassourada alcança cerca de 2,4 de distância e a descarga, cerca de 2,3.
+- **Bugs achados e corrigidos:** a arena abria com o gari encostado na grade da direita, fora da zona mas entre as grades; o bot saiu da subestação no meio da onda 2 e venceu sem lutar as ondas 2 e 3. `arena.gd` agora só abre se o gari saiu de entre as grades. O choque do chão jogava o gari mais para dentro quando ele entrava pela direita (D-030).
+- **Seletor de fases:** `teste_seletor.gd` passou nas 15 verificações, com clique de mouse no botão trancado, seta para baixo, liberação salva e partida na fase 2 só com a vassoura. Ele guarda e devolve `user://configuracoes.cfg`.
+- **Cuidado com o arquivo do usuário:** vencer a fase 1 num teste grava a fase 2 liberada em `user://configuracoes.cfg`, o mesmo arquivo do jogo de verdade. Os testes de regras, menu, controle, configurações e o bot longo agora guardam o arquivo no começo e o devolvem em `_finalize()`.
+- **Aviso e impressora (2026-12-06):** `teste_aviso.gd` passou nas 11 verificações: inimigo da onda desligado no aviso, esperando o gari sair de cima, sem dano ao gari, e impressora com uma plataforma, 2 s de duração e 4 s de recarga. O teste de travessia com a impressora em `teste_fase2.gd` passou a pular da beira e da ponta da plataforma. O bot ignora inimigos que ainda piscam e só desiste depois de 60 s sem avançar.
+- **Testes antigos:** fase 2 (32), regras (14, com a verificação de itens trocada para D-027), menu (13), configurações (15) e controle (18) passaram depois das mudanças.
+
 ## Menu, pausa e créditos (2026-12-04)
 
 - `jogo/tela.gd` guarda o estado da tela num texto: menu, controles, creditos, jogando, pausa, entre_fases, fim ou creditos_finais. O CanvasLayer `Telas` processa sempre, porque quase todas essas telas pausam a árvore.

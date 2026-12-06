@@ -1,6 +1,6 @@
 # Gari Adventures
 
-Plataforma 2.5D feito na Godot, em que um gari reaproveita os próprios inimigos para ficar mais forte. Baterias de notebook viram powerbanks. Motores de micro-ondas viram uma pistola-dínamo. Fios usados viram cobre para uma malha de aterramento.
+Plataforma 2.5D feito na Godot, em que um gari reaproveita os próprios inimigos para ficar mais forte. Baterias de notebook viram powerbanks. Motores de micro-ondas viram uma pistola-dínamo. Fios usados viram cobre para uma malha de aterramento. Na segunda fase, parafusadeiras, impressoras, HDs, ventiladores e fontes de computador viram guincho, impressora de plataformas, varredor magnético, purificador de ar e fonte de bancada.
 
 > Protótipo jogável com duas fases: a rua do começo e a rua da subestação, focada em combate.
 
@@ -55,15 +55,15 @@ O primeiro comando só é necessário depois de baixar o projeto ou quando a art
 | Andar | A/D ou setas |
 | Pular | Espaço, W ou seta para cima |
 | Vassourada | J ou X |
-| Montar pistola-dínamo | R |
-| Montar powerbank | Q |
-| Fazer a malha e repor o aterramento | F |
-| Atirar | K ou C |
+| Montar pistola-dínamo (fase 1) ou montar e usar o guincho (fase 2) | R |
+| Montar powerbank (fase 1) | Q |
+| Fazer a malha e repor o aterramento (fase 1) ou montar e ligar a fonte de bancada (fase 2) | F |
+| Atirar (fase 1) ou montar e usar a impressora de plataformas (fase 2) | K ou C |
 | Pausar | Esc |
 
-Também dá para jogar com controle de videogame no padrão Xbox: direcional ou analógico esquerdo para andar, A para pular, X para a vassourada, B para atirar, LB para o powerbank, RB para a pistola-dínamo, Y para a malha e Start para pausar. Nos menus, A confirma e B volta. As dicas do HUD mudam para os botões do controle quando ele é usado.
+Também dá para jogar com controle de videogame no padrão Xbox: direcional ou analógico esquerdo para andar, A para pular, X para a vassourada, B para atirar, LB para o powerbank, RB para a pistola-dínamo ou o guincho, Y para a malha ou a fonte de bancada e Start para pausar. Na fase 2, B imprime plataformas. Nos menus, A confirma e B volta. As dicas do HUD mudam para os botões do controle quando ele é usado.
 
-O jogo abre num menu com Jogar, Controles, Configurações, Créditos e Sair. Em Configurações dá para ajustar o volume geral, da música e dos efeitos, e ligar a tela cheia. As escolhas ficam salvas. Esc pausa a partida, com opções de continuar, ver os controles ou voltar ao menu. Depois da vitória na fase 2, os créditos sobem na tela e o jogo volta ao menu.
+O jogo abre num menu com Jogar fase 1, Jogar fase 2, Controles, Configurações, Créditos e Sair. A fase 2 fica trancada até o jogador vencer a fase 1 uma vez, e a liberação fica salva. Em Configurações dá para ajustar o volume geral, da música e dos efeitos, e ligar a tela cheia. As escolhas ficam salvas. Esc pausa a partida, com opções de continuar, ver os controles ou voltar ao menu. Depois da vitória na fase 2, os créditos sobem na tela e o jogo volta ao menu.
 
 ## Como jogar
 
@@ -79,12 +79,14 @@ O jogo abre num menu com Jogar, Controles, Configurações, Créditos e Sair. Em
 
 ### Fase 2: a rua da subestação
 
-O caminhão leva o gari, com tudo o que ele montou, para uma rua com mais combate.
+Powerbank, pistola e malha ficam no caminhão. O gari começa a rua da subestação só com a vassoura, e os inimigos são outros aparelhos. Cada um deixa uma peça, e 3 peças iguais montam um item novo. Depois do item montado, as peças desse tipo não têm mais efeito.
 
-- **Aterramento:** a malha tem 3 pontos. Ficar de pé no chão eletrificado e levar chicotadas de fio gasta os pontos. Aperte F para gastar 1 cobre por ponto que falta. Sem pontos, o chão volta a dar choque.
-- **Arenas:** no pátio e na subestação, grades fecham e os inimigos vêm em ondas. Elas só abrem quando o último cai.
-- **Células:** com 3 powerbanks montados, cada célula nova recarrega a pistola.
-- No fim, pise no chão eletrificado e leve a corrente ao gerador para abrir o portão.
+- **Guincho (3 redutores das parafusadeiras):** R lança um cabo até o gancho aceso, e o motor puxa o gari até lá.
+- **Impressora de plataformas (3 trilhos das impressoras):** K cria uma plataforma que dura 2 segundos. A próxima só sai 4 segundos depois, então nunca há duas. No ar, ela sai embaixo dos pés. Serve para atravessar o chão eletrificado.
+- **Varredor magnético (3 ímãs dos HDs):** sempre ligado. Puxa as peças de longe e limpa os pregos do chão, que machucam.
+- **Purificador de ar (3 ventoinhas dos ventiladores):** sempre ligado. Abre uma bolha de ar limpo na fumaça da subestação, que tira vida sem ele.
+- **Fonte de bancada (3 placas das fontes de computador):** encostado no gerador, F liga a subestação e abre o portão do caminhão.
+- **Arenas:** no pátio e na subestação, grades fecham e os inimigos vêm em ondas. Cada inimigo novo pisca no lugar onde vai aparecer antes de agir, e espera o gari sair de cima dele. As grades só abrem quando o último cai.
 
 ## Inimigos e reciclagem real
 
@@ -95,6 +97,11 @@ Cada inimigo é um tipo de lixo, e cada item segue um reaproveitamento que exist
 | Notebook | Contato | Célula 18650 | Powerbank | Células boas de baterias descartadas são testadas e reaproveitadas em powerbanks e lanternas |
 | Micro-ondas | Atira ondas | Motor | Pistola-dínamo | O motor do prato funciona como gerador de manivela |
 | Fios usados | Chicotada elétrica, que gasta o aterramento | Cobre | Malha de aterramento e reposição dela | O cobre é desencapado e reciclado muitas vezes sem perder qualidade |
+| Parafusadeira | Avança girando | Motor com redução | Guincho | Parafusadeiras giram guinchos manuais para puxar barcos e cargas |
+| Impressora | Atira folhas em arco | Trilho com motor | Impressora de plataformas | No Togo, uma impressora 3D foi montada com peças de lixo eletrônico |
+| HD | Ímã que puxa o gari, sem dano | Ímã de neodímio | Varredor magnético | Varredores magnéticos tiram pregos das ruas, e ímãs de HD montam um caseiro |
+| Ventilador | Vento que empurra o gari, sem dano | Ventoinha | Purificador de ar | A caixa Corsi-Rosenthal junta ventilador e filtros num purificador barato |
+| Fonte de computador | Descarga em volta de si | Placa da fonte | Fonte de bancada | Fontes de computador viram fontes de bancada para eletrônica |
 
 Na primeira vez que você monta cada item, o jogo pausa e mostra como aquele material é reciclado de verdade, com um cuidado de segurança real.
 

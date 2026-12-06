@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jogo/gancho.gd" id="1_gancho"]
+[ext_resource type="Texture2D" path="res://arte/gancho.png" id="2_textura"]
+
+[node name="Gancho" type="Node3D" groups=["ganchos"]]
+script = ExtResource("1_gancho")
+
+[node name="Sprite" type="Sprite3D" parent="."]
+position = Vector3(0, 0.05, 0)
+pixel_size = 0.053
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2_textura")

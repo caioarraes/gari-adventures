@@ -81,3 +81,18 @@
 - A pedido do usuário, o jogo passou a aceitar controle de videogame no padrão Xbox, nos menus e na partida (D-025). Teste com eventos de botão e analógico aprovado em 18 verificações.
 - Tela de controles refeita com artes em pixel de um teclado e de um controle genérico no padrão Xbox, geradas por `ferramentas/gerar_controles.gd`. Cada ação tem uma cor, igual na tecla, no botão e na legenda.
 - A pedido do usuário, o menu e a pausa ganharam Configurações, com volumes de geral, música e efeitos e tela cheia, salvos entre partidas (D-026).
+
+### 2026-12-06
+
+- Guia para o grupo criar inimigos em [Como criar um inimigo](https://claude.ai/artifact/EkjsCPtZTDKEX7zdwj3pNT).
+- Plano de novos inimigos na fase 2 em [Plano: novos inimigos na fase 2](https://claude.ai/artifact/QeRERr89hrHcrHDxbLzHwJ). Aguarda a escolha do grupo, registrada em [duvidas.md](duvidas.md).
+- O usuário definiu que a fase 2 não terá nenhum inimigo da fase 1. O plano passou a trocar os 28 inimigos por 5 aparelhos novos, mantendo cobre, células e motores.
+- O usuário definiu que os itens da fase 1 não vão para a fase 2 e que cada material novo vira um item novo, com arte, história e função diferentes. O plano ganhou 5 itens (guincho, impressora de plataformas, varredor magnético, purificador de ar e fonte de bancada), a arte e a história de cada um, novas posições para os 28 inimigos e os elementos de fase que eles exigem. Nada foi implementado.
+- O usuário escolheu que os itens da fase 1 ficam no caminhão no fim da fase 1 (D-027).
+- O usuário escolheu que, na fase 2, material recolhido depois do item montado não tem efeito.
+- Plano implementado: 5 inimigos, 5 peças, 5 itens com tela de uso real, ganchos, pregos, fumaça e plataformas impressas, fase 2 remontada sem inimigos da fase 1. HD sem dano de contato (D-028). Teste da fase 2 com 32 verificações aprovado. Detalhes em [tecnico-godot.md](tecnico-godot.md) e [mecanicas.md](mecanicas.md).
+- README, manual e relatório atualizados com os itens, inimigos, controles, fontes e decisões da fase 2. Os PDFs em `entrega/` ficaram desatualizados.
+- A pedido do usuário, o menu ganhou seletor de fases, com a fase 2 liberada só depois de vencer a fase 1 (D-029).
+- A pedido do usuário, testes de jogabilidade com um jogador automático em 6 estilos. Acharam e corrigiram a fuga da arena pela grade e o choque em sequência na subestação (D-030). Sem os ventiladores soltos, a subestação não foi vencida. Detalhes em [tecnico-godot.md](tecnico-godot.md).
+- A pedido do usuário, o texto das telas "Rua limpa!" e "Subestação religada!" passou a quebrar linha, porque saía da tela. A impressora passou a manter uma plataforma de cada vez. Teste da fase 2 e jogadores automáticos completo e sem guincho continuaram vencendo.
+- A pedido do usuário, a impressora passou a ter uma plataforma de 2 s com recarga de 4 s (D-031), e os inimigos das ondas passaram a piscar antes de agir e a esperar o gari sair de cima (D-032). O HD da primeira ilha voltou para x = 72. Testes: fase 2 (32), aviso e impressora (11) e regras (14) passaram. Jogadores automáticos completo, sem guincho, sem impressora e sem HD venceram. Corredor e sem ventilador não terminaram a subestação, sem o purificador.

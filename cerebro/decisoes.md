@@ -105,3 +105,27 @@ Pedido do usuário. Os botões seguem o padrão Xbox, que a Godot reconhece em c
 ## D-026: Tela de configurações com volume e tela cheia (2026-12-04)
 
 Pedido do usuário. O menu inicial e a pausa ganharam Configurações, com volume geral, da música e dos efeitos, e tela cheia. Para separar música e efeitos, `default_bus_layout.tres` criou os canais Musica e Efeitos, e cada AudioStreamPlayer aponta para um deles. As escolhas ficam em `user://configuracoes.cfg`, num ConfigFile salvo a cada mudança e lido ao abrir o jogo. Tudo fica em `jogo/tela.gd`, sem autoload.
+
+## D-027: Itens da fase 1 ficam no caminhão (2026-12-06)
+
+Escolha do usuário. No fim da fase 1, o gari deixa powerbank, pistola e malha no caminhão, e a tela "Rua limpa!" diz isso. A fase 2 começa só com a vassoura e usa itens próprios, listados no [Plano: novos inimigos na fase 2](https://claude.ai/artifact/QeRERr89hrHcrHDxbLzHwJ). Depois que um item da fase 2 está montado, os materiais dele recolhidos não têm efeito. Implementado em 2026-12-06, com as peças redutor, trilho, ímã, ventoinha e placa.
+
+## D-028: HD sem dano de contato (2026-12-06)
+
+No teste, o ímã do HD puxava o gari até encostar e tirar vida, sem chance de reagir. O HD passou a só puxar. O perigo dele é levar o gari para outro inimigo ou para o chão eletrificado.
+
+## D-029: Seletor de fases no menu (2026-12-06)
+
+Pedido do usuário. O menu inicial tem Jogar fase 1 e Jogar fase 2. A fase 2 fica trancada, cinza e fora da navegação por setas, até o jogador vencer a fase 1 uma vez. A liberação é salva em `user://configuracoes.cfg`, seção `progresso`, no mesmo arquivo das configurações. Jogar fase 2 chama o mesmo `ir_para_fase2()` da tela entre fases, então o gari começa só com a vassoura.
+
+## D-030: Choque do chão devolve o gari por onde ele veio (2026-12-06)
+
+Achado no teste com jogador automático. O chão eletrificado e os pregos jogavam o gari sempre para o começo do trecho, à esquerda. Na subestação, a descarga da fonte em x = 160 empurrava o gari para dentro do chão pela direita, e cada choque o jogava mais para dentro, até perder as 3 vidas. Agora o choque joga para o lado contrário ao movimento do gari e mantém esse lado nos choques seguidos dentro de 1 s. Empurrar para a ponta mais próxima foi descartado, porque deixaria atravessar um chão de 8 de largura tomando só 1 dano, sem malha nem item.
+
+## D-031: Impressora com uma plataforma de 2 s e recarga de 4 s (2026-12-06)
+
+Pedido do usuário, para evitar quebras no jogo. A plataforma dura 2 s, e a próxima só sai 4 s depois da anterior, então nunca há duas. O HUD mostra "Impressora pronta" ou a contagem da recarga. Ainda dá para atravessar o campo elétrico: pular da beira, imprimir no alto do pulo, andar até a ponta da plataforma e pular de novo. O HD da primeira ilha voltou para x = 72, no meio dela: em 73,3, o ímã fazia o gari oscilar em volta dele e encostar no chão eletrificado ao lado.
+
+## D-032: Aviso antes dos inimigos das ondas (2026-12-06)
+
+Pedido do usuário: inimigos surgiam em cima do gari, sem chance de defesa. Cada inimigo de onda nova pisca 1,2 s no lugar onde vai aparecer, desligado, sem tocar nem ser tocado. Depois só passa a agir com o gari a mais de 2,5 dele. Aos 3 s de aviso ele entra de qualquer jeito, porque no teste um jogador parado ao lado travava a onda para sempre.

@@ -24,7 +24,7 @@ sub recurso {
 recurso("Script", "jogo/fase2.gd");
 recurso("Script", "jogo/arena.gd");
 recurso("Script", "jogo/portao.gd");
-recurso("PackedScene", "jogo/$_.tscn") for qw(notebook microondas fio chao_eletrico gerador ecoponto);
+recurso("PackedScene", "jogo/$_.tscn") for qw(parafusadeira impressora hd ventilador fonte gancho pregos fumaca chao_eletrico gerador ecoponto);
 recurso("Texture2D", "arte/$_.png") for qw(calcada concreto rua papelao tijolo portao caminhao loja_a loja_b loja_c andar_a andar_b andar_c toldo poste fiacao bobina bag cone sucata saco lixeira morro arvore banca);
 
 my $sub = '';
@@ -69,16 +69,18 @@ sub eletrico {
 	# Concreto embaixo da placa de 2 de altura do chão eletrificado.
 	$nos .= "[node name=\"Base$nome\" type=\"CSGBox3D\" parent=\"Pista\"]\nposition = Vector3($c, -4, 0)\nsize = Vector3($w, 4, 4.1)\nmaterial = SubResource(\"concreto\")\n\n";
 }
+# $extra: propriedades a mais do nó, uma por linha, como "alcance = 1.2\n".
 sub instancia {
-	my ($nome, $pai, $cena, $x, $y) = @_;
-	$nos .= "[node name=\"$nome\" parent=\"$pai\" instance=ExtResource(\"$id{$cena}\")]\nposition = Vector3($x, $y, 0)\n\n";
+	my ($nome, $pai, $cena, $x, $y, $extra) = @_;
+	$extra //= '';
+	$nos .= "[node name=\"$nome\" parent=\"$pai\" instance=ExtResource(\"$id{$cena}\")]\nposition = Vector3($x, $y, 0)\n$extra\n";
 }
 sub placa {
 	my ($nome, $x, $y, $texto) = @_;
 	$nos .= "[node name=\"$nome\" type=\"Label3D\" parent=\"Placas\"]\nposition = Vector3($x, $y, -1.9)\npixel_size = 0.01\ntext = \"$texto\"\nfont_size = 40\noutline_size = 14\n\n";
 }
 # Arena: zona que fecha as barreiras e ondas de inimigos.
-# Cada onda é uma lista de [cena, x, y]. Para um inimigo novo, acrescente a cena dele aqui.
+# Cada onda é uma lista de [cena, x, y, propriedades opcionais]. Para um inimigo novo, acrescente a cena dele aqui.
 sub arena {
 	my ($nome, $esquerda, $direita, @ondas) = @_;
 	$nos .= "[node name=\"$nome\" type=\"Node3D\" parent=\".\"]\nscript = ExtResource(\"$id{script_arena}\")\n\n";
@@ -99,10 +101,10 @@ sub arena {
 		$nos .= "[node name=\"Onda$o\" type=\"Node3D\" parent=\"$nome\"]\n\n";
 		my %conta;
 		for my $i (@$onda) {
-			my ($cena, $x, $y) = @$i;
+			my ($cena, $x, $y, $extra) = @$i;
 			$conta{$cena}++;
 			my $rotulo = ucfirst($cena) . $conta{$cena};
-			instancia($rotulo, "$nome/Onda$o", $cena, $x, $y);
+			instancia($rotulo, "$nome/Onda$o", $cena, $x, $y, $extra);
 		}
 		$o++;
 	}
@@ -136,49 +138,67 @@ caixote("Ilha3", 139.5, 142.5, 1.2);
 caixote("Ilha4", 146, 149, 1.2);
 caixote("Ilha5", 152.5, 155.5, 1.2);
 chao("Chao3", 158, 220);
-instancia("Gerador", "Pista", "gerador", 164.7, 0);
+instancia("Gerador", "Pista", "gerador", 164.7, 0, "precisa_fonte = true\n");
 $nos .= "[node name=\"Portao\" type=\"CSGBox3D\" parent=\"Pista\"]\nposition = Vector3(165.8, 2, 0)\nuse_collision = true\nsize = Vector3(0.4, 4, 4)\nmaterial = SubResource(\"portao\")\nscript = ExtResource(\"$id{script_portao}\")\n\n";
 caixa("ParedeFinal", "Pista", 180.5, 4, 1, 10, "parede");
 
-# Inimigos fora das arenas.
+# Inimigos fora das arenas. Nenhum é da fase 1 (D-027): cada aparelho deixa a
+# peça de um item novo, e o terceiro de cada tipo vem antes do trecho que o exige.
+# Parafusadeira sobre plataforma ganha alcance menor para não sair dela.
+my $curta = "alcance = 1.2\n";
 $nos .= "[node name=\"Inimigos\" type=\"Node3D\" parent=\".\"]\n\n";
-instancia("Notebook1", "Inimigos", "notebook", 8, 0);
-instancia("Notebook2", "Inimigos", "notebook", 11, 0);
-instancia("Fio1", "Inimigos", "fio", 21, 0);
-instancia("Fio2", "Inimigos", "fio", 72, 0);
-instancia("Notebook3", "Inimigos", "notebook", 78.5, 1.8);
-instancia("Microondas1", "Inimigos", "microondas", 87, 0);
-instancia("Notebook4", "Inimigos", "notebook", 100, 0);
-instancia("Notebook5", "Inimigos", "notebook", 108, 2.6);
-instancia("Microondas2", "Inimigos", "microondas", 112.5, 4.0);
-instancia("Notebook6", "Inimigos", "notebook", 120, 0);
-instancia("Fio3", "Inimigos", "fio", 122.5, 0);
+instancia("Parafusadeira1", "Inimigos", "parafusadeira", 8, 0);
+instancia("Parafusadeira2", "Inimigos", "parafusadeira", 11, 0);
+instancia("Parafusadeira3", "Inimigos", "parafusadeira", 21, 0);
+instancia("Hd1", "Inimigos", "hd", 72, 0);
+instancia("Hd2", "Inimigos", "hd", 78.5, 1.8);
+instancia("Ventilador1", "Inimigos", "ventilador", 87, 0);
+instancia("Hd3", "Inimigos", "hd", 100, 0);
+instancia("Ventilador2", "Inimigos", "ventilador", 108, 2.6);
+instancia("Fonte1", "Inimigos", "fonte", 112.5, 4.0);
+instancia("Ventilador3", "Inimigos", "ventilador", 120, 0);
+instancia("Fonte2", "Inimigos", "fonte", 122.5, 0);
 
 # Arenas.
 arena("Arena1", 31.5, 55.5,
-	[["notebook", 36, 0], ["notebook", 43.5, 2.6], ["notebook", 51, 0]],
-	[["fio", 37.5, 0], ["fio", 50, 0], ["microondas", 43.5, 2.6]],
+	[["impressora", 36, 0], ["parafusadeira", 43.5, 2.6, $curta], ["impressora", 51, 0]],
+	[["fonte", 37.5, 0], ["fonte", 50, 0], ["impressora", 43.5, 2.6]],
 );
 arena("Arena2", 129.5, 162.5,
-	[["fio", 133, 0], ["fio", 160, 0], ["notebook", 141, 1.2], ["notebook", 154, 1.2]],
-	[["microondas", 147.5, 1.2], ["microondas", 160.5, 0], ["fio", 134, 0]],
-	[["microondas", 133, 0], ["microondas", 154, 1.2], ["fio", 160, 0], ["notebook", 141, 1.2]],
+	[["fonte", 133, 0], ["fonte", 160, 0], ["parafusadeira", 141, 1.2, $curta], ["hd", 154, 1.2]],
+	[["ventilador", 147.5, 1.2], ["impressora", 160.5, 0], ["fonte", 134, 0]],
+	[["impressora", 133, 0], ["ventilador", 154, 1.2], ["fonte", 160, 0], ["parafusadeira", 141, 1.2, $curta]],
 );
+
+# Ganchos do guincho: um seguro logo depois da terceira parafusadeira, um no
+# pátio, dois sobre o campo elétrico e um sobre o muro.
+$nos .= "[node name=\"Ganchos\" type=\"Node3D\" parent=\".\"]\n\n";
+my $g = 1;
+for my $p ([26, 4.6], [43.5, 6.2], [66.5, 4.8], [91.5, 4.8], [117.5, 6.8]) {
+	instancia("Gancho$g", "Ganchos", "gancho", $p->[0], $p->[1]);
+	$g++;
+}
+# Pregos entre o muro e a subestação: só o varredor magnético limpa.
+instancia("Pregos", "Pista", "pregos", 122, 0, "largura = 6.0\n");
+# Fumaça de cabos queimados dentro da subestação.
+instancia("Fumaca", ".", "fumaca", 146, 0, "largura = 32.0\naltura = 6.0\n");
 
 $nos .= "[node name=\"Ecopontos\" type=\"Node3D\" parent=\".\"]\n\n";
 my $i = 1;
-for my $x (1, 57.5, 97, 125) { instancia("Ecoponto$i", "Ecopontos", "ecoponto", $x, 0); $i++; }
+for my $x (1, 57.5, 97, 127) { instancia("Ecoponto$i", "Ecopontos", "ecoponto", $x, 0); $i++; }
 
 $nos .= "[node name=\"Placas\" type=\"Node3D\" parent=\".\"]\n\n";
 placa("Placa1", 2, 3.6, "Fase 2: rua da subestação");
-placa("Placa2", 9.5, 2.8, "Um terceiro powerbank guarda mais carga");
-placa("Placa3", 17, 3.8, "A malha se gasta no chão eletrificado e nas chicotadas");
-placa("Placa4", 17, 3.2, "[F ou Y] Cada cobre repõe um ponto de aterramento");
-placa("Placa5", 25.5, 4.2, "Pátio: as grades só abrem quando o último inimigo cair");
-placa("Placa6", 60, 3.8, "Campo elétrico: reponha o aterramento no caminho");
+placa("Placa2", 9.5, 2.8, "Aparelhos novos, peças novas: 3 iguais montam um item");
+placa("Placa3", 17, 3.6, "A parafusadeira avança girando: pule por cima");
+placa("Placa4", 23, 2.6, "[R ou RB] O guincho puxa até o gancho aceso");
+placa("Placa5", 29, 4.2, "Pátio: as grades só abrem quando o último inimigo cair");
+placa("Placa6", 59.5, 3.8, "Campo elétrico: [K ou B] imprima plataformas no ar");
 placa("Placa7", 101, 4.2, "Suba pelas caixas para passar o muro");
-placa("Placa8", 125.5, 4.6, "Subestação: aguente as três ondas");
-placa("Placa9", 166, 4.6, "Gerador: traga a corrente do chão");
+placa("Placa8", 123, 2.4, "Pregos! O varredor magnético dos HDs limpa o caminho");
+placa("Placa9", 127.5, 4.6, "Subestação: aguente as três ondas");
+placa("Placa10", 127.5, 4.0, "Sem o purificador, a fumaça tira vida");
+placa("Placa11", 166, 4.6, "Gerador: [F ou Y] ligue a fonte de bancada");
 
 $nos .= "[node name=\"Chegada\" type=\"Area3D\" parent=\".\"]\nposition = Vector3(172, 2, 0)\ncollision_layer = 0\ncollision_mask = 2\n\n";
 $nos .= "[node name=\"Colisao\" type=\"CollisionShape3D\" parent=\"Chegada\"]\nshape = SubResource(\"forma_chegada\")\n\n";

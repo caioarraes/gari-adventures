@@ -3,6 +3,8 @@ extends Area3D
 const VIDA := 1.6
 
 var velocidade := Vector3.ZERO
+# Só o papel da impressora cai em arco. As faíscas voam retas.
+var gravidade := 0.0
 var tempo := VIDA
 
 
@@ -12,6 +14,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	velocidade.y -= gravidade * delta
 	position += velocidade * delta
 	tempo -= delta
 	if tempo <= 0.0:

@@ -23,6 +23,7 @@ O documento é editado pelo usuário e pelo grupo. Antes de mudar um trecho, lei
 
 ## Pendências do grupo
 
-- Abrir e confirmar as fontes do relatório. Só a página da ITU foi lida por completo.
+- Abrir e confirmar as fontes do relatório. Só a página da ITU foi lida por completo. As 10 fontes da fase 2 entraram em 2026-12-06.
+- Os PDFs e o Word em `entrega/` são anteriores à fase 2 refeita em 2026-12-06. Exportar de novo quando o usuário pedir.
 - Cronometrar uma partida com as duas fases e ajustar a estimativa de tempo no manual e no relatório.
 - Jogar uma partida pelo executável e testá-lo nos computadores da apresentação.

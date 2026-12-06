@@ -9,10 +9,10 @@ const LEGENDA := [
 	["#d8dde6", "Andar", "A / D ou setas", "Direcional ou analógico"],
 	["#3ecf6a", "Pular", "Espaço, W ou seta para cima", "A"],
 	["#f08c28", "Vassourada", "J ou X", "X"],
-	["#e8484a", "Atirar", "K ou C", "B"],
+	["#e8484a", "Atirar · Imprimir plataforma", "K ou C", "B"],
 	["#b070e8", "Montar powerbank", "Q", "LB"],
-	["#f0d040", "Montar pistola-dínamo", "R", "RB"],
-	["#3fb8f0", "Malha e aterramento", "F", "Y"],
+	["#f0d040", "Pistola-dínamo · Guincho", "R", "RB"],
+	["#3fb8f0", "Malha · Fonte de bancada", "F", "Y"],
 	["#f070b0", "Pausar", "Esc", "Start"],
 ]
 
@@ -49,6 +49,9 @@ Instructables, Make e Hackaday
 Silicon Chip e MakeUseOf
 UNESP, USP e Atlas Brasileiro da Reciclagem (UFMG)
 UFRGS e Monitor Mercantil
+NIOSH (CDC) e Universidade Brown
+Global Voices, 3DPrint.com e WoeLab
+Good Old Boat e The Drive
 
 
 
@@ -61,7 +64,7 @@ Obrigado por jogar!"""
 
 const VELOCIDADE_CREDITOS := 55.0
 
-# Volumes e tela cheia ficam salvos aqui entre uma partida e outra.
+# Volumes, tela cheia e a fase 2 liberada ficam salvos aqui entre uma partida e outra.
 const ARQUIVO_CONFIGURACOES := "user://configuracoes.cfg"
 # Linha da tela de configurações e o canal de áudio que ela controla.
 const CANAIS := {"Geral": "Master", "Musica": "Musica", "Efeitos": "Efeitos"}
@@ -160,6 +163,7 @@ func _abrir_menu(qual: String) -> void:
 	texto.text = "Um gari reaproveita tudo o que o mundo jogou fora." if inicial else ""
 	dica.text = "Setas ou direcional para escolher, Espaço, Enter ou A para confirmar" + ("" if inicial else ", Esc ou Start para voltar ao jogo")
 	menu.get_node("Jogar").visible = inicial
+	_mostrar_botao_fase2(inicial)
 	menu.get_node("Creditos").visible = inicial
 	menu.get_node("Sair").visible = inicial
 	menu.get_node("Continuar").visible = not inicial
@@ -173,6 +177,8 @@ func _ao_escolher(botao: String) -> void:
 	match botao:
 		"Jogar":
 			comecar()
+		"Fase2":
+			ir_para_fase2()
 		"Continuar":
 			_trocar("jogando")
 			painel.visible = false
@@ -202,6 +208,16 @@ func _ao_escolher(botao: String) -> void:
 			_reiniciar()
 		"Sair":
 			get_tree().quit()
+
+
+# A fase 2 só pode ser escolhida no menu depois de vencer a fase 1 uma vez.
+func _mostrar_botao_fase2(inicial: bool) -> void:
+	var botao: Button = menu.get_node("Fase2")
+	var liberada: bool = configuracoes.get_value("progresso", "fase2", false)
+	botao.visible = inicial
+	botao.disabled = not liberada
+	botao.focus_mode = Control.FOCUS_ALL if liberada else Control.FOCUS_NONE
+	botao.text = "Jogar fase 2" if liberada else "Fase 2: vença a fase 1"
 
 
 func comecar() -> void:
@@ -247,15 +263,20 @@ func _ao_chegar(_corpo: Node3D) -> void:
 func _concluir_fase1() -> void:
 	_trocar("entre_fases")
 	get_tree().paused = true
+	configuracoes.set_value("progresso", "fase2", true)
+	configuracoes.save(ARQUIVO_CONFIGURACOES)
 	sons.get_node("Vitoria").play()
 	titulo.text = "Rua limpa!"
-	texto.text = "%s\nO motor do micro-ondas virou sua pistola-dínamo, e o cobre dos fios, sua malha.\n\nPróxima parada: a rua da subestação. Aperte Espaço ou A" % _frase_powerbanks()
+	texto.text = "%s\nO motor do micro-ondas virou sua pistola-dínamo, e o cobre dos fios, sua malha.\n\nPowerbank, pistola e malha ficam no caminhão, a caminho da cooperativa. Na rua da subestação, só a vassoura vai com você.
+
+Aperte Espaço ou A para seguir" % _frase_powerbanks()
 	menu.visible = false
 	dica.text = ""
 	painel.visible = true
 
 
 func ir_para_fase2() -> void:
+	gari.deixar_itens_no_caminhao()
 	gari.levar_para(fase2.inicio.global_position)
 	comecar()
 
@@ -270,7 +291,7 @@ func _vencer() -> void:
 	sons.get_node("Musica").stop()
 	sons.get_node("Vitoria").play()
 	titulo.text = "Subestação religada!"
-	texto.text = "%s\nCada cobre dos fios usados manteve sua malha de aterramento funcionando.\n\nAperte Espaço ou A para ver os créditos" % _frase_powerbanks()
+	texto.text = "A fonte de um computador velho religou a subestação.\nParafusadeira, impressora, HD, ventilador e fonte viraram guincho, impressora 3D, varredor, purificador e fonte de bancada.\n\nAperte Espaço ou A para ver os créditos"
 	menu.visible = false
 	dica.text = ""
 	painel.visible = true

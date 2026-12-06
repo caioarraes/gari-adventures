@@ -12,7 +12,6 @@ var proximo_raio := 0.0
 var clarao := 0.0
 var raios: Array[Dictionary] = []
 var meia_largura := 3.8
-var inicio_x := 0.0
 var malha: ImmediateMesh
 
 @export var largura := 8.0
@@ -37,13 +36,12 @@ func _ready() -> void:
 	malha = ImmediateMesh.new()
 	$Raios.mesh = malha
 	meia_largura = largura / 2.0 - RECUO_DA_BORDA
-	inicio_x = global_position.x - largura / 2.0
 
 
 func _physics_process(delta: float) -> void:
 	tempo += delta
 	for corpo in _pisando():
-		corpo.pisar_chao_eletrico(inicio_x)
+		corpo.pisar_chao_eletrico()
 
 	proximo_raio -= delta
 	if proximo_raio <= 0.0:

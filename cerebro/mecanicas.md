@@ -62,22 +62,36 @@ Nada aqui foi aprovado. A lógica real de cada item ainda precisa ser conferida.
 
 As perguntas abertas estão em [duvidas.md](duvidas.md).
 
-## Fase 2: rua da subestação (2026-12-02)
+## Fase 2: rua da subestação (2026-12-02, refeita em 2026-12-06)
 
-Cerca de 180 unidades, 4 ecopontos e foco em combate (D-022). Sequência:
+Cerca de 180 unidades, 4 ecopontos e foco em combate (D-022). Nenhum inimigo nem item da fase 1 (D-027): o gari começa só com a vassoura. Cada aparelho novo deixa uma peça, e 3 peças iguais montam um item, com tela de uso real na primeira montagem. Peças a mais, depois do item montado, não têm efeito. O HUD mostra uma linha por material.
 
-1. Entrada com 2 notebooks e 1 fio, e placas sobre o terceiro powerbank e o aterramento.
-2. **Pátio (arena 1):** as grades fecham. Onda 1 com 3 notebooks, um deles na plataforma. Onda 2 com 2 fios e um micro-ondas na plataforma, que exige subir pelas caixas.
-3. **Campo elétrico:** três faixas de chão eletrificado com duas ilhas, um fio na primeira ilha, um notebook numa plataforma sobre o chão e um micro-ondas na segunda ilha. Exige repor o aterramento no caminho.
-4. **Subida:** caixa, duas plataformas e um muro de 4 de altura, com notebooks e um micro-ondas no alto.
-5. **Subestação (arena 2):** chão eletrificado com três ilhas de caixas. Três ondas misturam fios, notebooks e micro-ondas. Depois, o gari pisa no chão para levar a corrente ao gerador, que abre o portão do caminhão.
+| Inimigo | Comportamento | Peça | Item | Efeito no jogo |
+|---|---|---|---|---|
+| Parafusadeira | Patrulha devagar e avança girando quando o gari chega perto, depois descansa | Redutor | Guincho | R ou RB lança o cabo no gancho aceso mais próximo, até 7,5 de distância, e o motor puxa o gari. Soltar a tecla lança o gari para frente |
+| Impressora | Parada, atira folhas em arco a cada 2,6 s | Trilho | Impressora de plataformas | K ou B cria uma plataforma que dura 2 s, com recarga de 4 s contada da criação (D-031). No ar, ela sai embaixo dos pés |
+| HD | Liga um ímã por 2 s que puxa o gari, sem dano de contato (D-028) | Ímã | Varredor magnético | Sempre ligado: puxa as peças de longe e limpa os pregos |
+| Ventilador | Sopra para um lado por 1,8 s, empurrando o gari | Ventoinha | Purificador de ar | Sempre ligado: abre uma bolha de ar limpo na fumaça |
+| Fonte de computador | Patrulha, pisca e solta uma descarga em volta de si a cada 3 s | Placa | Fonte de bancada | F ou Y, encostado no gerador, liga a subestação e abre o portão |
 
-- **Arenas:** a grade fecha quando o gari entra na zona e abre quando a última onda acaba. Aberta, a grade fica suspensa no alto, à vista, e desce ou sobe deslizando com o som do portão. Antes ela surgia e sumia de uma vez, o que o usuário achou estranho. Se ele sair, por exemplo ao voltar a um ecoponto, a grade abre e a onda continua de onde parou.
-- **Entre fases:** a tela "Rua limpa!" aparece ao chegar ao caminhão da fase 1. Espaço leva o gari ao começo da fase 2, com vida cheia e todos os itens.
+Sequência:
+
+1. **Entrada:** 3 parafusadeiras, a última antes de um gancho seguro para aprender o guincho.
+2. **Pátio (arena 1):** onda 1 com 2 impressoras e uma parafusadeira na plataforma; onda 2 com 2 fontes e uma impressora na plataforma. Um gancho no alto.
+3. **Campo elétrico:** três faixas de chão eletrificado, 2 HDs e um ventilador. Atravessa com plataformas impressas ou pelos 2 ganchos. Sem malha, pisar o chão dá choque.
+4. **Subida:** HD, ventilador e uma fonte no alto. Gancho sobre o muro.
+5. **Pregos:** 6 unidades depois do muro. Machucam sem o varredor, que os puxa e limpa.
+6. **Subestação (arena 2):** fumaça de cabos queimados que tira vida a cada 1,5 s sem o purificador. Três ondas misturam todos os aparelhos. Depois, a fonte de bancada liga o gerador.
+
+- **Arenas:** a grade fecha quando o gari entra na zona e abre quando a última onda acaba. Aberta, a grade fica suspensa no alto, à vista, e desce ou sobe deslizando com o som do portão. Se o gari sair de entre as grades, por exemplo ao voltar a um ecoponto, a grade abre e a onda continua de onde parou. Encostar na grade não abre.
+- **Chegada das ondas (D-032):** cada inimigo de onda nova pisca 1,2 s, desligado, sem tocar nem ser tocado. Depois disso, só passa a agir com o gari a mais de 2,5 dele, ou aos 3 s de aviso.
+- **Choque do chão e dos pregos (D-030):** tira 1 de vida e joga o gari de volta para o lado de onde ele veio.
+- **Entre fases:** a tela "Rua limpa!" aparece ao chegar ao caminhão da fase 1 e diz que os itens ficam no caminhão. Espaço leva o gari ao começo da fase 2, com vida cheia e só a vassoura.
 
 ## Menu, pausa e créditos (2026-12-04)
 
 - **Menu inicial:** o jogo abre pausado num menu com Jogar, Controles, Créditos e Sair. Setas escolhem, Espaço ou Enter confirmam (D-024). O fundo é uma rua em pixel feita com as texturas do cenário, com o gari andando no lugar e um notebook, um micro-ondas e um fio animados como na fase. O HUD fica escondido no menu e nos créditos.
+- **Seletor de fases (D-029):** Jogar fase 1 e Jogar fase 2. A fase 2 fica trancada até vencer a fase 1 uma vez, e a liberação fica salva.
 - **Pausa:** Esc durante a partida pausa o jogo, com Continuar, Controles e Voltar ao menu principal. Esc de novo volta ao jogo. Voltar ao menu recarrega a cena e perde o progresso.
 - **Configurações:** pelo menu inicial ou pela pausa. Três barras ajustam o volume geral, da música e dos efeitos, de 5 em 5%, com as setas ou o direcional. Zero deixa o canal mudo. Um botão liga e desliga a tela cheia. As escolhas ficam salvas para a próxima vez (D-026).
 - **Créditos:** abrem pelo menu ou depois da tela "Subestação religada!". Sobem sozinhos, e Espaço pula. Os do fim voltam ao menu. Os nomes do Grupo 3 ficam na constante `INTEGRANTES` de `jogo/tela.gd`.

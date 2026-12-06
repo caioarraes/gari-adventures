@@ -8,6 +8,16 @@ const COR_COBRE := Color(0.95, 0.6, 0.3, 1)
 const COR_ATERRAMENTO := Color(0.45, 0.75, 1.0, 1)
 const COR_VIDA := Color(0.95, 0.25, 0.25, 1)
 
+# Linhas da fase 2: material, título, cor, item que ele monta (com artigo) e tecla e botão
+# do item (vazio quando o item fica sempre ligado).
+const LINHAS_FASE2 := [
+	["redutor", "Redutores", Color(0.91, 0.73, 0.14), "o guincho", "R", "RB"],
+	["trilho", "Trilhos", Color(0.94, 0.44, 0.69), "a impressora de plataformas", "K", "B"],
+	["ima", "Ímãs", Color(0.82, 0.84, 0.88), "o varredor magnético", "", ""],
+	["ventoinha", "Ventoinhas", Color(0.55, 0.78, 1.0), "o purificador de ar", "", ""],
+	["placa", "Placas", Color(0.4, 0.85, 0.5), "a fonte de bancada", "F", "Y"],
+]
+
 @onready var gari = $"../Gari"
 @onready var info_celulas: Label = $Linhas/LinhaCelulas/Info
 @onready var linha_motores: Control = $Linhas/LinhaMotores
@@ -24,6 +34,8 @@ var pips_motores: Array[ColorRect] = []
 var pips_energia: Array[ColorRect] = []
 var pips_cobre: Array[ColorRect] = []
 var pips_vida: Array[ColorRect] = []
+# Material da fase 2 -> [linha, pips, info].
+var linhas_fase2 := {}
 # Verdadeiro quando o último botão apertado foi de um controle.
 var usando_controle := false
 
@@ -34,6 +46,21 @@ func _ready() -> void:
 	pips_motores = _criar_pips($Linhas/LinhaMotores/Pips, gari.MOTORES_PARA_PISTOLA)
 	pips_energia = _criar_pips($Linhas/LinhaEnergia/Pips, gari.ENERGIA_MAXIMA_TOTAL)
 	pips_cobre = _criar_pips($Linhas/LinhaCobre/Pips, gari.COBRE_PARA_MALHA)
+	# As linhas da fase 2 são cópias da linha de células, com outro título e cor.
+	for dados in LINHAS_FASE2:
+		var linha: HBoxContainer = $Linhas/LinhaCelulas.duplicate()
+		linha.visible = false
+		$Linhas.add_child(linha)
+		# A cópia traz os quadrados das células: começa sem nenhum.
+		for pip in linha.get_node("Pips").get_children():
+			pip.free()
+		var titulo: Label = linha.get_node("Titulo")
+		titulo.text = dados[1]
+		titulo.add_theme_color_override("font_color", dados[2])
+		var pips := _criar_pips(linha.get_node("Pips"), gari.PECAS_PARA_ITEM)
+		for pip in pips:
+			pip.set_meta("cor", dados[2])
+		linhas_fase2[dados[0]] = [linha, pips, linha.get_node("Info"), dados]
 
 
 func _criar_pips(linha: HBoxContainer, quantidade: int) -> Array[ColorRect]:
@@ -62,15 +89,62 @@ func _botao(tecla: String, botao: String) -> String:
 func _process(_delta: float) -> void:
 	for i in pips_vida.size():
 		pips_vida[i].color = COR_VIDA if i < gari.vida else COR_VAZIO
-	_mostrar_celulas()
+	$Linhas/LinhaCelulas.visible = gari.fase == 1
+	if gari.fase == 1:
+		_mostrar_celulas()
 	_mostrar_motores()
 	_mostrar_energia()
 	_mostrar_cobre()
+	_mostrar_fase2()
 	controles.text = _botao("A/D: andar   Espaço: pular   J: vassourada", "Analógico: andar   A: pular   X: vassourada")
 	if gari.tem_arma:
 		controles.text += "   %s: atirar" % _botao("K", "B")
 	if gari.tem_malha:
 		controles.text += "   %s: repor aterramento" % _botao("F", "Y")
+	if gari.tem_guincho:
+		controles.text += "   %s: guincho" % _botao("R", "RB")
+	if gari.tem_impressora:
+		controles.text += "   %s: imprimir plataforma" % _botao("K", "B")
+
+
+func _mostrar_fase2() -> void:
+	for tipo in linhas_fase2:
+		var linha: Control = linhas_fase2[tipo][0]
+		var pips: Array = linhas_fase2[tipo][1]
+		var info: Label = linhas_fase2[tipo][2]
+		var dados: Array = linhas_fase2[tipo][3]
+		var montado: bool = gari._item_montado(tipo)
+		var quantidade: int = gari.pecas[tipo]
+		linha.visible = gari.fase == 2 and (montado or quantidade > 0)
+		for i in pips.size():
+			pips[i].visible = not montado
+			pips[i].color = pips[i].get_meta("cor") if i < quantidade else COR_VAZIO
+		var tecla := _botao(dados[4], dados[5])
+		if montado:
+			info.text = _texto_item(tipo, tecla)
+		elif quantidade >= gari.PECAS_PARA_ITEM:
+			info.text = "[%s] Montar %s" % [tecla, dados[3]]
+		else:
+			var faltam: int = gari.PECAS_PARA_ITEM - quantidade
+			info.text = "%s %d para %s" % [_verbo_faltar(faltam), faltam, dados[3]]
+
+
+func _texto_item(tipo: String, tecla: String) -> String:
+	match tipo:
+		"redutor":
+			return "Guincho: [%s] puxa até o gancho aceso" % tecla
+		"trilho":
+			if gari.tempo_impressao > 0.0:
+				return "Impressora recarregando: %d s" % ceili(gari.tempo_impressao)
+			return "Impressora pronta: [%s] cria uma plataforma por 2 segundos" % tecla
+		"ima":
+			return "Varredor ligado: puxa materiais e limpa pregos"
+		"ventoinha":
+			return "Purificador ligado: abre uma bolha de ar limpo na fumaça"
+		_:
+			if gari.perto_do_gerador:
+				return "[%s] Ligar a fonte de bancada no gerador" % tecla
+			return "Fonte de bancada: ligue no gerador da subestação"
 
 
 func _mostrar_celulas() -> void:
