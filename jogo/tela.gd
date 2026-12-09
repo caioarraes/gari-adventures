@@ -23,44 +23,49 @@ const INTEGRANTES := [
 	"Gabriel Evangelista Gonçalves da Silva",
 ]
 
-const CREDITOS := """GARI ADVENTURES
+const CENAS_EDUCATIVAS := preload("res://jogo/cutscene.gd")
+
+const CREDITOS := """[font_size=36][b]GARI ADVENTURES[/b][/font_size]
 
 
+[font_size=22]Trabalho Prático de Computação e Sustentabilidade[/font_size]
 
-Trabalho Prático de Computação e Sustentabilidade
+
+[font_size=26][b]GRUPO 3[/b][/font_size]
+
+[font_size=24]%s[/font_size]
 
 
-GRUPO 3
+[font_size=24][b]MOTOR E FONTE[/b][/font_size]
+
+[font_size=20]Godot Engine 4.7.2, licença MIT
+Open Sans, SIL Open Font License 1.1[/font_size]
+
+
+[font_size=24][b]FONTES DA RECICLAGEM REAL[/b][/font_size]
+
+[font_size=16]Clique nos títulos para abrir as fontes originais.[/font_size]
 
 %s
 
-
-MOTOR E FONTE
-
-Godot Engine 4.7.2, licença MIT
-Open Sans, SIL Open Font License 1.1
+[font_size=16]Referências completas também no relatório e em cerebro/reciclagem.md.[/font_size]
 
 
-FONTES DA RECICLAGEM REAL
+[font_size=24][b]SEGURANÇA E APRENDIZADO[/b][/font_size]
 
-ITU, Global E-waste Monitor 2024
-GIZ, manual de reuso de baterias de lítio
-Instructables, Make e Hackaday
-Silicon Chip e MakeUseOf
-UNESP, USP e Atlas Brasileiro da Reciclagem (UFMG)
-UFRGS e Monitor Mercantil
-NIOSH (CDC) e Universidade Brown
-Global Voices, 3DPrint.com e WoeLab
-Good Old Boat e The Drive
+[font_size=18]As ferramentas do jogo são inspiradas em práticas reais,
+mas seus efeitos foram adaptados de forma fictícia.
+O jogo não é um manual de desmontagem ou reparo.
 
+Procure profissionais capacitados para reaproveitar peças.
+Encaminhe baterias e aparelhos a pontos de coleta adequados.
 
 
 Lixo eletrônico ainda tem peças que funcionam.
-Leve aparelhos velhos a pontos de coleta.
+Leve aparelhos velhos a pontos de coleta.[/font_size]
 
 
-
-Obrigado por jogar!"""
+[font_size=28][b]Obrigado por jogar![/b][/font_size]"""
 
 const VELOCIDADE_CREDITOS := 55.0
 
@@ -84,6 +89,7 @@ var voltar_para := "menu"
 var quadro_da_troca := 0
 # Relógio das animações da arte do menu.
 var tempo_arte := 0.0
+var sobre_link_creditos := false
 var configuracoes := ConfigFile.new()
 
 @onready var painel: Control = $Painel
@@ -91,7 +97,7 @@ var configuracoes := ConfigFile.new()
 @onready var texto: Label = $Painel/Texto
 @onready var menu: VBoxContainer = $Painel/Menu
 @onready var dica: Label = $Painel/Dica
-@onready var texto_creditos: Label = $Painel/TextoCreditos
+@onready var texto_creditos: RichTextLabel = $Painel/TextoCreditos
 @onready var tela_controles: Control = $Painel/TelaControles
 @onready var tela_configuracoes: Control = $Painel/TelaConfiguracoes
 @onready var lista: VBoxContainer = $Painel/TelaConfiguracoes/Centro/Lista
@@ -105,7 +111,16 @@ var configuracoes := ConfigFile.new()
 func _ready() -> void:
 	for botao: Button in menu.get_children():
 		botao.pressed.connect(_ao_escolher.bind(botao.name))
-	texto_creditos.text = CREDITOS % "\n".join(INTEGRANTES)
+
+	texto_creditos.bbcode_enabled = true
+	texto_creditos.mouse_filter = Control.MOUSE_FILTER_STOP
+	texto_creditos.scroll_active = false
+
+	texto_creditos.text = "[center]" + (CREDITOS % ["\n".join(INTEGRANTES), _fontes_creditos()]) + "[/center]"
+	texto_creditos.meta_clicked.connect(_abrir_fonte)
+	texto_creditos.meta_hover_started.connect(_iniciar_hover_fonte)
+	texto_creditos.meta_hover_ended.connect(_encerrar_hover_fonte)
+	texto_creditos.mouse_exited.connect(_sair_creditos_com_mouse)
 	_montar_legenda()
 	_preparar_configuracoes()
 	_abrir_menu("menu")
@@ -234,6 +249,38 @@ func _reiniciar() -> void:
 	get_tree().reload_current_scene()
 
 
+# Apenas os créditos interpretam as referências como links.
+func _formatar_fontes(referencias: Array) -> String:
+	var linhas := PackedStringArray()
+	for referencia in referencias:
+		linhas.append('[font_size=16][color=#9ac6ff][url="%s"]%s[/url][/color][/font_size]' % [referencia[1], referencia[0]])
+	return "\n".join(linhas)
+
+
+func _abrir_fonte(meta: Variant) -> void:
+	if meta is String and String(meta).begins_with("https://"):
+		OS.shell_open(String(meta))
+
+
+func _iniciar_hover_fonte(_meta: Variant) -> void:
+	sobre_link_creditos = true
+
+
+func _encerrar_hover_fonte(_meta: Variant) -> void:
+	sobre_link_creditos = false
+
+
+func _sair_creditos_com_mouse() -> void:
+	sobre_link_creditos = false
+
+
+func _fontes_creditos() -> String:
+	var blocos := PackedStringArray()
+	blocos.append("[font_size=20][b]Dados sobre lixo eletrônico[/b][/font_size]\n" + _formatar_fontes(CENAS_EDUCATIVAS.FONTE_GLOBAL))
+	for item in CENAS_EDUCATIVAS.ITENS.values():
+		blocos.append("[font_size=20][b]" + item.titulo + "[/b][/font_size]\n" + _formatar_fontes(item.fonte))
+	return "\n\n".join(blocos)
+
 func _mostrar_creditos(qual: String) -> void:
 	_trocar(qual)
 	arte.visible = false
@@ -242,17 +289,22 @@ func _mostrar_creditos(qual: String) -> void:
 	menu.visible = false
 	titulo.text = ""
 	texto.text = ""
-	dica.text = "Espaço ou A para pular os créditos"
+	dica.text = "Passe o mouse sobre um link para pausar · Clique para abrir · Espaço ou A para pular"
+	sobre_link_creditos = false
 	texto_creditos.visible = true
 	texto_creditos.position.y = get_viewport().get_visible_rect().size.y
+	texto_creditos.size.y = float(texto_creditos.get_content_height()) + 8.0
 	if qual == "creditos_finais":
 		sons.get_node("Musica").play()
 
 
 # Sobe o texto dos créditos. Devolve true quando ele saiu todo da tela.
 func _rolar_creditos(delta: float) -> bool:
-	texto_creditos.position.y -= VELOCIDADE_CREDITOS * delta
-	return texto_creditos.position.y + texto_creditos.get_minimum_size().y < 0.0
+	# A largura pode mudar ao alternar a tela cheia; acompanhe a altura real.
+	texto_creditos.size.y = float(texto_creditos.get_content_height()) + 8.0
+	if not sobre_link_creditos:
+		texto_creditos.position.y -= VELOCIDADE_CREDITOS * delta
+	return texto_creditos.position.y + texto_creditos.size.y < 0.0
 
 
 # Fim da fase 1: o caminhão leva o gari para a fase 2.

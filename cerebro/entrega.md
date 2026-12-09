@@ -21,8 +21,15 @@ O documento é editado pelo usuário e pelo grupo. Antes de mudar um trecho, lei
 - **Informações confiáveis:** toda afirmação factual do jogo precisa de fonte. Siga [reciclagem.md](reciclagem.md).
 - **Direitos autorais:** todo recurso de terceiros precisa de origem e licença. Hoje só há a Godot, com licença MIT, e a fonte Open Sans, com licença OFL 1.1.
 
+## Situação da versão final
+
+- Relatório DOCX/PDF, manual PDF, README e registros do cérebro sincronizados com os quatro arquivos de jogo atualizados.
+- O usuário aprovou visualmente a formatação dos créditos. As telas educativas mostram títulos completos, e os links são clicáveis apenas nos créditos.
+- A release v2.0 anterior não incorpora necessariamente as últimas alterações; exportar novamente antes da entrega.
+
 ## Pendências do grupo
 
-- Abrir e confirmar as fontes do relatório. Só a página da ITU foi lida por completo. As 10 fontes da fase 2 entraram em 2026-12-06.
-- Cronometrar uma partida com as duas fases e ajustar a estimativa de tempo no manual e no relatório.
-- Jogar uma partida pelo executável e testá-lo nos computadores da apresentação.
+- Aprovar as referências e verificar todos os links nos créditos, incluindo Neliti e UNESP, e as oito telas educativas. Corrigir a frase de cuidado do guincho, não sustentada integralmente pela fonte.
+- Cronometrar uma partida com as duas fases e ajustar a estimativa no manual e relatório caso necessário.
+- Incluir na distribuição os avisos oficiais de licença e copyright da Godot e de suas dependências (incluindo Open Sans), conforme a versão efetivamente utilizada.
+- Exportar o executável definitivo, testar nos dois computadores, preparar o ZIP do código-fonte sem `.git` nem `.godot`, publicar a release e entregar no Classroom.

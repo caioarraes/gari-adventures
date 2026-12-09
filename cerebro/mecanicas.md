@@ -21,7 +21,7 @@ A garrafa PET, a bolsa, o pneu e o solado saíram do jogo em 2026-11-20. O uso r
 Valores e detalhes para teste. Não são decisões finais.
 
 - A vassourada derrota inimigos, que deixam o material no chão. Encostar o recolhe.
-- **Apresentação do item:** na primeira vez que o jogador monta o powerbank, a pistola-dínamo ou a malha, o jogo pausa e mostra uma tela animada com a cadeia inimigo → material → item, o uso real, um cuidado real, onde saber mais e o efeito no jogo. A linha "Saiba mais em" cita o nome de duas fontes de [reciclagem.md](reciclagem.md). Espaço completa a animação e depois fecha.
+- **Apresentação do item:** na primeira montagem de cada um dos oito itens, o jogo pausa e apresenta a cadeia inimigo → material → item, uso real, cuidado e efeito fictício, identificado por "No jogo:". A linha "Saiba mais (links nos créditos)" mostra os títulos completos das fontes em texto simples, sem links. Espaço ou A completa a animação e depois fecha.
 - **Notebook:** inimigo básico. Anda de um lado para o outro e machuca no contato. Deixa uma célula.
 - **Powerbank:** cada 3 células montam um powerbank com a tecla Q, até 3. A pistola só guarda carga neles: 0 sem nenhum, depois 3, 6 e 9. Pode ser montado antes da pistola. Com os 3 montados, cada célula nova recarrega a pistola (D-021).
 - **Micro-ondas:** atira ondas na direção do gari quando ele está perto. Deixa um motor.
@@ -37,7 +37,7 @@ Valores e detalhes para teste. Não são decisões finais.
 - **Vida:** o gari tem 3 pontos. Ser atingido tira 1, empurra e dá 1 segundo de proteção.
 - **Queda:** tira 1 ponto e leva ao último ecoponto.
 - **Derrota:** com a vida em zero, o gari volta ao último ecoponto com a vida cheia. Materiais, melhorias e inimigos derrotados são mantidos.
-- **Ecopontos:** encostar ativa o ponto de retorno e recupera a vida. Há 3 na fase.
+- **Ecopontos:** encostar ativa o ponto de retorno e recupera a vida. Há 6 na fase 1 e 4 na fase 2.
 - **Fios usados:** andam e, quando o gari chega perto, dão uma chicotada elétrica a cada 2 segundos. Deixam cobre.
 - **Malha de aterramento:** 3 cobres fazem a malha com a tecla F. Ela aparece como solas de cobre nas botas e tem 3 pontos de aterramento. Cada 1,5 s de pé no chão eletrificado e cada chicotada de fio tiram 1 ponto. A tecla F gasta 1 cobre por ponto que falta. Sem pontos, as solas somem e o chão volta a dar choque. Na derrota, a malha volta com pelo menos 1 ponto (D-020).
 - **Chão eletrificado:** fica antes do caminhão e é visível desde o começo do trecho. Só dá choque quando o gari está de pé sobre ele: pular por cima não machuca. Sem a malha, cada choque tira 1 de vida e joga o gari de volta. Com a malha, ele atravessa e solta faíscas de aterramento pelos pés.
@@ -51,7 +51,7 @@ Valores e detalhes para teste. Não são decisões finais.
 
 ## Hipóteses
 
-Nada aqui foi aprovado. A lógica real de cada item ainda precisa ser conferida.
+Nada aqui foi aprovado. As evidências dos itens implementados estão em [reciclagem.md](reciclagem.md).
 
 | Inimigo | Possível resultado | Ideia |
 |---|---|---|
@@ -94,4 +94,4 @@ Sequência:
 - **Seletor de fases (D-029):** Jogar fase 1 e Jogar fase 2. A fase 2 fica trancada até vencer a fase 1 uma vez, e a liberação fica salva.
 - **Pausa:** Esc durante a partida pausa o jogo, com Continuar, Controles e Voltar ao menu principal. Esc de novo volta ao jogo. Voltar ao menu recarrega a cena e perde o progresso.
 - **Configurações:** pelo menu inicial ou pela pausa. Três barras ajustam o volume geral, da música e dos efeitos, de 5 em 5%, com as setas ou o direcional. Zero deixa o canal mudo. Um botão liga e desliga a tela cheia. As escolhas ficam salvas para a próxima vez (D-026).
-- **Créditos:** abrem pelo menu ou depois da tela "Subestação religada!". Sobem sozinhos, e Espaço pula. Os do fim voltam ao menu. Os nomes do Grupo 3 ficam na constante `INTEGRANTES` de `jogo/tela.gd`.
+- **Créditos:** abrem pelo menu ou depois da tela "Subestação religada!". Sobem sozinhos, e Espaço pula. Os do fim voltam ao menu. Os nomes do Grupo 3 ficam na constante `INTEGRANTES` de `jogo/tela.gd`. As referências completas são agrupadas por item, incluindo a ITU/UNITAR, com links clicáveis em azul. Passar o mouse sobre um link pausa a rolagem; clicar abre o navegador. Espaço ou A pula os créditos. O nome do jogo e os integrantes recebem maior destaque que as fontes. Os dados ficam em `jogo/cutscene.gd`, sem arquivo de dados separado.

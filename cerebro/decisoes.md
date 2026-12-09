@@ -129,3 +129,11 @@ Pedido do usuário, para evitar quebras no jogo. A plataforma dura 2 s, e a pró
 ## D-032: Aviso antes dos inimigos das ondas (2026-12-06)
 
 Pedido do usuário: inimigos surgiam em cima do gari, sem chance de defesa. Cada inimigo de onda nova pisca 1,2 s no lugar onde vai aparecer, desligado, sem tocar nem ser tocado. Depois só passa a agir com o gari a mais de 2,5 dele. Aos 3 s de aviso ele entra de qualquer jeito, porque no teste um jogador parado ao lado travava a onda para sempre.
+
+## D-033: Revisão das evidências e segurança (2026-12-08)
+
+Com apoio do ChatGPT, as afirmações sobre reaproveitamento foram restringidas às evidências consultadas, distinguindo práticas reais e efeitos fictícios. O registro anterior foi preservado em `reciclagem-historico.md`. A redação final é a do código atual; as limitações e pendências estão em `reciclagem.md`.
+
+## D-034: Referências completas nas telas e links somente nos créditos (2026-12-08)
+
+O grupo decidiu manter os títulos completos das fontes na tela de aprendizado, sem links, e oferecer os endereços clicáveis nos créditos. Os dados permanecem em `cutscene.gd` e são reutilizados por `tela.gd`. Os créditos usam `RichTextLabel`, BBCode habilitado antes da atribuição do texto, e pausam a rolagem ao passar o mouse sobre links. Foram adotados tamanhos de 36 para o jogo, 24 para integrantes, 20 para categorias de referências e 16 para links. O usuário aprovou o resultado visual dos créditos. Não houve alteração intencional nas mecânicas.

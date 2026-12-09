@@ -5,7 +5,7 @@
 - **Fase:** 1 a 3 aprovadas. Fase 4 elogiada pelo usuário, ainda sem teste com outra pessoa. Fase 5 em andamento, com a segunda fase do jogo aguardando avaliação.
 - **Projeto Godot:** criado na raiz, com cena principal em `jogo/main.tscn`.
 - **Repositório:** público em https://github.com/caioarraes/gari-adventures, com tudo enviado, incluindo a pasta `entrega/` e a release com o jogo para Windows.
-- **Próximo passo:** o usuário joga e avalia a fase 2, as regras novas de cobre e células, e o menu com pausa e créditos. Cada mudança atualiza [reciclagem.md](reciclagem.md) e, quando afetar o jogador, o manual e o relatório de [entrega.md](entrega.md). Entrega em 10/12/2026.
+- **Próximo passo:** conferir fontes e telas finais, corrigir a ressalva do guincho, cronometrar uma partida, incluir avisos de licença e exportar/testar a versão definitiva. Entrega em 10/12/2026.
 
 ## Registro
 
@@ -97,3 +97,12 @@
 - A pedido do usuário, o texto das telas "Rua limpa!" e "Subestação religada!" passou a quebrar linha, porque saía da tela. A impressora passou a manter uma plataforma de cada vez. Teste da fase 2 e jogadores automáticos completo e sem guincho continuaram vencendo.
 - A pedido do usuário, a impressora passou a ter uma plataforma de 2 s com recarga de 4 s (D-031), e os inimigos das ondas passaram a piscar antes de agir e a esperar o gari sair de cima (D-032). O HD da primeira ilha voltou para x = 72. Testes: fase 2 (32), aviso e impressora (11) e regras (14) passaram. Jogadores automáticos completo, sem guincho, sem impressora e sem HD venceram. Corredor e sem ventilador não terminaram a subestação, sem o purificador.
 - A pedido do usuário, entregáveis atualizados: manual e relatório exportados de novo para `entrega/`, executável e zips refeitos em `export/`, com o LEIA-ME de controles das duas fases, e release v2.0 publicada no GitHub. O executável abriu e rodou sem erros.
+
+### 2026-12-08 — finalização com ChatGPT
+
+- Revisão das fontes e dos textos educativos dos oito itens; referências e limites registrados em `reciclagem.md`. As fontes antigas foram preservadas como histórico.
+- O grupo escolheu títulos completos sem links nas telas de aprendizado e links clicáveis somente nos créditos. O código mantém `ITENS` e `FONTE_GLOBAL` no `cutscene.gd`, sem `dados_educativos.gd`.
+- Durante os testes locais apareceram incompatibilidade entre Label e RichTextLabel e BBCode exibido literalmente. A versão atual usa RichTextLabel nos créditos e ativa BBCode em `_ready()`. O usuário confirmou visualmente a formatação final e aprovou os tamanhos.
+- Os links de Hartono, UNESP e purificador foram alinhados à versão testada; a CARB foi substituída pela EPA após erro 403. A abertura de todos os links não foi comprovada.
+- Comparação dos dois ZIPs: somente quatro arquivos de jogo e 35 arquivos `.png.import` diferem; os arquivos de documentação ainda eram os da versão inicial. A documentação foi sincronizada sem alterar o código nem as texturas.
+- Manual e relatório atualizados, preservando regras e estimativa de duração (não cronometrada). Pendente: teste completo da versão final, aviso de licença na distribuição, nova exportação e teste nas duas bancadas.

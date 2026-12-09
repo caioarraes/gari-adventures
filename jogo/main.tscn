@@ -1,92 +1,80 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b56dkcl00uibj"]
 
-[ext_resource type="Script" path="res://jogo/gari.gd" id="1_gari"]
-[ext_resource type="PackedScene" path="res://jogo/fase2.tscn" id="90_fase2"]
-[ext_resource type="Script" path="res://jogo/camera.gd" id="2_camera"]
+[ext_resource type="Script" uid="uid://p4tm1uqn7wv5" path="res://jogo/gari.gd" id="1_gari"]
+[ext_resource type="Script" uid="uid://eh6l7v6j1ks3" path="res://jogo/camera.gd" id="2_camera"]
 [ext_resource type="PackedScene" path="res://jogo/notebook.tscn" id="3_notebook"]
-[ext_resource type="Script" path="res://jogo/hud.gd" id="4_hud"]
+[ext_resource type="Script" uid="uid://baw6iubmjvnho" path="res://jogo/hud.gd" id="4_hud"]
 [ext_resource type="PackedScene" path="res://jogo/microondas.tscn" id="5_microondas"]
-[ext_resource type="Script" path="res://jogo/tela.gd" id="6_tela"]
-[ext_resource type="PackedScene" path="res://jogo/cutscene.tscn" id="12_cutscene"]
+[ext_resource type="Script" uid="uid://nfub6hwovklf" path="res://jogo/tela.gd" id="6_tela"]
 [ext_resource type="PackedScene" path="res://jogo/fio.tscn" id="7_fio"]
-[ext_resource type="PackedScene" path="res://jogo/chao_eletrico.tscn" id="9_chao_eletrico"]
-[ext_resource type="PackedScene" path="res://jogo/gerador.tscn" id="10_gerador"]
-[ext_resource type="Script" path="res://jogo/portao.gd" id="11_portao"]
-[ext_resource type="Texture2D" path="res://arte/portao.png" id="26_portao"]
-[ext_resource type="AudioStream" path="res://som/gerador.wav" id="44_gerador"]
-[ext_resource type="AudioStream" path="res://som/portao.wav" id="45_portao"]
-[ext_resource type="Texture2D" path="res://arte/particula.png" id="25_particula"]
-[ext_resource type="AudioStream" path="res://som/choque.wav" id="41_choque"]
-[ext_resource type="AudioStream" path="res://som/chicote.wav" id="42_chicote"]
-[ext_resource type="AudioStream" path="res://som/aterrado.wav" id="43_aterrado"]
 [ext_resource type="PackedScene" path="res://jogo/ecoponto.tscn" id="8_ecoponto"]
-[ext_resource type="Texture2D" path="res://arte/gari.png" id="10_gari"]
-[ext_resource type="Texture2D" path="res://arte/powerbank.png" id="24_powerbank"]
-[ext_resource type="Texture2D" path="res://arte/pistola.png" id="12_pistola"]
-[ext_resource type="Texture2D" path="res://arte/vassoura.png" id="13_vassoura"]
-[ext_resource type="Texture2D" path="res://arte/asfalto.png" id="14_asfalto"]
-[ext_resource type="Texture2D" path="res://arte/papelao.png" id="15_papelao"]
-[ext_resource type="Texture2D" path="res://arte/tijolo.png" id="16_tijolo"]
-[ext_resource type="Texture2D" path="res://arte/predio_a.png" id="17_predio_a"]
-[ext_resource type="Texture2D" path="res://arte/predio_b.png" id="18_predio_b"]
-[ext_resource type="Texture2D" path="res://arte/cerca.png" id="19_cerca"]
-[ext_resource type="Texture2D" path="res://arte/caminhao.png" id="20_caminhao"]
-[ext_resource type="Texture2D" path="res://arte/lixeira.png" id="21_lixeira"]
-[ext_resource type="Texture2D" path="res://arte/saco.png" id="22_saco"]
-[ext_resource type="Texture2D" path="res://arte/poste.png" id="23_poste"]
-[ext_resource type="AudioStream" path="res://som/pulo.wav" id="30_pulo"]
-[ext_resource type="AudioStream" path="res://som/golpe.wav" id="31_golpe"]
-[ext_resource type="AudioStream" path="res://som/acerto.wav" id="32_acerto"]
-[ext_resource type="AudioStream" path="res://som/coleta.wav" id="33_coleta"]
-[ext_resource type="AudioStream" path="res://som/fabricar.wav" id="34_fabricar"]
-[ext_resource type="AudioStream" path="res://som/tiro.wav" id="35_tiro"]
-[ext_resource type="AudioStream" path="res://som/faisca_inimiga.wav" id="36_faisca"]
-[ext_resource type="AudioStream" path="res://som/dano.wav" id="37_dano"]
-[ext_resource type="AudioStream" path="res://som/cerca.wav" id="38_cerca"]
-[ext_resource type="AudioStream" path="res://som/vitoria.wav" id="39_vitoria"]
-[ext_resource type="AudioStream" path="res://som/musica.wav" id="40_musica"]
-[ext_resource type="Texture2D" path="res://arte/calcada.png" id="60_calcada"]
-[ext_resource type="Texture2D" path="res://arte/concreto.png" id="61_concreto"]
-[ext_resource type="Texture2D" path="res://arte/rua.png" id="62_rua"]
-[ext_resource type="Texture2D" path="res://arte/loja_a.png" id="63_loja_a"]
-[ext_resource type="Texture2D" path="res://arte/loja_b.png" id="64_loja_b"]
-[ext_resource type="Texture2D" path="res://arte/loja_c.png" id="65_loja_c"]
-[ext_resource type="Texture2D" path="res://arte/andar_a.png" id="66_andar_a"]
-[ext_resource type="Texture2D" path="res://arte/andar_b.png" id="67_andar_b"]
-[ext_resource type="Texture2D" path="res://arte/andar_c.png" id="68_andar_c"]
-[ext_resource type="Texture2D" path="res://arte/tapume.png" id="69_tapume"]
-[ext_resource type="Texture2D" path="res://arte/ferro_velho.png" id="70_ferro_velho"]
-[ext_resource type="Texture2D" path="res://arte/toldo.png" id="71_toldo"]
-[ext_resource type="Texture2D" path="res://arte/banca.png" id="72_banca"]
-[ext_resource type="Texture2D" path="res://arte/orelhao.png" id="73_orelhao"]
-[ext_resource type="Texture2D" path="res://arte/cone.png" id="74_cone"]
-[ext_resource type="Texture2D" path="res://arte/sucata.png" id="75_sucata"]
-[ext_resource type="Texture2D" path="res://arte/bobina.png" id="76_bobina"]
-[ext_resource type="Texture2D" path="res://arte/bag.png" id="77_bag"]
-[ext_resource type="Texture2D" path="res://arte/fiacao.png" id="78_fiacao"]
-[ext_resource type="Texture2D" path="res://arte/arvore.png" id="79_arvore"]
-[ext_resource type="Texture2D" path="res://arte/morro.png" id="80_morro"]
-[ext_resource type="Texture2D" path="res://arte/notebook.png" id="menu_notebook"]
-[ext_resource type="Texture2D" path="res://arte/microondas.png" id="menu_microondas"]
-[ext_resource type="Texture2D" path="res://arte/fio.png" id="menu_fio"]
-[ext_resource type="Texture2D" path="res://arte/teclado.png" id="controles_teclado"]
-[ext_resource type="Texture2D" path="res://arte/controle.png" id="controles_controle"]
-[ext_resource type="Texture2D" path="res://arte/carretel.png" id="gari_carretel"]
-[ext_resource type="Texture2D" path="res://arte/purificador.png" id="gari_cubo"]
-
-[sub_resource type="StandardMaterial3D" id="material_cabo"]
-shading_mode = 0
-albedo_color = Color(0.85, 0.87, 0.9, 1)
-
-[sub_resource type="BoxMesh" id="malha_cabo"]
-material = SubResource("material_cabo")
-size = Vector3(1, 0.05, 0.05)
+[ext_resource type="PackedScene" path="res://jogo/chao_eletrico.tscn" id="9_chao_eletrico"]
+[ext_resource type="Texture2D" uid="uid://jvsarwe2iwmg" path="res://arte/gari.png" id="10_gari"]
+[ext_resource type="PackedScene" path="res://jogo/gerador.tscn" id="10_gerador"]
+[ext_resource type="Script" uid="uid://t22hkn18p7ef" path="res://jogo/portao.gd" id="11_portao"]
+[ext_resource type="PackedScene" path="res://jogo/cutscene.tscn" id="12_cutscene"]
+[ext_resource type="Texture2D" uid="uid://dxppsyhl5umj7" path="res://arte/pistola.png" id="12_pistola"]
+[ext_resource type="Texture2D" uid="uid://cfh27ejk3g47l" path="res://arte/vassoura.png" id="13_vassoura"]
+[ext_resource type="Texture2D" uid="uid://xefqnw14kfya" path="res://arte/papelao.png" id="15_papelao"]
+[ext_resource type="Texture2D" uid="uid://sm0pwshhc7ug" path="res://arte/tijolo.png" id="16_tijolo"]
+[ext_resource type="Texture2D" uid="uid://b5mmwg4spcn7b" path="res://arte/predio_a.png" id="17_predio_a"]
+[ext_resource type="Texture2D" uid="uid://dhg8rxrouxcn4" path="res://arte/cerca.png" id="19_cerca"]
+[ext_resource type="Texture2D" uid="uid://wcqx32df4bke" path="res://arte/caminhao.png" id="20_caminhao"]
+[ext_resource type="Texture2D" uid="uid://nhfrd6q4e60v" path="res://arte/lixeira.png" id="21_lixeira"]
+[ext_resource type="Texture2D" uid="uid://ckf0jpv2c4i1p" path="res://arte/saco.png" id="22_saco"]
+[ext_resource type="Texture2D" uid="uid://bapvv72m4av8d" path="res://arte/poste.png" id="23_poste"]
+[ext_resource type="Texture2D" uid="uid://c5n88ga1o8u3o" path="res://arte/powerbank.png" id="24_powerbank"]
+[ext_resource type="Texture2D" uid="uid://dwb1kdytjxbdn" path="res://arte/particula.png" id="25_particula"]
+[ext_resource type="Texture2D" uid="uid://dcbbimunx5cd1" path="res://arte/portao.png" id="26_portao"]
+[ext_resource type="AudioStream" uid="uid://b27u6dosfe6xg" path="res://som/pulo.wav" id="30_pulo"]
+[ext_resource type="AudioStream" uid="uid://y2i6xvm17edp" path="res://som/golpe.wav" id="31_golpe"]
+[ext_resource type="AudioStream" uid="uid://dx24oicg32f1r" path="res://som/acerto.wav" id="32_acerto"]
+[ext_resource type="AudioStream" uid="uid://sgnbjnwodjwo" path="res://som/coleta.wav" id="33_coleta"]
+[ext_resource type="AudioStream" uid="uid://bv12qvhnthoxl" path="res://som/fabricar.wav" id="34_fabricar"]
+[ext_resource type="AudioStream" uid="uid://cobvhdkkj80ps" path="res://som/tiro.wav" id="35_tiro"]
+[ext_resource type="AudioStream" uid="uid://cluw3fbbpydpf" path="res://som/faisca_inimiga.wav" id="36_faisca"]
+[ext_resource type="AudioStream" uid="uid://cvnb0611081py" path="res://som/dano.wav" id="37_dano"]
+[ext_resource type="AudioStream" uid="uid://iaur6mtgqwsk" path="res://som/cerca.wav" id="38_cerca"]
+[ext_resource type="AudioStream" uid="uid://ciigsx1jyy536" path="res://som/vitoria.wav" id="39_vitoria"]
+[ext_resource type="AudioStream" uid="uid://d226edqdbu4mk" path="res://som/musica.wav" id="40_musica"]
+[ext_resource type="AudioStream" uid="uid://esrkg7n3icbs" path="res://som/choque.wav" id="41_choque"]
+[ext_resource type="AudioStream" uid="uid://cx6r7orbk3pci" path="res://som/chicote.wav" id="42_chicote"]
+[ext_resource type="AudioStream" uid="uid://drjr7spdl2mu6" path="res://som/aterrado.wav" id="43_aterrado"]
+[ext_resource type="AudioStream" uid="uid://0dbp8ltmhpmg" path="res://som/gerador.wav" id="44_gerador"]
+[ext_resource type="AudioStream" uid="uid://wi5a2lbgbn1u" path="res://som/portao.wav" id="45_portao"]
+[ext_resource type="Texture2D" uid="uid://c0kwblbu23idt" path="res://arte/calcada.png" id="60_calcada"]
+[ext_resource type="Texture2D" uid="uid://bk15th6ajclmd" path="res://arte/concreto.png" id="61_concreto"]
+[ext_resource type="Texture2D" uid="uid://b3coq4h3x62xu" path="res://arte/rua.png" id="62_rua"]
+[ext_resource type="Texture2D" uid="uid://bbqy4dnn0bxdj" path="res://arte/loja_a.png" id="63_loja_a"]
+[ext_resource type="Texture2D" uid="uid://cg8p62ahhjyh2" path="res://arte/loja_b.png" id="64_loja_b"]
+[ext_resource type="Texture2D" uid="uid://b3jqdd8ik2jwi" path="res://arte/loja_c.png" id="65_loja_c"]
+[ext_resource type="Texture2D" uid="uid://d2jhh6or1mfyn" path="res://arte/andar_a.png" id="66_andar_a"]
+[ext_resource type="Texture2D" uid="uid://csrvwgbwnw7sa" path="res://arte/andar_b.png" id="67_andar_b"]
+[ext_resource type="Texture2D" uid="uid://bl8ihhql2ubi2" path="res://arte/andar_c.png" id="68_andar_c"]
+[ext_resource type="Texture2D" uid="uid://buxx3v433rex4" path="res://arte/toldo.png" id="71_toldo"]
+[ext_resource type="Texture2D" uid="uid://bcxlskd8ab700" path="res://arte/banca.png" id="72_banca"]
+[ext_resource type="Texture2D" uid="uid://rgjpi7juj0hi" path="res://arte/orelhao.png" id="73_orelhao"]
+[ext_resource type="Texture2D" uid="uid://ygybpid8daqc" path="res://arte/cone.png" id="74_cone"]
+[ext_resource type="Texture2D" uid="uid://dhvm7t7y0ousn" path="res://arte/sucata.png" id="75_sucata"]
+[ext_resource type="Texture2D" uid="uid://cp6ovo2fv3kab" path="res://arte/bobina.png" id="76_bobina"]
+[ext_resource type="Texture2D" uid="uid://jjutxcmrtviq" path="res://arte/bag.png" id="77_bag"]
+[ext_resource type="Texture2D" uid="uid://dloefsvm8e6ak" path="res://arte/fiacao.png" id="78_fiacao"]
+[ext_resource type="Texture2D" uid="uid://buftyb3d3bq4j" path="res://arte/arvore.png" id="79_arvore"]
+[ext_resource type="Texture2D" uid="uid://ctx58b0s0d1v3" path="res://arte/morro.png" id="80_morro"]
+[ext_resource type="PackedScene" path="res://jogo/fase2.tscn" id="90_fase2"]
+[ext_resource type="Texture2D" uid="uid://h8qwan5jxk10" path="res://arte/controle.png" id="controles_controle"]
+[ext_resource type="Texture2D" uid="uid://f37sl7ye82lf" path="res://arte/teclado.png" id="controles_teclado"]
+[ext_resource type="Texture2D" uid="uid://y1l8rmc3b211" path="res://arte/carretel.png" id="gari_carretel"]
+[ext_resource type="Texture2D" uid="uid://dvs5q4xftfl3x" path="res://arte/purificador.png" id="gari_cubo"]
+[ext_resource type="Texture2D" uid="uid://ccx31eq3bjha7" path="res://arte/fio.png" id="menu_fio"]
+[ext_resource type="Texture2D" uid="uid://dsxpgi4ho2d56" path="res://arte/microondas.png" id="menu_microondas"]
+[ext_resource type="Texture2D" uid="uid://debhgxxu5h0ou" path="res://arte/notebook.png" id="menu_notebook"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ceu_material"]
 sky_top_color = Color(0.36, 0.62, 0.86, 1)
 sky_horizon_color = Color(0.98, 0.82, 0.66, 1)
-ground_horizon_color = Color(0.98, 0.82, 0.66, 1)
 ground_bottom_color = Color(0.5, 0.55, 0.6, 1)
+ground_horizon_color = Color(0.98, 0.82, 0.66, 1)
 
 [sub_resource type="Sky" id="ceu"]
 sky_material = SubResource("ceu_material")
@@ -102,61 +90,17 @@ fog_light_color = Color(0.9, 0.82, 0.74, 1)
 fog_density = 0.012
 fog_sky_affect = 0.0
 
-[sub_resource type="StandardMaterial3D" id="chao"]
-albedo_texture = ExtResource("60_calcada")
-uv1_scale = Vector3(0.5, 0.5, 0.5)
-uv1_triplanar = true
-uv1_world_triplanar = true
-texture_filter = 0
-
-[sub_resource type="StandardMaterial3D" id="plataforma"]
-albedo_texture = ExtResource("15_papelao")
-uv1_scale = Vector3(0.5, 0.5, 0.5)
-uv1_triplanar = true
-uv1_world_triplanar = true
-texture_filter = 0
-
-[sub_resource type="StandardMaterial3D" id="parede"]
-albedo_texture = ExtResource("16_tijolo")
-uv1_scale = Vector3(0.5, 0.5, 0.5)
-uv1_triplanar = true
-uv1_world_triplanar = true
-texture_filter = 0
-
-[sub_resource type="StandardMaterial3D" id="predio_a"]
-albedo_texture = ExtResource("17_predio_a")
-uv1_scale = Vector3(0.25, 0.25, 0.25)
-uv1_triplanar = true
-uv1_world_triplanar = true
-texture_filter = 0
-
-[sub_resource type="StandardMaterial3D" id="predio_b"]
-albedo_texture = ExtResource("18_predio_b")
-uv1_scale = Vector3(0.25, 0.25, 0.25)
-uv1_triplanar = true
-uv1_world_triplanar = true
-texture_filter = 0
-
-[sub_resource type="StandardMaterial3D" id="invisivel"]
-transparency = 1
-albedo_color = Color(1, 1, 1, 0)
-
-[sub_resource type="StandardMaterial3D" id="portao"]
-albedo_texture = ExtResource("26_portao")
-uv1_scale = Vector3(0.5, 0.5, 0.5)
-uv1_triplanar = true
-uv1_world_triplanar = true
-texture_filter = 0
-
 [sub_resource type="CapsuleShape3D" id="corpo_gari"]
 radius = 0.35
 height = 1.7
 
-[sub_resource type="BoxShape3D" id="forma_golpe"]
-size = Vector3(1.6, 1.6, 2)
+[sub_resource type="StandardMaterial3D" id="material_cabo"]
+shading_mode = 0
+albedo_color = Color(0.85, 0.87, 0.9, 1)
 
-[sub_resource type="BoxShape3D" id="forma_chegada"]
-size = Vector3(1, 4, 4)
+[sub_resource type="BoxMesh" id="malha_cabo"]
+material = SubResource("material_cabo")
+size = Vector3(1, 0.05, 0.05)
 
 [sub_resource type="Gradient" id="cores_aterramento"]
 offsets = PackedFloat32Array(0, 0.4, 1)
@@ -183,15 +127,32 @@ blend_mode = 1
 shading_mode = 0
 vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("25_particula")
-billboard_mode = 3
 texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="malha_aterramento"]
 material = SubResource("material_aterramento")
 size = Vector2(0.1, 0.1)
 
-[sub_resource type="StandardMaterial3D" id="horizonte"]
-albedo_color = Color(0.55, 0.6, 0.68, 1)
+[sub_resource type="BoxShape3D" id="forma_golpe"]
+size = Vector3(1.6, 1.6, 2)
+
+[sub_resource type="StandardMaterial3D" id="parede"]
+albedo_texture = ExtResource("16_tijolo")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="chao"]
+albedo_texture = ExtResource("60_calcada")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
 
 [sub_resource type="StandardMaterial3D" id="concreto"]
 albedo_texture = ExtResource("61_concreto")
@@ -200,81 +161,26 @@ uv1_triplanar = true
 uv1_world_triplanar = true
 texture_filter = 0
 
-[sub_resource type="StandardMaterial3D" id="rua"]
-albedo_texture = ExtResource("62_rua")
-uv1_scale = Vector3(0.25, -0.25, 0.25)
+[sub_resource type="StandardMaterial3D" id="plataforma"]
+albedo_texture = ExtResource("15_papelao")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
 uv1_triplanar = true
 uv1_world_triplanar = true
 texture_filter = 0
 
-[sub_resource type="StandardMaterial3D" id="tapume"]
-albedo_texture = ExtResource("69_tapume")
-uv1_scale = Vector3(0.4, -0.4, 0.4)
+[sub_resource type="StandardMaterial3D" id="invisivel"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StandardMaterial3D" id="portao"]
+albedo_texture = ExtResource("26_portao")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
 uv1_triplanar = true
 uv1_world_triplanar = true
 texture_filter = 0
 
-[sub_resource type="StandardMaterial3D" id="ferro_velho"]
-albedo_texture = ExtResource("70_ferro_velho")
-uv1_scale = Vector3(0.4, -0.4, 0.4)
-uv1_triplanar = true
-uv1_world_triplanar = true
-texture_filter = 0
-
-[sub_resource type="StandardMaterial3D" id="loja_a"]
-albedo_texture = ExtResource("63_loja_a")
-uv1_scale = Vector3(0.2857, -0.2857, 0.2857)
-uv1_triplanar = true
-uv1_world_triplanar = true
-texture_filter = 0
-
-[sub_resource type="StandardMaterial3D" id="andar_a"]
-albedo_texture = ExtResource("66_andar_a")
-uv1_scale = Vector3(0.25, -0.25, 0.25)
-uv1_triplanar = true
-uv1_world_triplanar = true
-texture_filter = 0
-
-[sub_resource type="StandardMaterial3D" id="loja_b"]
-albedo_texture = ExtResource("64_loja_b")
-uv1_scale = Vector3(0.2857, -0.2857, 0.2857)
-uv1_triplanar = true
-uv1_world_triplanar = true
-texture_filter = 0
-
-[sub_resource type="StandardMaterial3D" id="andar_b"]
-albedo_texture = ExtResource("67_andar_b")
-uv1_scale = Vector3(0.25, -0.25, 0.25)
-uv1_triplanar = true
-uv1_world_triplanar = true
-texture_filter = 0
-
-[sub_resource type="StandardMaterial3D" id="loja_c"]
-albedo_texture = ExtResource("65_loja_c")
-uv1_scale = Vector3(0.2857, -0.2857, 0.2857)
-uv1_triplanar = true
-uv1_world_triplanar = true
-texture_filter = 0
-
-[sub_resource type="StandardMaterial3D" id="andar_c"]
-albedo_texture = ExtResource("68_andar_c")
-uv1_scale = Vector3(0.25, -0.25, 0.25)
-uv1_triplanar = true
-uv1_world_triplanar = true
-texture_filter = 0
-
-[sub_resource type="StyleBoxFlat" id="botao_ativo"]
-content_margin_left = 16.0
-content_margin_right = 16.0
-content_margin_top = 2.0
-content_margin_bottom = 2.0
-bg_color = Color(0.95, 0.42, 0.08, 1)
-border_width_bottom = 4
-border_color = Color(0.6, 0.24, 0.03, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+[sub_resource type="BoxShape3D" id="forma_chegada"]
+size = Vector3(1, 4, 4)
 
 [sub_resource type="StyleBoxFlat" id="fundo_botoes"]
 bg_color = Color(0.07, 0.09, 0.12, 0.82)
@@ -288,14 +194,36 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[sub_resource type="StyleBoxFlat" id="interruptor"]
+[sub_resource type="AtlasTexture" id="menu_gari"]
+atlas = ExtResource("10_gari")
+region = Rect2(24, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="menu_notebook"]
+atlas = ExtResource("menu_notebook")
+region = Rect2(0, 0, 26, 20)
+
+[sub_resource type="AtlasTexture" id="menu_microondas"]
+atlas = ExtResource("menu_microondas")
+region = Rect2(0, 0, 28, 20)
+
+[sub_resource type="AtlasTexture" id="menu_fio"]
+atlas = ExtResource("menu_fio")
+region = Rect2(0, 0, 40, 22)
+
+[sub_resource type="StyleBoxEmpty" id="sem_foco"]
 content_margin_left = 16.0
-content_margin_right = 16.0
 content_margin_top = 2.0
+content_margin_right = 16.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="botao_ativo"]
+content_margin_left = 16.0
+content_margin_top = 2.0
+content_margin_right = 16.0
 content_margin_bottom = 2.0
-bg_color = Color(0.17, 0.19, 0.22, 1)
+bg_color = Color(0.95, 0.42, 0.08, 1)
 border_width_bottom = 4
-border_color = Color(0.1, 0.11, 0.13, 1)
+border_color = Color(0.6, 0.24, 0.03, 1)
 corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
@@ -319,54 +247,97 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[sub_resource type="AtlasTexture" id="menu_gari"]
-atlas = ExtResource("10_gari")
-region = Rect2(24, 0, 24, 32)
-
-[sub_resource type="AtlasTexture" id="menu_notebook"]
-atlas = ExtResource("menu_notebook")
-region = Rect2(0, 0, 26, 20)
-
-[sub_resource type="AtlasTexture" id="menu_microondas"]
-atlas = ExtResource("menu_microondas")
-region = Rect2(0, 0, 28, 20)
-
-[sub_resource type="AtlasTexture" id="menu_fio"]
-atlas = ExtResource("menu_fio")
-region = Rect2(0, 0, 40, 22)
+[sub_resource type="StyleBoxFlat" id="interruptor"]
+content_margin_left = 16.0
+content_margin_top = 2.0
+content_margin_right = 16.0
+content_margin_bottom = 2.0
+bg_color = Color(0.17, 0.19, 0.22, 1)
+border_width_bottom = 4
+border_color = Color(0.1, 0.11, 0.13, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
 [sub_resource type="StyleBoxFlat" id="faixa_dica"]
 bg_color = Color(0.05, 0.06, 0.08, 1)
 
-[sub_resource type="StyleBoxEmpty" id="sem_foco"]
-content_margin_left = 16.0
-content_margin_right = 16.0
-content_margin_top = 2.0
-content_margin_bottom = 6.0
+[sub_resource type="StandardMaterial3D" id="rua"]
+albedo_texture = ExtResource("62_rua")
+uv1_scale = Vector3(0.25, -0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
 
-[node name="Main" type="Node3D"]
+[sub_resource type="StandardMaterial3D" id="loja_a"]
+albedo_texture = ExtResource("63_loja_a")
+uv1_scale = Vector3(0.2857, -0.2857, 0.2857)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
 
-[node name="Ambiente" type="WorldEnvironment" parent="."]
+[sub_resource type="StandardMaterial3D" id="andar_b"]
+albedo_texture = ExtResource("67_andar_b")
+uv1_scale = Vector3(0.25, -0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="loja_b"]
+albedo_texture = ExtResource("64_loja_b")
+uv1_scale = Vector3(0.2857, -0.2857, 0.2857)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="andar_c"]
+albedo_texture = ExtResource("68_andar_c")
+uv1_scale = Vector3(0.25, -0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="loja_c"]
+albedo_texture = ExtResource("65_loja_c")
+uv1_scale = Vector3(0.2857, -0.2857, 0.2857)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="andar_a"]
+albedo_texture = ExtResource("66_andar_a")
+uv1_scale = Vector3(0.25, -0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="horizonte"]
+albedo_color = Color(0.55, 0.6, 0.68, 1)
+
+[node name="Main" type="Node3D" unique_id=1787334195]
+
+[node name="Ambiente" type="WorldEnvironment" parent="." unique_id=343856183]
 environment = SubResource("ambiente")
 
-[node name="Sol" type="DirectionalLight3D" parent="."]
-rotation = Vector3(-0.9, 0.5, 0)
+[node name="Sol" type="DirectionalLight3D" parent="." unique_id=939552965]
+transform = Transform3D(0.87758255, -0.37554693, 0.2980157, 0, 0.62161, 0.7833269, -0.47942555, -0.687434, 0.54551405, 0, 0, 0)
 light_color = Color(1, 0.93, 0.82, 1)
 shadow_enabled = true
 
-[node name="Gari" type="CharacterBody3D" parent="." groups=["gari"]]
-position = Vector3(0, 0.05, 0)
+[node name="Gari" type="CharacterBody3D" parent="." unique_id=178337021 groups=["gari"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 collision_layer = 2
 collision_mask = 17
 axis_lock_linear_z = true
 script = ExtResource("1_gari")
 
-[node name="Colisao" type="CollisionShape3D" parent="Gari"]
-position = Vector3(0, 0.85, 0)
+[node name="Colisao" type="CollisionShape3D" parent="Gari" unique_id=597383501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
 shape = SubResource("corpo_gari")
 
-[node name="Sprite" type="Sprite3D" parent="Gari"]
-position = Vector3(0, 0.85, 0)
+[node name="Sprite" type="Sprite3D" parent="Gari" unique_id=2029101713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
@@ -374,510 +345,505 @@ texture = ExtResource("10_gari")
 hframes = 6
 vframes = 2
 
-[node name="Powerbank" type="Sprite3D" parent="Gari"]
+[node name="Powerbank" type="Sprite3D" parent="Gari" unique_id=372830451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 0.6, -0.02)
 visible = false
-position = Vector3(-0.32, 0.6, -0.02)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("24_powerbank")
 
-[node name="Faiscador" type="Sprite3D" parent="Gari"]
+[node name="Faiscador" type="Sprite3D" parent="Gari" unique_id=802766012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.8, 0.05)
 visible = false
-position = Vector3(0.45, 0.8, 0.05)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("12_pistola")
 
-[node name="Carretel" type="Sprite3D" parent="Gari"]
+[node name="Carretel" type="Sprite3D" parent="Gari" unique_id=1807238885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.45, 0.06)
 visible = false
-position = Vector3(-0.3, 0.45, 0.06)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("gari_carretel")
 
-[node name="Cubo" type="Sprite3D" parent="Gari"]
+[node name="Cubo" type="Sprite3D" parent="Gari" unique_id=779566091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 1, -0.04)
 visible = false
-position = Vector3(-0.34, 1.0, -0.04)
 pixel_size = 0.045
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("gari_cubo")
 
-[node name="Cabo" type="MeshInstance3D" parent="Gari"]
+[node name="Cabo" type="MeshInstance3D" parent="Gari" unique_id=540331649]
 visible = false
 mesh = SubResource("malha_cabo")
 
-[node name="Aterramento" type="GPUParticles3D" parent="Gari"]
-position = Vector3(0, 0.05, 0)
+[node name="Aterramento" type="GPUParticles3D" parent="Gari" unique_id=1078613143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 emitting = false
 amount = 40
 lifetime = 0.5
 process_material = SubResource("processo_aterramento")
 draw_pass_1 = SubResource("malha_aterramento")
 
-[node name="Golpe" type="Area3D" parent="Gari"]
-position = Vector3(0.95, 0, 0)
+[node name="Golpe" type="Area3D" parent="Gari" unique_id=764627055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0, 0)
 collision_layer = 0
 collision_mask = 4
 
-[node name="Colisao" type="CollisionShape3D" parent="Gari/Golpe"]
-position = Vector3(0, 0.85, 0)
+[node name="Colisao" type="CollisionShape3D" parent="Gari/Golpe" unique_id=758216587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
 shape = SubResource("forma_golpe")
 
-[node name="Vassoura" type="Sprite3D" parent="Gari/Golpe"]
+[node name="Vassoura" type="Sprite3D" parent="Gari/Golpe" unique_id=1401367651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0.08)
 visible = false
-position = Vector3(0, 0.85, 0.08)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("13_vassoura")
 
-[node name="Camera" type="Camera3D" parent="."]
-position = Vector3(0, 3.5, 17)
-rotation = Vector3(-0.14, 0, 0)
+[node name="Camera" type="Camera3D" parent="." unique_id=1217862784]
+transform = Transform3D(1, 0, 0, 0, 0.990216, 0.13954312, 0, -0.13954312, 0.990216, 0, 3.5, 17)
 fov = 40.0
 script = ExtResource("2_camera")
 
-[node name="Pista" type="Node3D" parent="."]
+[node name="Pista" type="Node3D" parent="." unique_id=1824720724]
 
-[node name="ParedeInicial" type="CSGBox3D" parent="Pista"]
-position = Vector3(-5.5, 4, 0)
+[node name="ParedeInicial" type="CSGBox3D" parent="Pista" unique_id=777484036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 4, 0)
 use_collision = true
 size = Vector3(1, 10, 4)
 material = SubResource("parede")
 
-[node name="Chao1" type="CSGBox3D" parent="Pista"]
-position = Vector3(3.5, -7, 0)
+[node name="Chao1" type="CSGBox3D" parent="Pista" unique_id=812416939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, -7, 0)
 use_collision = true
 size = Vector3(17, 14, 4)
 material = SubResource("chao")
 
-[node name="FrenteChao1" type="CSGBox3D" parent="Pista"]
-position = Vector3(3.5, -7, 2.03)
+[node name="FrenteChao1" type="CSGBox3D" parent="Pista" unique_id=1435711941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, -7, 2.03)
 size = Vector3(17, 14, 0.06)
 material = SubResource("concreto")
 
-[node name="Caixa" type="CSGBox3D" parent="Pista"]
-position = Vector3(9, 0.6, 0)
+[node name="Caixa" type="CSGBox3D" parent="Pista" unique_id=561165076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.6, 0)
 use_collision = true
 size = Vector3(2, 1.2, 4)
 material = SubResource("plataforma")
 
-[node name="Chao2" type="CSGBox3D" parent="Pista"]
-position = Vector3(19.5, -7, 0)
+[node name="Chao2" type="CSGBox3D" parent="Pista" unique_id=1823133503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, -7, 0)
 use_collision = true
 size = Vector3(9, 14, 4)
 material = SubResource("chao")
 
-[node name="FrenteChao2" type="CSGBox3D" parent="Pista"]
-position = Vector3(19.5, -7, 2.03)
+[node name="FrenteChao2" type="CSGBox3D" parent="Pista" unique_id=760928993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, -7, 2.03)
 size = Vector3(9, 14, 0.06)
 material = SubResource("concreto")
 
-[node name="Plataforma1" type="CSGBox3D" parent="Pista"]
-position = Vector3(27.5, 1.2, 0)
+[node name="Plataforma1" type="CSGBox3D" parent="Pista" unique_id=27164023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 1.2, 0)
 use_collision = true
 size = Vector3(3, 0.6, 4)
 material = SubResource("plataforma")
 
-[node name="Plataforma2" type="CSGBox3D" parent="Pista"]
-position = Vector3(32.5, 2.7, 0)
+[node name="Plataforma2" type="CSGBox3D" parent="Pista" unique_id=1129200885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.5, 2.7, 0)
 use_collision = true
 size = Vector3(3, 0.6, 4)
 material = SubResource("plataforma")
 
-[node name="Chao3" type="CSGBox3D" parent="Pista"]
-position = Vector3(40, -7, 0)
+[node name="Chao3" type="CSGBox3D" parent="Pista" unique_id=1010807378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, -7, 0)
 use_collision = true
 size = Vector3(8, 14, 4)
 material = SubResource("chao")
 
-[node name="FrenteChao3" type="CSGBox3D" parent="Pista"]
-position = Vector3(40, -7, 2.03)
+[node name="FrenteChao3" type="CSGBox3D" parent="Pista" unique_id=94092371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, -7, 2.03)
 size = Vector3(8, 14, 0.06)
 material = SubResource("concreto")
 
-[node name="ChaoEletricoPequeno" parent="Pista" instance=ExtResource("9_chao_eletrico")]
-position = Vector3(45.25, 0, 0)
+[node name="ChaoEletricoPequeno" parent="Pista" unique_id=506773404 instance=ExtResource("9_chao_eletrico")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.25, 0, 0)
 largura = 2.5
 
-[node name="BaseChaoEletricoPequeno" type="CSGBox3D" parent="Pista"]
-position = Vector3(45.25, -8, 0)
+[node name="BaseChaoEletricoPequeno" type="CSGBox3D" parent="Pista" unique_id=1008216714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.25, -8, 0)
 size = Vector3(2.5, 12, 4.1)
 material = SubResource("concreto")
 
-[node name="Chao3b" type="CSGBox3D" parent="Pista"]
-position = Vector3(76.25, -7, 0)
+[node name="Chao3b" type="CSGBox3D" parent="Pista" unique_id=1266621922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.25, -7, 0)
 use_collision = true
 size = Vector3(59.5, 14, 4)
 material = SubResource("chao")
 
-[node name="FrenteChao3b" type="CSGBox3D" parent="Pista"]
-position = Vector3(76.25, -7, 2.03)
+[node name="FrenteChao3b" type="CSGBox3D" parent="Pista" unique_id=600863377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.25, -7, 2.03)
 size = Vector3(59.5, 14, 0.06)
 material = SubResource("concreto")
 
-[node name="Caixa2" type="CSGBox3D" parent="Pista"]
-position = Vector3(64.75, 0.6, 0)
+[node name="Caixa2" type="CSGBox3D" parent="Pista" unique_id=1426782672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.75, 0.6, 0)
 use_collision = true
 size = Vector3(1.5, 1.2, 4)
 material = SubResource("plataforma")
 
-[node name="Caixa3" type="CSGBox3D" parent="Pista"]
-position = Vector3(77.5, 0.6, 0)
+[node name="Caixa3" type="CSGBox3D" parent="Pista" unique_id=762657403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.5, 0.6, 0)
 use_collision = true
 size = Vector3(3, 1.2, 4)
 material = SubResource("plataforma")
 
-[node name="Torre" type="CSGBox3D" parent="Pista"]
-position = Vector3(81.25, 1.2, 0)
+[node name="Torre" type="CSGBox3D" parent="Pista" unique_id=1683169957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.25, 1.2, 0)
 use_collision = true
 size = Vector3(4.5, 2.4, 4)
 material = SubResource("plataforma")
 
-[node name="Caixa4" type="CSGBox3D" parent="Pista"]
-position = Vector3(90.75, 0.6, 0)
+[node name="Caixa4" type="CSGBox3D" parent="Pista" unique_id=1280539560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.75, 0.6, 0)
 use_collision = true
 size = Vector3(1.5, 1.2, 4)
 material = SubResource("plataforma")
 
-[node name="Plataforma3" type="CSGBox3D" parent="Pista"]
-position = Vector3(109.5, -0.3, 0)
+[node name="Plataforma3" type="CSGBox3D" parent="Pista" unique_id=1001319343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 109.5, -0.3, 0)
 use_collision = true
 size = Vector3(3, 0.6, 4)
 material = SubResource("plataforma")
 
-[node name="Plataforma4" type="CSGBox3D" parent="Pista"]
-position = Vector3(114.5, -0.3, 0)
+[node name="Plataforma4" type="CSGBox3D" parent="Pista" unique_id=342876701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 114.5, -0.3, 0)
 use_collision = true
 size = Vector3(3, 0.6, 4)
 material = SubResource("plataforma")
 
-[node name="Chao5" type="CSGBox3D" parent="Pista"]
-position = Vector3(131, -7, 0)
+[node name="Chao5" type="CSGBox3D" parent="Pista" unique_id=1534884184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131, -7, 0)
 use_collision = true
 size = Vector3(26, 14, 4)
 material = SubResource("chao")
 
-[node name="FrenteChao5" type="CSGBox3D" parent="Pista"]
-position = Vector3(131, -7, 2.03)
+[node name="FrenteChao5" type="CSGBox3D" parent="Pista" unique_id=379463669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131, -7, 2.03)
 size = Vector3(26, 14, 0.06)
 material = SubResource("concreto")
 
-[node name="Cerca" type="CSGBox3D" parent="Pista"]
-position = Vector3(136, 4, 0)
-collision_layer = 16
+[node name="Cerca" type="CSGBox3D" parent="Pista" unique_id=1117143008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 136, 4, 0)
 use_collision = true
+collision_layer = 16
 size = Vector3(0.6, 8, 4)
 material = SubResource("invisivel")
 
-[node name="Sprite" type="Sprite3D" parent="Pista/Cerca"]
+[node name="Sprite" type="Sprite3D" parent="Pista/Cerca" unique_id=2024233016]
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("19_cerca")
 
-[node name="ChaoEletricoMedio" parent="Pista" instance=ExtResource("9_chao_eletrico")]
-position = Vector3(145.25, 0, 0)
+[node name="ChaoEletricoMedio" parent="Pista" unique_id=72350933 instance=ExtResource("9_chao_eletrico")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145.25, 0, 0)
 largura = 2.5
 
-[node name="BaseChaoEletricoMedio" type="CSGBox3D" parent="Pista"]
-position = Vector3(145.25, -8, 0)
+[node name="BaseChaoEletricoMedio" type="CSGBox3D" parent="Pista" unique_id=443502589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145.25, -8, 0)
 size = Vector3(2.5, 12, 4.1)
 material = SubResource("concreto")
 
-[node name="Chao6" type="CSGBox3D" parent="Pista"]
-position = Vector3(152.25, -7, 0)
+[node name="Chao6" type="CSGBox3D" parent="Pista" unique_id=1022443160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 152.25, -7, 0)
 use_collision = true
 size = Vector3(11.5, 14, 4)
 material = SubResource("chao")
 
-[node name="FrenteChao6" type="CSGBox3D" parent="Pista"]
-position = Vector3(152.25, -7, 2.03)
+[node name="FrenteChao6" type="CSGBox3D" parent="Pista" unique_id=689814506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 152.25, -7, 2.03)
 size = Vector3(11.5, 14, 0.06)
 material = SubResource("concreto")
 
-[node name="ChaoEletrico" parent="Pista" instance=ExtResource("9_chao_eletrico")]
-position = Vector3(162, 0, 0)
+[node name="ChaoEletrico" parent="Pista" unique_id=890817332 instance=ExtResource("9_chao_eletrico")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 162, 0, 0)
 
-[node name="BaseChaoEletrico" type="CSGBox3D" parent="Pista"]
-position = Vector3(162, -8, 0)
+[node name="BaseChaoEletrico" type="CSGBox3D" parent="Pista" unique_id=822496798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 162, -8, 0)
 size = Vector3(8, 12, 4.1)
 material = SubResource("concreto")
 
-[node name="Gerador" parent="Pista" instance=ExtResource("10_gerador")]
-position = Vector3(166.7, 0, 0)
+[node name="Gerador" parent="Pista" unique_id=1255685058 instance=ExtResource("10_gerador")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 166.7, 0, 0)
 
-[node name="Portao" type="CSGBox3D" parent="Pista"]
-position = Vector3(167.8, 2, 0)
+[node name="Portao" type="CSGBox3D" parent="Pista" unique_id=923405427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 167.8, 2, 0)
 use_collision = true
 size = Vector3(0.4, 4, 4)
 material = SubResource("portao")
 script = ExtResource("11_portao")
 
-[node name="Chao4" type="CSGBox3D" parent="Pista"]
-position = Vector3(169, -7, 0)
+[node name="Chao4" type="CSGBox3D" parent="Pista" unique_id=1151874645]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 169, -7, 0)
 use_collision = true
 size = Vector3(6, 14, 4)
 material = SubResource("chao")
 
-[node name="FrenteChao4" type="CSGBox3D" parent="Pista"]
-position = Vector3(169, -7, 2.03)
+[node name="FrenteChao4" type="CSGBox3D" parent="Pista" unique_id=1831067921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 169, -7, 2.03)
 size = Vector3(6, 14, 0.06)
 material = SubResource("concreto")
 
-[node name="ParedeFinal" type="CSGBox3D" parent="Pista"]
-position = Vector3(172.5, 4, 0)
+[node name="ParedeFinal" type="CSGBox3D" parent="Pista" unique_id=1716387506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 172.5, 4, 0)
 use_collision = true
 size = Vector3(1, 10, 4)
 material = SubResource("parede")
 
-[node name="Chegada" type="Area3D" parent="."]
-position = Vector3(168.5, 2, 0)
+[node name="Chegada" type="Area3D" parent="." unique_id=1332597075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168.5, 2, 0)
 collision_layer = 0
 collision_mask = 2
 
-[node name="Colisao" type="CollisionShape3D" parent="Chegada"]
+[node name="Colisao" type="CollisionShape3D" parent="Chegada" unique_id=865162364]
 shape = SubResource("forma_chegada")
 
-[node name="Caminhao" type="Sprite3D" parent="Chegada"]
-position = Vector3(1.6, -0.74, -1)
+[node name="Caminhao" type="Sprite3D" parent="Chegada" unique_id=437938103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, -0.74, -1)
 pixel_size = 0.07
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("20_caminhao")
 
-[node name="Inimigos" type="Node3D" parent="."]
+[node name="Inimigos" type="Node3D" parent="." unique_id=832238617]
 
-[node name="Notebook1" parent="Inimigos" instance=ExtResource("3_notebook")]
-position = Vector3(2.5, 0, 0)
+[node name="Notebook1" parent="Inimigos" unique_id=357886559 instance=ExtResource("3_notebook")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 0)
 
-[node name="Notebook2" parent="Inimigos" instance=ExtResource("3_notebook")]
-position = Vector3(5, 0, 0)
+[node name="Notebook2" parent="Inimigos" unique_id=1853001545 instance=ExtResource("3_notebook")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
 
-[node name="Notebook3" parent="Inimigos" instance=ExtResource("3_notebook")]
-position = Vector3(18.5, 0, 0)
+[node name="Notebook3" parent="Inimigos" unique_id=1236789854 instance=ExtResource("3_notebook")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 0, 0)
 
-[node name="Notebook4" parent="Inimigos" instance=ExtResource("3_notebook")]
-position = Vector3(20.4, 0, 0)
+[node name="Notebook4" parent="Inimigos" unique_id=1615004130 instance=ExtResource("3_notebook")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.4, 0, 0)
 
-[node name="Notebook5" parent="Inimigos" instance=ExtResource("3_notebook")]
-position = Vector3(40, 0, 0)
+[node name="Notebook5" parent="Inimigos" unique_id=801310636 instance=ExtResource("3_notebook")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 0)
 
-[node name="Notebook6" parent="Inimigos" instance=ExtResource("3_notebook")]
-position = Vector3(51, 0, 0)
+[node name="Notebook6" parent="Inimigos" unique_id=1534305374 instance=ExtResource("3_notebook")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51, 0, 0)
 
-[node name="Microondas1" parent="Inimigos" instance=ExtResource("5_microondas")]
-position = Vector3(68.5, 0, 0)
+[node name="Microondas1" parent="Inimigos" unique_id=29638347 instance=ExtResource("5_microondas")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.5, 0, 0)
 
-[node name="Microondas2" parent="Inimigos" instance=ExtResource("5_microondas")]
-position = Vector3(82.8, 2.4, 0)
+[node name="Microondas2" parent="Inimigos" unique_id=977520368 instance=ExtResource("5_microondas")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.8, 2.4, 0)
 
-[node name="Microondas3" parent="Inimigos" instance=ExtResource("5_microondas")]
-position = Vector3(96, 0, 0)
+[node name="Microondas3" parent="Inimigos" unique_id=197185245 instance=ExtResource("5_microondas")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, 0, 0)
 
-[node name="Microondas4" parent="Inimigos" instance=ExtResource("5_microondas")]
-position = Vector3(121, 0, 0)
+[node name="Microondas4" parent="Inimigos" unique_id=914038398 instance=ExtResource("5_microondas")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 121, 0, 0)
 
-[node name="Microondas5" parent="Inimigos" instance=ExtResource("5_microondas")]
-position = Vector3(129, 0, 0)
+[node name="Microondas5" parent="Inimigos" unique_id=1590785839 instance=ExtResource("5_microondas")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 129, 0, 0)
 
-[node name="MicroondasFinal" parent="Inimigos" instance=ExtResource("5_microondas")]
-position = Vector3(140, 0, 0)
+[node name="MicroondasFinal" parent="Inimigos" unique_id=1893893505 instance=ExtResource("5_microondas")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 140, 0, 0)
 
-[node name="Fio1" parent="Inimigos" instance=ExtResource("7_fio")]
-position = Vector3(141.6, 0, 0)
+[node name="Fio1" parent="Inimigos" unique_id=99798619 instance=ExtResource("7_fio")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 141.6, 0, 0)
 
-[node name="Fio2" parent="Inimigos" instance=ExtResource("7_fio")]
-position = Vector3(150.5, 0, 0)
+[node name="Fio2" parent="Inimigos" unique_id=51918675 instance=ExtResource("7_fio")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.5, 0, 0)
 
-[node name="Fio3" parent="Inimigos" instance=ExtResource("7_fio")]
-position = Vector3(154, 0, 0)
+[node name="Fio3" parent="Inimigos" unique_id=590196903 instance=ExtResource("7_fio")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 154, 0, 0)
 
-[node name="Ecopontos" type="Node3D" parent="."]
+[node name="Ecopontos" type="Node3D" parent="." unique_id=2029346186]
 
-[node name="Ecoponto1" parent="Ecopontos" instance=ExtResource("8_ecoponto")]
-position = Vector3(16, 0, 0)
+[node name="Ecoponto1" parent="Ecopontos" unique_id=1018417324 instance=ExtResource("8_ecoponto")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 0)
 
-[node name="Ecoponto2" parent="Ecopontos" instance=ExtResource("8_ecoponto")]
-position = Vector3(36.8, 0, 0)
+[node name="Ecoponto2" parent="Ecopontos" unique_id=2014894502 instance=ExtResource("8_ecoponto")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.8, 0, 0)
 
-[node name="Ecoponto3" parent="Ecopontos" instance=ExtResource("8_ecoponto")]
-position = Vector3(56, 0, 0)
+[node name="Ecoponto3" parent="Ecopontos" unique_id=1146386537 instance=ExtResource("8_ecoponto")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 0)
 
-[node name="Ecoponto4" parent="Ecopontos" instance=ExtResource("8_ecoponto")]
-position = Vector3(89, 0, 0)
+[node name="Ecoponto4" parent="Ecopontos" unique_id=298354370 instance=ExtResource("8_ecoponto")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89, 0, 0)
 
-[node name="Ecoponto5" parent="Ecopontos" instance=ExtResource("8_ecoponto")]
-position = Vector3(103, 0, 0)
+[node name="Ecoponto5" parent="Ecopontos" unique_id=117512979 instance=ExtResource("8_ecoponto")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 103, 0, 0)
 
-[node name="Ecoponto6" parent="Ecopontos" instance=ExtResource("8_ecoponto")]
-position = Vector3(137.5, 0, 0)
+[node name="Ecoponto6" parent="Ecopontos" unique_id=901457766 instance=ExtResource("8_ecoponto")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137.5, 0, 0)
 
-[node name="Placas" type="Node3D" parent="."]
+[node name="Placas" type="Node3D" parent="." unique_id=1173842103]
 
-[node name="Placa1" type="Label3D" parent="Placas"]
-position = Vector3(3, 3.4, -1.9)
+[node name="Placa1" type="Label3D" parent="Placas" unique_id=285001695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.4, -1.9)
 pixel_size = 0.01
 text = "Células boas de notebook viram powerbank"
 font_size = 40
 outline_size = 14
 
-[node name="Placa7" type="Label3D" parent="Placas"]
-position = Vector3(45.25, 3.4, -1.9)
+[node name="Placa7" type="Label3D" parent="Placas" unique_id=1131997366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.25, 3.4, -1.9)
 pixel_size = 0.01
 text = "Chão eletrificado: pule por cima"
 font_size = 40
 outline_size = 14
 
-[node name="Placa2" type="Label3D" parent="Placas"]
-position = Vector3(62, 3.8, -1.9)
+[node name="Placa2" type="Label3D" parent="Placas" unique_id=1032931804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62, 3.8, -1.9)
 pixel_size = 0.01
 text = "Motor de micro-ondas vira dínamo: pistola de faíscas"
 font_size = 40
 outline_size = 14
 
-[node name="Placa9" type="Label3D" parent="Placas"]
-position = Vector3(64.75, 2.6, -1.9)
+[node name="Placa9" type="Label3D" parent="Placas" unique_id=514017287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.75, 2.6, -1.9)
 pixel_size = 0.01
 text = "As caixas bloqueiam as ondas"
 font_size = 40
 outline_size = 14
 
-[node name="Placa10" type="Label3D" parent="Placas"]
-position = Vector3(77.5, 4.4, -1.9)
+[node name="Placa10" type="Label3D" parent="Placas" unique_id=755671793]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.5, 4.4, -1.9)
 pixel_size = 0.01
 text = "Suba entre as ondas"
 font_size = 40
 outline_size = 14
 
-[node name="Placa8" type="Label3D" parent="Placas"]
-position = Vector3(104, 3.6, -1.9)
+[node name="Placa8" type="Label3D" parent="Placas" unique_id=12815448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 3.6, -1.9)
 pixel_size = 0.01
 text = "Derrube os micro-ondas de longe antes de pular"
 font_size = 40
 outline_size = 14
 
-[node name="Placa3" type="Label3D" parent="Placas"]
-position = Vector3(133.5, 4.6, -1.9)
+[node name="Placa3" type="Label3D" parent="Placas" unique_id=1940062585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133.5, 4.6, -1.9)
 pixel_size = 0.01
 text = "Só faíscas atravessam a cerca"
 font_size = 40
 outline_size = 14
 
-[node name="Placa4" type="Label3D" parent="Placas"]
-position = Vector3(143, 4, -1.9)
+[node name="Placa4" type="Label3D" parent="Placas" unique_id=1134137529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 143, 4, -1.9)
 pixel_size = 0.01
 text = "Fios usados viram cobre: malha de aterramento"
 font_size = 40
 outline_size = 14
 
-[node name="Placa5" type="Label3D" parent="Placas"]
-position = Vector3(162, 3.6, -1.9)
+[node name="Placa5" type="Label3D" parent="Placas" unique_id=65257001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 162, 3.6, -1.9)
 pixel_size = 0.01
 text = "Chão eletrificado: só passa quem está aterrado"
 font_size = 40
 outline_size = 14
 
-[node name="Placa6" type="Label3D" parent="Placas"]
-position = Vector3(167, 4.6, -1.9)
+[node name="Placa6" type="Label3D" parent="Placas" unique_id=374147744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 167, 4.6, -1.9)
 pixel_size = 0.01
 text = "Gerador: traga a corrente do chão"
 font_size = 40
 outline_size = 14
 
-[node name="Sons" type="Node" parent="." groups=["sons"]]
+[node name="Sons" type="Node" parent="." unique_id=338648506 groups=["sons"]]
 process_mode = 3
 
-[node name="Pulo" type="AudioStreamPlayer" parent="Sons"]
-bus = &"Efeitos"
+[node name="Pulo" type="AudioStreamPlayer" parent="Sons" unique_id=1991708634]
 stream = ExtResource("30_pulo")
-
-[node name="Golpe" type="AudioStreamPlayer" parent="Sons"]
 bus = &"Efeitos"
+
+[node name="Golpe" type="AudioStreamPlayer" parent="Sons" unique_id=1882347074]
 stream = ExtResource("31_golpe")
-
-[node name="Acerto" type="AudioStreamPlayer" parent="Sons"]
 bus = &"Efeitos"
+
+[node name="Acerto" type="AudioStreamPlayer" parent="Sons" unique_id=1724455800]
 stream = ExtResource("32_acerto")
-
-[node name="Coleta" type="AudioStreamPlayer" parent="Sons"]
 bus = &"Efeitos"
+
+[node name="Coleta" type="AudioStreamPlayer" parent="Sons" unique_id=5828170]
 stream = ExtResource("33_coleta")
-
-[node name="Fabricar" type="AudioStreamPlayer" parent="Sons"]
 bus = &"Efeitos"
+
+[node name="Fabricar" type="AudioStreamPlayer" parent="Sons" unique_id=1036266025]
 stream = ExtResource("34_fabricar")
-
-[node name="Tiro" type="AudioStreamPlayer" parent="Sons"]
 bus = &"Efeitos"
+
+[node name="Tiro" type="AudioStreamPlayer" parent="Sons" unique_id=1255776100]
 stream = ExtResource("35_tiro")
-
-[node name="FaiscaInimiga" type="AudioStreamPlayer" parent="Sons"]
 bus = &"Efeitos"
+
+[node name="FaiscaInimiga" type="AudioStreamPlayer" parent="Sons" unique_id=273215155]
 stream = ExtResource("36_faisca")
 volume_db = -5.0
-
-[node name="Dano" type="AudioStreamPlayer" parent="Sons"]
 bus = &"Efeitos"
+
+[node name="Dano" type="AudioStreamPlayer" parent="Sons" unique_id=382866015]
 stream = ExtResource("37_dano")
-
-[node name="Cerca" type="AudioStreamPlayer" parent="Sons"]
 bus = &"Efeitos"
+
+[node name="Cerca" type="AudioStreamPlayer" parent="Sons" unique_id=137453957]
 stream = ExtResource("38_cerca")
-
-[node name="Choque" type="AudioStreamPlayer" parent="Sons"]
 bus = &"Efeitos"
+
+[node name="Choque" type="AudioStreamPlayer" parent="Sons" unique_id=1508292733]
 stream = ExtResource("41_choque")
-
-[node name="Chicote" type="AudioStreamPlayer" parent="Sons"]
 bus = &"Efeitos"
+
+[node name="Chicote" type="AudioStreamPlayer" parent="Sons" unique_id=171791403]
 stream = ExtResource("42_chicote")
 volume_db = -4.0
-
-[node name="Aterrado" type="AudioStreamPlayer" parent="Sons"]
 bus = &"Efeitos"
+
+[node name="Aterrado" type="AudioStreamPlayer" parent="Sons" unique_id=340628494]
 stream = ExtResource("43_aterrado")
-
-[node name="Gerador" type="AudioStreamPlayer" parent="Sons"]
 bus = &"Efeitos"
+
+[node name="Gerador" type="AudioStreamPlayer" parent="Sons" unique_id=901959704]
 stream = ExtResource("44_gerador")
-
-[node name="Portao" type="AudioStreamPlayer" parent="Sons"]
 bus = &"Efeitos"
+
+[node name="Portao" type="AudioStreamPlayer" parent="Sons" unique_id=467480064]
 stream = ExtResource("45_portao")
-
-[node name="Vitoria" type="AudioStreamPlayer" parent="Sons"]
 bus = &"Efeitos"
-stream = ExtResource("39_vitoria")
 
-[node name="Musica" type="AudioStreamPlayer" parent="Sons"]
-bus = &"Musica"
+[node name="Vitoria" type="AudioStreamPlayer" parent="Sons" unique_id=2101912554]
+stream = ExtResource("39_vitoria")
+bus = &"Efeitos"
+
+[node name="Musica" type="AudioStreamPlayer" parent="Sons" unique_id=923712621]
 stream = ExtResource("40_musica")
 volume_db = -9.0
+bus = &"Musica"
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=116759549]
 script = ExtResource("4_hud")
 
-[node name="Linhas" type="VBoxContainer" parent="HUD"]
+[node name="Linhas" type="VBoxContainer" parent="HUD" unique_id=1181680760]
 offset_left = 24.0
 offset_top = 20.0
 offset_right = 1120.0
 offset_bottom = 200.0
 theme_override_constants/separation = 8
 
-[node name="LinhaCelulas" type="HBoxContainer" parent="HUD/Linhas"]
+[node name="LinhaCelulas" type="HBoxContainer" parent="HUD/Linhas" unique_id=833376971]
 layout_mode = 2
-offset_left = 24.0
-offset_top = 20.0
-offset_right = 1120.0
-offset_bottom = 54.0
 theme_override_constants/separation = 14
 
-[node name="Titulo" type="Label" parent="HUD/Linhas/LinhaCelulas"]
+[node name="Titulo" type="Label" parent="HUD/Linhas/LinhaCelulas" unique_id=1698578069]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.3, 0.95, 0.55, 1)
@@ -886,26 +852,22 @@ theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 22
 text = "Células"
 
-[node name="Pips" type="HBoxContainer" parent="HUD/Linhas/LinhaCelulas"]
+[node name="Pips" type="HBoxContainer" parent="HUD/Linhas/LinhaCelulas" unique_id=1792139735]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Info" type="Label" parent="HUD/Linhas/LinhaCelulas"]
+[node name="Info" type="Label" parent="HUD/Linhas/LinhaCelulas" unique_id=1272119375]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 22
 
-[node name="LinhaMotores" type="HBoxContainer" parent="HUD/Linhas"]
+[node name="LinhaMotores" type="HBoxContainer" parent="HUD/Linhas" unique_id=2009472817]
 layout_mode = 2
-offset_left = 24.0
-offset_top = 62.0
-offset_right = 1120.0
-offset_bottom = 96.0
 theme_override_constants/separation = 14
 
-[node name="Titulo" type="Label" parent="HUD/Linhas/LinhaMotores"]
+[node name="Titulo" type="Label" parent="HUD/Linhas/LinhaMotores" unique_id=2090027630]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.85, 0.5, 0.25, 1)
@@ -914,46 +876,23 @@ theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 22
 text = "Motores"
 
-[node name="Pips" type="HBoxContainer" parent="HUD/Linhas/LinhaMotores"]
+[node name="Pips" type="HBoxContainer" parent="HUD/Linhas/LinhaMotores" unique_id=1042330780]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Info" type="Label" parent="HUD/Linhas/LinhaMotores"]
+[node name="Info" type="Label" parent="HUD/Linhas/LinhaMotores" unique_id=195080743]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 22
 
-[node name="LinhaVida" type="HBoxContainer" parent="HUD"]
-offset_left = 960.0
-offset_top = 20.0
-offset_right = 1130.0
-offset_bottom = 54.0
-theme_override_constants/separation = 12
-
-[node name="Titulo" type="Label" parent="HUD/LinhaVida"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.25, 0.25, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 22
-text = "Vida"
-
-[node name="Pips" type="HBoxContainer" parent="HUD/LinhaVida"]
-layout_mode = 2
-theme_override_constants/separation = 6
-
-[node name="LinhaEnergia" type="HBoxContainer" parent="HUD/Linhas"]
-layout_mode = 2
+[node name="LinhaEnergia" type="HBoxContainer" parent="HUD/Linhas" unique_id=990729494]
 visible = false
-offset_left = 24.0
-offset_top = 104.0
-offset_right = 1120.0
-offset_bottom = 138.0
+layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="Titulo" type="Label" parent="HUD/Linhas/LinhaEnergia"]
+[node name="Titulo" type="Label" parent="HUD/Linhas/LinhaEnergia" unique_id=1698035065]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.86, 0.3, 1)
@@ -962,27 +901,23 @@ theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 22
 text = "Energia"
 
-[node name="Pips" type="HBoxContainer" parent="HUD/Linhas/LinhaEnergia"]
+[node name="Pips" type="HBoxContainer" parent="HUD/Linhas/LinhaEnergia" unique_id=2075203178]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Info" type="Label" parent="HUD/Linhas/LinhaEnergia"]
+[node name="Info" type="Label" parent="HUD/Linhas/LinhaEnergia" unique_id=1062412993]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 22
 
-[node name="LinhaCobre" type="HBoxContainer" parent="HUD/Linhas"]
-layout_mode = 2
+[node name="LinhaCobre" type="HBoxContainer" parent="HUD/Linhas" unique_id=499131101]
 visible = false
-offset_left = 24.0
-offset_top = 146.0
-offset_right = 1120.0
-offset_bottom = 180.0
+layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="Titulo" type="Label" parent="HUD/Linhas/LinhaCobre"]
+[node name="Titulo" type="Label" parent="HUD/Linhas/LinhaCobre" unique_id=1143351974]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.6, 0.3, 1)
@@ -991,18 +926,37 @@ theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 22
 text = "Cobre"
 
-[node name="Pips" type="HBoxContainer" parent="HUD/Linhas/LinhaCobre"]
+[node name="Pips" type="HBoxContainer" parent="HUD/Linhas/LinhaCobre" unique_id=1442329304]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Info" type="Label" parent="HUD/Linhas/LinhaCobre"]
+[node name="Info" type="Label" parent="HUD/Linhas/LinhaCobre" unique_id=1575200887]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 22
 
-[node name="Controles" type="Label" parent="HUD"]
+[node name="LinhaVida" type="HBoxContainer" parent="HUD" unique_id=560310599]
+offset_left = 960.0
+offset_top = 20.0
+offset_right = 1130.0
+offset_bottom = 54.0
+theme_override_constants/separation = 12
+
+[node name="Titulo" type="Label" parent="HUD/LinhaVida" unique_id=1038180691]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.25, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "Vida"
+
+[node name="Pips" type="HBoxContainer" parent="HUD/LinhaVida" unique_id=1081290208]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Controles" type="Label" parent="HUD" unique_id=1094365867]
 offset_left = 24.0
 offset_top = 606.0
 offset_right = 1120.0
@@ -1012,32 +966,36 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 18
 
-[node name="Telas" type="CanvasLayer" parent="."]
+[node name="Telas" type="CanvasLayer" parent="." unique_id=1859195493]
 process_mode = 3
 layer = 2
 script = ExtResource("6_tela")
 
-[node name="Painel" type="ColorRect" parent="Telas"]
+[node name="Painel" type="ColorRect" parent="Telas" unique_id=1374753676]
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color(0.07, 0.09, 0.12, 0.78)
 
-[node name="Arte" type="Control" parent="Telas/Painel"]
+[node name="Arte" type="Control" parent="Telas/Painel" unique_id=1643960930]
 texture_filter = 1
+anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="Predios" type="TextureRect" parent="Telas/Painel/Arte"]
+[node name="Predios" type="TextureRect" parent="Telas/Painel/Arte" unique_id=1577451844]
 modulate = Color(0.32, 0.35, 0.42, 1)
+layout_mode = 0
 offset_right = 384.0
 offset_bottom = 128.0
 scale = Vector2(3, 3)
 texture = ExtResource("17_predio_a")
 stretch_mode = 1
 
-[node name="Lojas" type="TextureRect" parent="Telas/Painel/Arte"]
+[node name="Lojas" type="TextureRect" parent="Telas/Painel/Arte" unique_id=261735826]
 modulate = Color(0.45, 0.45, 0.5, 1)
+layout_mode = 0
 offset_top = 426.0
 offset_right = 384.0
 offset_bottom = 458.0
@@ -1045,8 +1003,9 @@ scale = Vector2(3, 3)
 texture = ExtResource("63_loja_a")
 stretch_mode = 1
 
-[node name="Toldos" type="TextureRect" parent="Telas/Painel/Arte"]
+[node name="Toldos" type="TextureRect" parent="Telas/Painel/Arte" unique_id=1442090936]
 modulate = Color(0.6, 0.55, 0.55, 1)
+layout_mode = 0
 offset_top = 384.0
 offset_right = 384.0
 offset_bottom = 398.0
@@ -1054,13 +1013,15 @@ scale = Vector2(3, 3)
 texture = ExtResource("71_toldo")
 stretch_mode = 1
 
-[node name="Meio-fio" type="ColorRect" parent="Telas/Painel/Arte"]
+[node name="Meio-fio" type="ColorRect" parent="Telas/Painel/Arte" unique_id=500591678]
+layout_mode = 0
 offset_top = 522.0
 offset_right = 1152.0
 offset_bottom = 534.0
 color = Color(0.62, 0.62, 0.6, 1)
 
-[node name="Calcada" type="TextureRect" parent="Telas/Painel/Arte"]
+[node name="Calcada" type="TextureRect" parent="Telas/Painel/Arte" unique_id=1724015346]
+layout_mode = 0
 offset_top = 534.0
 offset_right = 384.0
 offset_bottom = 558.0
@@ -1068,7 +1029,8 @@ scale = Vector2(3, 3)
 texture = ExtResource("60_calcada")
 stretch_mode = 1
 
-[node name="FundoBotoes" type="Panel" parent="Telas/Painel/Arte"]
+[node name="FundoBotoes" type="Panel" parent="Telas/Painel/Arte" unique_id=1075217747]
+layout_mode = 0
 offset_left = 380.0
 offset_top = 264.0
 offset_right = 772.0
@@ -1076,7 +1038,8 @@ offset_bottom = 578.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("fundo_botoes")
 
-[node name="Gari" type="TextureRect" parent="Telas/Painel/Arte"]
+[node name="Gari" type="TextureRect" parent="Telas/Painel/Arte" unique_id=1878669029]
+layout_mode = 0
 offset_left = 150.0
 offset_top = 336.0
 offset_right = 174.0
@@ -1084,7 +1047,8 @@ offset_bottom = 368.0
 scale = Vector2(6, 6)
 texture = SubResource("menu_gari")
 
-[node name="Notebook" type="TextureRect" parent="Telas/Painel/Arte"]
+[node name="Notebook" type="TextureRect" parent="Telas/Painel/Arte" unique_id=2008270515]
+layout_mode = 0
 offset_left = 790.0
 offset_top = 446.0
 offset_right = 816.0
@@ -1093,7 +1057,8 @@ scale = Vector2(4, 4)
 texture = SubResource("menu_notebook")
 flip_h = true
 
-[node name="Microondas" type="TextureRect" parent="Telas/Painel/Arte"]
+[node name="Microondas" type="TextureRect" parent="Telas/Painel/Arte" unique_id=2011481724]
+layout_mode = 0
 offset_left = 906.0
 offset_top = 446.0
 offset_right = 934.0
@@ -1102,7 +1067,8 @@ scale = Vector2(4, 4)
 texture = SubResource("menu_microondas")
 flip_h = true
 
-[node name="Fio" type="TextureRect" parent="Telas/Painel/Arte"]
+[node name="Fio" type="TextureRect" parent="Telas/Painel/Arte" unique_id=1733609980]
+layout_mode = 0
 offset_left = 1012.0
 offset_top = 438.0
 offset_right = 1052.0
@@ -1111,7 +1077,8 @@ scale = Vector2(3.5, 3.5)
 texture = SubResource("menu_fio")
 flip_h = true
 
-[node name="Titulo" type="Label" parent="Telas/Painel"]
+[node name="Titulo" type="Label" parent="Telas/Painel" unique_id=116711904]
+layout_mode = 0
 anchor_right = 1.0
 offset_top = 110.0
 offset_bottom = 210.0
@@ -1121,7 +1088,8 @@ theme_override_constants/outline_size = 10
 theme_override_font_sizes/font_size = 76
 horizontal_alignment = 1
 
-[node name="Texto" type="Label" parent="Telas/Painel"]
+[node name="Texto" type="Label" parent="Telas/Painel" unique_id=2024816952]
+layout_mode = 0
 anchor_right = 1.0
 offset_left = 90.0
 offset_top = 225.0
@@ -1131,160 +1099,164 @@ theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Menu" type="VBoxContainer" parent="Telas/Painel"]
+[node name="Menu" type="VBoxContainer" parent="Telas/Painel" unique_id=1686023956]
+layout_mode = 0
 anchor_left = 0.5
 anchor_right = 0.5
-grow_horizontal = 2
 offset_left = -180.0
 offset_top = 276.0
 offset_right = 180.0
 offset_bottom = 560.0
+grow_horizontal = 2
 theme_override_constants/separation = 2
 
-[node name="Jogar" type="Button" parent="Telas/Painel/Menu"]
+[node name="Jogar" type="Button" parent="Telas/Painel/Menu" unique_id=836090837]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 29
 theme_override_styles/normal = SubResource("sem_foco")
-theme_override_styles/hover = SubResource("botao_ativo")
 theme_override_styles/pressed = SubResource("botao_ativo")
+theme_override_styles/hover = SubResource("botao_ativo")
 theme_override_styles/focus = SubResource("botao_ativo")
 text = "Jogar fase 1"
 
-[node name="Fase2" type="Button" parent="Telas/Painel/Menu"]
+[node name="Fase2" type="Button" parent="Telas/Painel/Menu" unique_id=1360344712]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_disabled_color = Color(0.6, 0.6, 0.6, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 29
 theme_override_styles/normal = SubResource("sem_foco")
-theme_override_styles/hover = SubResource("botao_ativo")
 theme_override_styles/pressed = SubResource("botao_ativo")
-theme_override_styles/focus = SubResource("botao_ativo")
+theme_override_styles/hover = SubResource("botao_ativo")
 theme_override_styles/disabled = SubResource("sem_foco")
+theme_override_styles/focus = SubResource("botao_ativo")
 text = "Jogar fase 2"
 
-[node name="Continuar" type="Button" parent="Telas/Painel/Menu"]
+[node name="Continuar" type="Button" parent="Telas/Painel/Menu" unique_id=2100484849]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 29
 theme_override_styles/normal = SubResource("sem_foco")
-theme_override_styles/hover = SubResource("botao_ativo")
 theme_override_styles/pressed = SubResource("botao_ativo")
+theme_override_styles/hover = SubResource("botao_ativo")
 theme_override_styles/focus = SubResource("botao_ativo")
 text = "Continuar"
 
-[node name="Controles" type="Button" parent="Telas/Painel/Menu"]
+[node name="Controles" type="Button" parent="Telas/Painel/Menu" unique_id=465070920]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 29
 theme_override_styles/normal = SubResource("sem_foco")
-theme_override_styles/hover = SubResource("botao_ativo")
 theme_override_styles/pressed = SubResource("botao_ativo")
+theme_override_styles/hover = SubResource("botao_ativo")
 theme_override_styles/focus = SubResource("botao_ativo")
 text = "Controles"
 
-[node name="Configuracoes" type="Button" parent="Telas/Painel/Menu"]
+[node name="Configuracoes" type="Button" parent="Telas/Painel/Menu" unique_id=383622281]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 29
 theme_override_styles/normal = SubResource("sem_foco")
-theme_override_styles/hover = SubResource("botao_ativo")
 theme_override_styles/pressed = SubResource("botao_ativo")
+theme_override_styles/hover = SubResource("botao_ativo")
 theme_override_styles/focus = SubResource("botao_ativo")
 text = "Configurações"
 
-[node name="Creditos" type="Button" parent="Telas/Painel/Menu"]
+[node name="Creditos" type="Button" parent="Telas/Painel/Menu" unique_id=1673789223]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 29
 theme_override_styles/normal = SubResource("sem_foco")
-theme_override_styles/hover = SubResource("botao_ativo")
 theme_override_styles/pressed = SubResource("botao_ativo")
+theme_override_styles/hover = SubResource("botao_ativo")
 theme_override_styles/focus = SubResource("botao_ativo")
 text = "Créditos"
 
-[node name="Recomecar" type="Button" parent="Telas/Painel/Menu"]
+[node name="Recomecar" type="Button" parent="Telas/Painel/Menu" unique_id=217591461]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 29
 theme_override_styles/normal = SubResource("sem_foco")
-theme_override_styles/hover = SubResource("botao_ativo")
 theme_override_styles/pressed = SubResource("botao_ativo")
+theme_override_styles/hover = SubResource("botao_ativo")
 theme_override_styles/focus = SubResource("botao_ativo")
 text = "Voltar ao menu principal"
 
-[node name="Sair" type="Button" parent="Telas/Painel/Menu"]
+[node name="Sair" type="Button" parent="Telas/Painel/Menu" unique_id=172799985]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 29
 theme_override_styles/normal = SubResource("sem_foco")
-theme_override_styles/hover = SubResource("botao_ativo")
 theme_override_styles/pressed = SubResource("botao_ativo")
+theme_override_styles/hover = SubResource("botao_ativo")
 theme_override_styles/focus = SubResource("botao_ativo")
 text = "Sair"
 
-[node name="TelaControles" type="Control" parent="Telas/Painel"]
+[node name="TelaControles" type="Control" parent="Telas/Painel" unique_id=1182951138]
 visible = false
 texture_filter = 1
+anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="Fundo" type="ColorRect" parent="Telas/Painel/TelaControles"]
+[node name="Fundo" type="ColorRect" parent="Telas/Painel/TelaControles" unique_id=905243185]
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.07, 0.09, 0.12, 0.85)
 
-[node name="Titulo" type="Label" parent="Telas/Painel/TelaControles"]
+[node name="Titulo" type="Label" parent="Telas/Painel/TelaControles" unique_id=358920646]
+layout_mode = 0
 anchor_right = 1.0
 offset_top = 14.0
 offset_bottom = 90.0
@@ -1295,7 +1267,8 @@ theme_override_font_sizes/font_size = 56
 text = "Controles"
 horizontal_alignment = 1
 
-[node name="Teclado" type="TextureRect" parent="Telas/Painel/TelaControles"]
+[node name="Teclado" type="TextureRect" parent="Telas/Painel/TelaControles" unique_id=1716736360]
+layout_mode = 0
 offset_left = 110.0
 offset_top = 112.0
 offset_right = 250.0
@@ -1303,7 +1276,8 @@ offset_bottom = 170.0
 scale = Vector2(3, 3)
 texture = ExtResource("controles_teclado")
 
-[node name="NomeTeclado" type="Label" parent="Telas/Painel/TelaControles"]
+[node name="NomeTeclado" type="Label" parent="Telas/Painel/TelaControles" unique_id=1026638531]
+layout_mode = 0
 offset_left = 110.0
 offset_top = 292.0
 offset_right = 530.0
@@ -1313,7 +1287,8 @@ theme_override_font_sizes/font_size = 20
 text = "Teclado"
 horizontal_alignment = 1
 
-[node name="Controle" type="TextureRect" parent="Telas/Painel/TelaControles"]
+[node name="Controle" type="TextureRect" parent="Telas/Painel/TelaControles" unique_id=159177152]
+layout_mode = 0
 offset_left = 736.0
 offset_top = 92.0
 offset_right = 808.0
@@ -1321,7 +1296,8 @@ offset_bottom = 142.0
 scale = Vector2(4, 4)
 texture = ExtResource("controles_controle")
 
-[node name="NomeControle" type="Label" parent="Telas/Painel/TelaControles"]
+[node name="NomeControle" type="Label" parent="Telas/Painel/TelaControles" unique_id=1092800559]
+layout_mode = 0
 offset_left = 736.0
 offset_top = 292.0
 offset_right = 1024.0
@@ -1331,31 +1307,35 @@ theme_override_font_sizes/font_size = 20
 text = "Controle (padrão Xbox)"
 horizontal_alignment = 1
 
-[node name="Centro" type="CenterContainer" parent="Telas/Painel/TelaControles"]
+[node name="Centro" type="CenterContainer" parent="Telas/Painel/TelaControles" unique_id=396856182]
+layout_mode = 0
 anchor_right = 1.0
 offset_top = 330.0
 offset_bottom = 600.0
 mouse_filter = 2
 
-[node name="Legenda" type="GridContainer" parent="Telas/Painel/TelaControles/Centro"]
+[node name="Legenda" type="GridContainer" parent="Telas/Painel/TelaControles/Centro" unique_id=2103672271]
 layout_mode = 2
 theme_override_constants/h_separation = 26
 theme_override_constants/v_separation = 2
 columns = 4
 
-[node name="TelaConfiguracoes" type="Control" parent="Telas/Painel"]
+[node name="TelaConfiguracoes" type="Control" parent="Telas/Painel" unique_id=453210099]
 visible = false
+anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="Fundo" type="ColorRect" parent="Telas/Painel/TelaConfiguracoes"]
+[node name="Fundo" type="ColorRect" parent="Telas/Painel/TelaConfiguracoes" unique_id=1145011266]
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.07, 0.09, 0.12, 0.85)
 
-[node name="Titulo" type="Label" parent="Telas/Painel/TelaConfiguracoes"]
+[node name="Titulo" type="Label" parent="Telas/Painel/TelaConfiguracoes" unique_id=699998387]
+layout_mode = 0
 anchor_right = 1.0
 offset_top = 60.0
 offset_bottom = 140.0
@@ -1366,28 +1346,29 @@ theme_override_font_sizes/font_size = 60
 text = "Configurações"
 horizontal_alignment = 1
 
-[node name="Centro" type="CenterContainer" parent="Telas/Painel/TelaConfiguracoes"]
+[node name="Centro" type="CenterContainer" parent="Telas/Painel/TelaConfiguracoes" unique_id=1531696839]
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = 150.0
 offset_bottom = -60.0
 mouse_filter = 2
 
-[node name="Lista" type="VBoxContainer" parent="Telas/Painel/TelaConfiguracoes/Centro"]
+[node name="Lista" type="VBoxContainer" parent="Telas/Painel/TelaConfiguracoes/Centro" unique_id=883454774]
 layout_mode = 2
 theme_override_constants/separation = 26
 
-[node name="Geral" type="HBoxContainer" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista"]
+[node name="Geral" type="HBoxContainer" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista" unique_id=135685445]
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="Nome" type="Label" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/Geral"]
+[node name="Nome" type="Label" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/Geral" unique_id=289314865]
 custom_minimum_size = Vector2(280, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Volume geral"
 
-[node name="Barra" type="HSlider" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/Geral"]
+[node name="Barra" type="HSlider" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/Geral" unique_id=1054288315]
 custom_minimum_size = Vector2(340, 32)
 layout_mode = 2
 size_flags_vertical = 4
@@ -1397,24 +1378,24 @@ theme_override_styles/grabber_area_highlight = SubResource("trilho_cheio")
 step = 5.0
 value = 100.0
 
-[node name="Valor" type="Label" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/Geral"]
+[node name="Valor" type="Label" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/Geral" unique_id=1991541639]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "100%"
 horizontal_alignment = 2
 
-[node name="Musica" type="HBoxContainer" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista"]
+[node name="Musica" type="HBoxContainer" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista" unique_id=1459449197]
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="Nome" type="Label" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/Musica"]
+[node name="Nome" type="Label" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/Musica" unique_id=2037939558]
 custom_minimum_size = Vector2(280, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Música"
 
-[node name="Barra" type="HSlider" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/Musica"]
+[node name="Barra" type="HSlider" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/Musica" unique_id=1834748416]
 custom_minimum_size = Vector2(340, 32)
 layout_mode = 2
 size_flags_vertical = 4
@@ -1424,24 +1405,24 @@ theme_override_styles/grabber_area_highlight = SubResource("trilho_cheio")
 step = 5.0
 value = 100.0
 
-[node name="Valor" type="Label" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/Musica"]
+[node name="Valor" type="Label" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/Musica" unique_id=258855993]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "100%"
 horizontal_alignment = 2
 
-[node name="Efeitos" type="HBoxContainer" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista"]
+[node name="Efeitos" type="HBoxContainer" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista" unique_id=195214812]
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="Nome" type="Label" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/Efeitos"]
+[node name="Nome" type="Label" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/Efeitos" unique_id=1389374123]
 custom_minimum_size = Vector2(280, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Efeitos sonoros"
 
-[node name="Barra" type="HSlider" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/Efeitos"]
+[node name="Barra" type="HSlider" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/Efeitos" unique_id=601187532]
 custom_minimum_size = Vector2(340, 32)
 layout_mode = 2
 size_flags_vertical = 4
@@ -1451,1184 +1432,1184 @@ theme_override_styles/grabber_area_highlight = SubResource("trilho_cheio")
 step = 5.0
 value = 100.0
 
-[node name="Valor" type="Label" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/Efeitos"]
+[node name="Valor" type="Label" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/Efeitos" unique_id=1737819269]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "100%"
 horizontal_alignment = 2
 
-[node name="TelaCheia" type="HBoxContainer" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista"]
+[node name="TelaCheia" type="HBoxContainer" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista" unique_id=1736663806]
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="Nome" type="Label" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/TelaCheia"]
+[node name="Nome" type="Label" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/TelaCheia" unique_id=78818191]
 custom_minimum_size = Vector2(280, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Tela cheia"
 
-[node name="Caixa" type="Button" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/TelaCheia"]
+[node name="Caixa" type="Button" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista/TelaCheia" unique_id=236736244]
 custom_minimum_size = Vector2(180, 0)
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 26
 theme_override_styles/normal = SubResource("interruptor")
-theme_override_styles/hover = SubResource("interruptor")
-theme_override_styles/focus = SubResource("sem_foco")
 theme_override_styles/pressed = SubResource("botao_ativo")
+theme_override_styles/hover = SubResource("interruptor")
 theme_override_styles/hover_pressed = SubResource("botao_ativo")
+theme_override_styles/focus = SubResource("sem_foco")
 toggle_mode = true
 text = "Desligada"
 
-[node name="Voltar" type="Button" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista"]
+[node name="Voltar" type="Button" parent="Telas/Painel/TelaConfiguracoes/Centro/Lista" unique_id=129074355]
 custom_minimum_size = Vector2(240, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 29
 theme_override_styles/normal = SubResource("sem_foco")
-theme_override_styles/hover = SubResource("botao_ativo")
 theme_override_styles/pressed = SubResource("botao_ativo")
+theme_override_styles/hover = SubResource("botao_ativo")
 theme_override_styles/focus = SubResource("botao_ativo")
 text = "Voltar"
 
-[node name="TextoCreditos" type="Label" parent="Telas/Painel"]
+[node name="TextoCreditos" type="RichTextLabel" parent="Telas/Painel" unique_id=630540998]
 visible = false
+layout_mode = 0
 anchor_right = 1.0
 offset_top = 648.0
-offset_bottom = 648.0
+offset_bottom = 684.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
-theme_override_constants/line_spacing = 6
-theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
 
-[node name="Dica" type="Label" parent="Telas/Painel"]
+[node name="Dica" type="Label" parent="Telas/Painel" unique_id=1456959260]
+layout_mode = 0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = -44.0
-theme_override_styles/normal = SubResource("faixa_dica")
-vertical_alignment = 1
 theme_override_colors/font_color = Color(0.75, 0.78, 0.82, 1)
 theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("faixa_dica")
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Cutscene" parent="." instance=ExtResource("12_cutscene")]
+[node name="Cutscene" parent="." unique_id=1881028554 instance=ExtResource("12_cutscene")]
 
-[node name="Fase2" parent="." instance=ExtResource("90_fase2")]
-position = Vector3(320, 0, 0)
+[node name="Fase2" parent="." unique_id=1246591975 instance=ExtResource("90_fase2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 320, 0, 0)
 
-[node name="Fundo" type="Node3D" parent="."]
+[node name="Fundo" type="Node3D" parent="." unique_id=81048908]
 
-[node name="Caixa1" type="CSGBox3D" parent="Fundo"]
-position = Vector3(90, -0.15, -4.5)
+[node name="Caixa1" type="CSGBox3D" parent="Fundo" unique_id=1120166160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, -0.15, -4.5)
 size = Vector3(250, 0.3, 5)
 material = SubResource("rua")
 
-[node name="Caixa2" type="CSGBox3D" parent="Fundo"]
-position = Vector3(90, 0, -7.75)
+[node name="Caixa2" type="CSGBox3D" parent="Fundo" unique_id=1620891156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 0, -7.75)
 size = Vector3(250, 0.3, 1.5)
 material = SubResource("chao")
 
-[node name="Caixa3" type="CSGBox3D" parent="Fundo"]
-position = Vector3(90, -8, -4.5)
+[node name="Caixa3" type="CSGBox3D" parent="Fundo" unique_id=140635300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, -8, -4.5)
 size = Vector3(250, 15.4, 4.9)
 material = SubResource("concreto")
 
-[node name="Caixa4" type="CSGBox3D" parent="Fundo"]
-position = Vector3(90, -17, 0)
+[node name="Caixa4" type="CSGBox3D" parent="Fundo" unique_id=2127884511]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, -17, 0)
 size = Vector3(250, 6, 4)
 material = SubResource("concreto")
 
-[node name="Caixa5" type="CSGBox3D" parent="Fundo"]
-position = Vector3(-8.5, 1.75, -10.5)
+[node name="Caixa5" type="CSGBox3D" parent="Fundo" unique_id=127414399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 1.75, -10.5)
 size = Vector3(6.9, 3.5, 5)
 material = SubResource("loja_a")
 
-[node name="Caixa6" type="CSGBox3D" parent="Fundo"]
-position = Vector3(-8.5, 5.75, -10.5)
+[node name="Caixa6" type="CSGBox3D" parent="Fundo" unique_id=1926593586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 5.75, -10.5)
 size = Vector3(6.9, 4.5, 5)
 material = SubResource("andar_b")
 
-[node name="Objeto7" type="Sprite3D" parent="Fundo"]
-position = Vector3(-10.25, 3.53, -7.95)
+[node name="Objeto7" type="Sprite3D" parent="Fundo" unique_id=735977159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.25, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa8" type="CSGBox3D" parent="Fundo"]
-position = Vector3(-1, 1.75, -10.5)
+[node name="Caixa8" type="CSGBox3D" parent="Fundo" unique_id=1061515140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.75, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("loja_b")
 
-[node name="Caixa9" type="CSGBox3D" parent="Fundo"]
-position = Vector3(-1, 5.25, -10.5)
+[node name="Caixa9" type="CSGBox3D" parent="Fundo" unique_id=1349678808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 5.25, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("andar_c")
 
-[node name="Objeto10" type="Sprite3D" parent="Fundo"]
-position = Vector3(-3, 3.53, -7.95)
+[node name="Objeto10" type="Sprite3D" parent="Fundo" unique_id=1043950152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa11" type="CSGBox3D" parent="Fundo"]
-position = Vector3(6.5, 1.75, -10.5)
+[node name="Caixa11" type="CSGBox3D" parent="Fundo" unique_id=609361473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1.75, -10.5)
 size = Vector3(6.9, 3.5, 5)
 material = SubResource("loja_c")
 
-[node name="Caixa12" type="CSGBox3D" parent="Fundo"]
-position = Vector3(6.5, 8, -10.5)
+[node name="Caixa12" type="CSGBox3D" parent="Fundo" unique_id=1160771907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 8, -10.5)
 size = Vector3(6.9, 9, 5)
 material = SubResource("andar_a")
 
-[node name="Objeto13" type="Sprite3D" parent="Fundo"]
-position = Vector3(4.75, 3.53, -7.95)
+[node name="Objeto13" type="Sprite3D" parent="Fundo" unique_id=746899837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.75, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa14" type="CSGBox3D" parent="Fundo"]
-position = Vector3(12.5, 1.75, -10.5)
+[node name="Caixa14" type="CSGBox3D" parent="Fundo" unique_id=1068993810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 1.75, -10.5)
 size = Vector3(4.9, 3.5, 5)
 material = SubResource("loja_a")
 
-[node name="Caixa15" type="CSGBox3D" parent="Fundo"]
-position = Vector3(12.5, 6.5, -10.5)
+[node name="Caixa15" type="CSGBox3D" parent="Fundo" unique_id=1423579594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 6.5, -10.5)
 size = Vector3(4.9, 6, 5)
 material = SubResource("andar_b")
 
-[node name="Objeto16" type="Sprite3D" parent="Fundo"]
-position = Vector3(11.25, 3.53, -7.95)
+[node name="Objeto16" type="Sprite3D" parent="Fundo" unique_id=32780551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa17" type="CSGBox3D" parent="Fundo"]
-position = Vector3(18, 1.75, -10.5)
+[node name="Caixa17" type="CSGBox3D" parent="Fundo" unique_id=1552606133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1.75, -10.5)
 size = Vector3(5.9, 3.5, 5)
 material = SubResource("loja_b")
 
-[node name="Caixa18" type="CSGBox3D" parent="Fundo"]
-position = Vector3(18, 8, -10.5)
+[node name="Caixa18" type="CSGBox3D" parent="Fundo" unique_id=1069464890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 8, -10.5)
 size = Vector3(5.9, 9, 5)
 material = SubResource("andar_c")
 
-[node name="Objeto19" type="Sprite3D" parent="Fundo"]
-position = Vector3(16.5, 3.53, -7.95)
+[node name="Objeto19" type="Sprite3D" parent="Fundo" unique_id=729081008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa20" type="CSGBox3D" parent="Fundo"]
-position = Vector3(25, 1.75, -10.5)
+[node name="Caixa20" type="CSGBox3D" parent="Fundo" unique_id=1272892571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 1.75, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("loja_c")
 
-[node name="Caixa21" type="CSGBox3D" parent="Fundo"]
-position = Vector3(25, 6.5, -10.5)
+[node name="Caixa21" type="CSGBox3D" parent="Fundo" unique_id=2002339229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 6.5, -10.5)
 size = Vector3(7.9, 6, 5)
 material = SubResource("andar_a")
 
-[node name="Objeto22" type="Sprite3D" parent="Fundo"]
-position = Vector3(23, 3.53, -7.95)
+[node name="Objeto22" type="Sprite3D" parent="Fundo" unique_id=1641755809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa23" type="CSGBox3D" parent="Fundo"]
-position = Vector3(32.5, 1.75, -10.5)
+[node name="Caixa23" type="CSGBox3D" parent="Fundo" unique_id=1487169022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.5, 1.75, -10.5)
 size = Vector3(6.9, 3.5, 5)
 material = SubResource("loja_a")
 
-[node name="Caixa24" type="CSGBox3D" parent="Fundo"]
-position = Vector3(32.5, 5.75, -10.5)
+[node name="Caixa24" type="CSGBox3D" parent="Fundo" unique_id=385956313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.5, 5.75, -10.5)
 size = Vector3(6.9, 4.5, 5)
 material = SubResource("andar_b")
 
-[node name="Objeto25" type="Sprite3D" parent="Fundo"]
-position = Vector3(30.75, 3.53, -7.95)
+[node name="Objeto25" type="Sprite3D" parent="Fundo" unique_id=1517649519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.75, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa26" type="CSGBox3D" parent="Fundo"]
-position = Vector3(38.5, 1.75, -10.5)
+[node name="Caixa26" type="CSGBox3D" parent="Fundo" unique_id=734901573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.5, 1.75, -10.5)
 size = Vector3(4.9, 3.5, 5)
 material = SubResource("loja_b")
 
-[node name="Caixa27" type="CSGBox3D" parent="Fundo"]
-position = Vector3(38.5, 7.25, -10.5)
+[node name="Caixa27" type="CSGBox3D" parent="Fundo" unique_id=1216438869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.5, 7.25, -10.5)
 size = Vector3(4.9, 7.5, 5)
 material = SubResource("andar_c")
 
-[node name="Objeto28" type="Sprite3D" parent="Fundo"]
-position = Vector3(37.25, 3.53, -7.95)
+[node name="Objeto28" type="Sprite3D" parent="Fundo" unique_id=699587649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.25, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa29" type="CSGBox3D" parent="Fundo"]
-position = Vector3(44.5, 1.75, -10.5)
+[node name="Caixa29" type="CSGBox3D" parent="Fundo" unique_id=419577201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.5, 1.75, -10.5)
 size = Vector3(6.9, 3.5, 5)
 material = SubResource("loja_c")
 
-[node name="Caixa30" type="CSGBox3D" parent="Fundo"]
-position = Vector3(44.5, 7.25, -10.5)
+[node name="Caixa30" type="CSGBox3D" parent="Fundo" unique_id=1893966188]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.5, 7.25, -10.5)
 size = Vector3(6.9, 7.5, 5)
 material = SubResource("andar_a")
 
-[node name="Objeto31" type="Sprite3D" parent="Fundo"]
-position = Vector3(42.75, 3.53, -7.95)
+[node name="Objeto31" type="Sprite3D" parent="Fundo" unique_id=669834026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.75, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa32" type="CSGBox3D" parent="Fundo"]
-position = Vector3(50.5, 1.75, -10.5)
+[node name="Caixa32" type="CSGBox3D" parent="Fundo" unique_id=1653773643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.5, 1.75, -10.5)
 size = Vector3(4.9, 3.5, 5)
 material = SubResource("loja_a")
 
-[node name="Caixa33" type="CSGBox3D" parent="Fundo"]
-position = Vector3(50.5, 5.75, -10.5)
+[node name="Caixa33" type="CSGBox3D" parent="Fundo" unique_id=376112065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.5, 5.75, -10.5)
 size = Vector3(4.9, 4.5, 5)
 material = SubResource("andar_b")
 
-[node name="Objeto34" type="Sprite3D" parent="Fundo"]
-position = Vector3(49.25, 3.53, -7.95)
+[node name="Objeto34" type="Sprite3D" parent="Fundo" unique_id=1778751083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.25, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa35" type="CSGBox3D" parent="Fundo"]
-position = Vector3(56, 1.75, -10.5)
+[node name="Caixa35" type="CSGBox3D" parent="Fundo" unique_id=850748025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 1.75, -10.5)
 size = Vector3(5.9, 3.5, 5)
 material = SubResource("loja_b")
 
-[node name="Caixa36" type="CSGBox3D" parent="Fundo"]
-position = Vector3(56, 7.25, -10.5)
+[node name="Caixa36" type="CSGBox3D" parent="Fundo" unique_id=1161581316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 7.25, -10.5)
 size = Vector3(5.9, 7.5, 5)
 material = SubResource("andar_c")
 
-[node name="Objeto37" type="Sprite3D" parent="Fundo"]
-position = Vector3(54.5, 3.53, -7.95)
+[node name="Objeto37" type="Sprite3D" parent="Fundo" unique_id=505455801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.5, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa38" type="CSGBox3D" parent="Fundo"]
-position = Vector3(63, 1.75, -10.5)
+[node name="Caixa38" type="CSGBox3D" parent="Fundo" unique_id=1885362286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63, 1.75, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("loja_c")
 
-[node name="Caixa39" type="CSGBox3D" parent="Fundo"]
-position = Vector3(63, 5.75, -10.5)
+[node name="Caixa39" type="CSGBox3D" parent="Fundo" unique_id=1215442411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63, 5.75, -10.5)
 size = Vector3(7.9, 4.5, 5)
 material = SubResource("andar_a")
 
-[node name="Objeto40" type="Sprite3D" parent="Fundo"]
-position = Vector3(61, 3.53, -7.95)
+[node name="Objeto40" type="Sprite3D" parent="Fundo" unique_id=617897152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa41" type="CSGBox3D" parent="Fundo"]
-position = Vector3(70, 1.75, -10.5)
+[node name="Caixa41" type="CSGBox3D" parent="Fundo" unique_id=1529773840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 1.75, -10.5)
 size = Vector3(5.9, 3.5, 5)
 material = SubResource("loja_a")
 
-[node name="Caixa42" type="CSGBox3D" parent="Fundo"]
-position = Vector3(70, 8, -10.5)
+[node name="Caixa42" type="CSGBox3D" parent="Fundo" unique_id=628246842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 8, -10.5)
 size = Vector3(5.9, 9, 5)
 material = SubResource("andar_b")
 
-[node name="Objeto43" type="Sprite3D" parent="Fundo"]
-position = Vector3(68.5, 3.53, -7.95)
+[node name="Objeto43" type="Sprite3D" parent="Fundo" unique_id=2046395990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.5, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa44" type="CSGBox3D" parent="Fundo"]
-position = Vector3(77, 1.75, -10.5)
+[node name="Caixa44" type="CSGBox3D" parent="Fundo" unique_id=602564494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77, 1.75, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("loja_b")
 
-[node name="Caixa45" type="CSGBox3D" parent="Fundo"]
-position = Vector3(77, 5.75, -10.5)
+[node name="Caixa45" type="CSGBox3D" parent="Fundo" unique_id=377740377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77, 5.75, -10.5)
 size = Vector3(7.9, 4.5, 5)
 material = SubResource("andar_c")
 
-[node name="Objeto46" type="Sprite3D" parent="Fundo"]
-position = Vector3(75, 3.53, -7.95)
+[node name="Objeto46" type="Sprite3D" parent="Fundo" unique_id=213430006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa47" type="CSGBox3D" parent="Fundo"]
-position = Vector3(85, 1.75, -10.5)
+[node name="Caixa47" type="CSGBox3D" parent="Fundo" unique_id=1288491285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85, 1.75, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("loja_c")
 
-[node name="Caixa48" type="CSGBox3D" parent="Fundo"]
-position = Vector3(85, 6.5, -10.5)
+[node name="Caixa48" type="CSGBox3D" parent="Fundo" unique_id=1604780728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85, 6.5, -10.5)
 size = Vector3(7.9, 6, 5)
 material = SubResource("andar_a")
 
-[node name="Objeto49" type="Sprite3D" parent="Fundo"]
-position = Vector3(83, 3.53, -7.95)
+[node name="Objeto49" type="Sprite3D" parent="Fundo" unique_id=238949641]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa50" type="CSGBox3D" parent="Fundo"]
-position = Vector3(93, 1.75, -10.5)
+[node name="Caixa50" type="CSGBox3D" parent="Fundo" unique_id=1748345442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 93, 1.75, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("loja_a")
 
-[node name="Caixa51" type="CSGBox3D" parent="Fundo"]
-position = Vector3(93, 5.75, -10.5)
+[node name="Caixa51" type="CSGBox3D" parent="Fundo" unique_id=1868826787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 93, 5.75, -10.5)
 size = Vector3(7.9, 4.5, 5)
 material = SubResource("andar_b")
 
-[node name="Objeto52" type="Sprite3D" parent="Fundo"]
-position = Vector3(91, 3.53, -7.95)
+[node name="Objeto52" type="Sprite3D" parent="Fundo" unique_id=2111683578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 91, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa53" type="CSGBox3D" parent="Fundo"]
-position = Vector3(100.5, 1.75, -10.5)
+[node name="Caixa53" type="CSGBox3D" parent="Fundo" unique_id=352887416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100.5, 1.75, -10.5)
 size = Vector3(6.9, 3.5, 5)
 material = SubResource("loja_b")
 
-[node name="Caixa54" type="CSGBox3D" parent="Fundo"]
-position = Vector3(100.5, 6.5, -10.5)
+[node name="Caixa54" type="CSGBox3D" parent="Fundo" unique_id=2116834704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100.5, 6.5, -10.5)
 size = Vector3(6.9, 6, 5)
 material = SubResource("andar_c")
 
-[node name="Objeto55" type="Sprite3D" parent="Fundo"]
-position = Vector3(98.75, 3.53, -7.95)
+[node name="Objeto55" type="Sprite3D" parent="Fundo" unique_id=425342597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98.75, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa56" type="CSGBox3D" parent="Fundo"]
-position = Vector3(106.5, 1.75, -10.5)
+[node name="Caixa56" type="CSGBox3D" parent="Fundo" unique_id=1575058407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 106.5, 1.75, -10.5)
 size = Vector3(4.9, 3.5, 5)
 material = SubResource("loja_c")
 
-[node name="Caixa57" type="CSGBox3D" parent="Fundo"]
-position = Vector3(106.5, 7.25, -10.5)
+[node name="Caixa57" type="CSGBox3D" parent="Fundo" unique_id=2129054431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 106.5, 7.25, -10.5)
 size = Vector3(4.9, 7.5, 5)
 material = SubResource("andar_a")
 
-[node name="Objeto58" type="Sprite3D" parent="Fundo"]
-position = Vector3(105.25, 3.53, -7.95)
+[node name="Objeto58" type="Sprite3D" parent="Fundo" unique_id=705602232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105.25, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa59" type="CSGBox3D" parent="Fundo"]
-position = Vector3(112, 1.75, -10.5)
+[node name="Caixa59" type="CSGBox3D" parent="Fundo" unique_id=1855868780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 1.75, -10.5)
 size = Vector3(5.9, 3.5, 5)
 material = SubResource("loja_a")
 
-[node name="Caixa60" type="CSGBox3D" parent="Fundo"]
-position = Vector3(112, 5.25, -10.5)
+[node name="Caixa60" type="CSGBox3D" parent="Fundo" unique_id=183057261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 5.25, -10.5)
 size = Vector3(5.9, 3.5, 5)
 material = SubResource("andar_b")
 
-[node name="Objeto61" type="Sprite3D" parent="Fundo"]
-position = Vector3(110.5, 3.53, -7.95)
+[node name="Objeto61" type="Sprite3D" parent="Fundo" unique_id=1443306556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110.5, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa62" type="CSGBox3D" parent="Fundo"]
-position = Vector3(119, 1.75, -10.5)
+[node name="Caixa62" type="CSGBox3D" parent="Fundo" unique_id=1305085693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 119, 1.75, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("loja_b")
 
-[node name="Caixa63" type="CSGBox3D" parent="Fundo"]
-position = Vector3(119, 7.25, -10.5)
+[node name="Caixa63" type="CSGBox3D" parent="Fundo" unique_id=338410059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 119, 7.25, -10.5)
 size = Vector3(7.9, 7.5, 5)
 material = SubResource("andar_c")
 
-[node name="Objeto64" type="Sprite3D" parent="Fundo"]
-position = Vector3(117, 3.53, -7.95)
+[node name="Objeto64" type="Sprite3D" parent="Fundo" unique_id=376217032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 117, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa65" type="CSGBox3D" parent="Fundo"]
-position = Vector3(125.5, 1.75, -10.5)
+[node name="Caixa65" type="CSGBox3D" parent="Fundo" unique_id=1467056117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 125.5, 1.75, -10.5)
 size = Vector3(4.9, 3.5, 5)
 material = SubResource("loja_c")
 
-[node name="Caixa66" type="CSGBox3D" parent="Fundo"]
-position = Vector3(125.5, 8, -10.5)
+[node name="Caixa66" type="CSGBox3D" parent="Fundo" unique_id=1460030941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 125.5, 8, -10.5)
 size = Vector3(4.9, 9, 5)
 material = SubResource("andar_a")
 
-[node name="Objeto67" type="Sprite3D" parent="Fundo"]
-position = Vector3(124.25, 3.53, -7.95)
+[node name="Objeto67" type="Sprite3D" parent="Fundo" unique_id=1726883832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 124.25, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa68" type="CSGBox3D" parent="Fundo"]
-position = Vector3(132, 1.75, -10.5)
+[node name="Caixa68" type="CSGBox3D" parent="Fundo" unique_id=453353862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 132, 1.75, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("loja_a")
 
-[node name="Caixa69" type="CSGBox3D" parent="Fundo"]
-position = Vector3(132, 5.25, -10.5)
+[node name="Caixa69" type="CSGBox3D" parent="Fundo" unique_id=900229079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 132, 5.25, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("andar_b")
 
-[node name="Objeto70" type="Sprite3D" parent="Fundo"]
-position = Vector3(130, 3.53, -7.95)
+[node name="Objeto70" type="Sprite3D" parent="Fundo" unique_id=1242337806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa71" type="CSGBox3D" parent="Fundo"]
-position = Vector3(138.5, 1.75, -10.5)
+[node name="Caixa71" type="CSGBox3D" parent="Fundo" unique_id=345645171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138.5, 1.75, -10.5)
 size = Vector3(4.9, 3.5, 5)
 material = SubResource("loja_b")
 
-[node name="Caixa72" type="CSGBox3D" parent="Fundo"]
-position = Vector3(138.5, 6.5, -10.5)
+[node name="Caixa72" type="CSGBox3D" parent="Fundo" unique_id=1890666992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138.5, 6.5, -10.5)
 size = Vector3(4.9, 6, 5)
 material = SubResource("andar_c")
 
-[node name="Objeto73" type="Sprite3D" parent="Fundo"]
-position = Vector3(137.25, 3.53, -7.95)
+[node name="Objeto73" type="Sprite3D" parent="Fundo" unique_id=1548435002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137.25, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa74" type="CSGBox3D" parent="Fundo"]
-position = Vector3(144, 1.75, -10.5)
+[node name="Caixa74" type="CSGBox3D" parent="Fundo" unique_id=1961980466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 144, 1.75, -10.5)
 size = Vector3(5.9, 3.5, 5)
 material = SubResource("loja_c")
 
-[node name="Caixa75" type="CSGBox3D" parent="Fundo"]
-position = Vector3(144, 8, -10.5)
+[node name="Caixa75" type="CSGBox3D" parent="Fundo" unique_id=1881522125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 144, 8, -10.5)
 size = Vector3(5.9, 9, 5)
 material = SubResource("andar_a")
 
-[node name="Objeto76" type="Sprite3D" parent="Fundo"]
-position = Vector3(142.5, 3.53, -7.95)
+[node name="Objeto76" type="Sprite3D" parent="Fundo" unique_id=1323277951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 142.5, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa77" type="CSGBox3D" parent="Fundo"]
-position = Vector3(151, 1.75, -10.5)
+[node name="Caixa77" type="CSGBox3D" parent="Fundo" unique_id=1549302333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151, 1.75, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("loja_a")
 
-[node name="Caixa78" type="CSGBox3D" parent="Fundo"]
-position = Vector3(151, 5.25, -10.5)
+[node name="Caixa78" type="CSGBox3D" parent="Fundo" unique_id=295214494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151, 5.25, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("andar_b")
 
-[node name="Objeto79" type="Sprite3D" parent="Fundo"]
-position = Vector3(149, 3.53, -7.95)
+[node name="Objeto79" type="Sprite3D" parent="Fundo" unique_id=1658665523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 149, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa80" type="CSGBox3D" parent="Fundo"]
-position = Vector3(158, 1.75, -10.5)
+[node name="Caixa80" type="CSGBox3D" parent="Fundo" unique_id=200898788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 158, 1.75, -10.5)
 size = Vector3(5.9, 3.5, 5)
 material = SubResource("loja_b")
 
-[node name="Caixa81" type="CSGBox3D" parent="Fundo"]
-position = Vector3(158, 5.25, -10.5)
+[node name="Caixa81" type="CSGBox3D" parent="Fundo" unique_id=1938233208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 158, 5.25, -10.5)
 size = Vector3(5.9, 3.5, 5)
 material = SubResource("andar_c")
 
-[node name="Objeto82" type="Sprite3D" parent="Fundo"]
-position = Vector3(156.5, 3.53, -7.95)
+[node name="Objeto82" type="Sprite3D" parent="Fundo" unique_id=116418148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 156.5, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa83" type="CSGBox3D" parent="Fundo"]
-position = Vector3(165, 1.75, -10.5)
+[node name="Caixa83" type="CSGBox3D" parent="Fundo" unique_id=1225915227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 165, 1.75, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("loja_c")
 
-[node name="Caixa84" type="CSGBox3D" parent="Fundo"]
-position = Vector3(165, 7.25, -10.5)
+[node name="Caixa84" type="CSGBox3D" parent="Fundo" unique_id=1000880292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 165, 7.25, -10.5)
 size = Vector3(7.9, 7.5, 5)
 material = SubResource("andar_a")
 
-[node name="Objeto85" type="Sprite3D" parent="Fundo"]
-position = Vector3(163, 3.53, -7.95)
+[node name="Objeto85" type="Sprite3D" parent="Fundo" unique_id=1457412400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 163, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa86" type="CSGBox3D" parent="Fundo"]
-position = Vector3(173, 1.75, -10.5)
+[node name="Caixa86" type="CSGBox3D" parent="Fundo" unique_id=2062817082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 173, 1.75, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("loja_a")
 
-[node name="Caixa87" type="CSGBox3D" parent="Fundo"]
-position = Vector3(173, 5.25, -10.5)
+[node name="Caixa87" type="CSGBox3D" parent="Fundo" unique_id=455889028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 173, 5.25, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("andar_b")
 
-[node name="Objeto88" type="Sprite3D" parent="Fundo"]
-position = Vector3(171, 3.53, -7.95)
+[node name="Objeto88" type="Sprite3D" parent="Fundo" unique_id=454013667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 171, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa89" type="CSGBox3D" parent="Fundo"]
-position = Vector3(180.5, 1.75, -10.5)
+[node name="Caixa89" type="CSGBox3D" parent="Fundo" unique_id=572274633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 180.5, 1.75, -10.5)
 size = Vector3(6.9, 3.5, 5)
 material = SubResource("loja_b")
 
-[node name="Caixa90" type="CSGBox3D" parent="Fundo"]
-position = Vector3(180.5, 8, -10.5)
+[node name="Caixa90" type="CSGBox3D" parent="Fundo" unique_id=800758788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 180.5, 8, -10.5)
 size = Vector3(6.9, 9, 5)
 material = SubResource("andar_c")
 
-[node name="Objeto91" type="Sprite3D" parent="Fundo"]
-position = Vector3(178.75, 3.53, -7.95)
+[node name="Objeto91" type="Sprite3D" parent="Fundo" unique_id=278823051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 178.75, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa92" type="CSGBox3D" parent="Fundo"]
-position = Vector3(187, 1.75, -10.5)
+[node name="Caixa92" type="CSGBox3D" parent="Fundo" unique_id=15818818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 187, 1.75, -10.5)
 size = Vector3(5.9, 3.5, 5)
 material = SubResource("loja_c")
 
-[node name="Caixa93" type="CSGBox3D" parent="Fundo"]
-position = Vector3(187, 7.25, -10.5)
+[node name="Caixa93" type="CSGBox3D" parent="Fundo" unique_id=92967129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 187, 7.25, -10.5)
 size = Vector3(5.9, 7.5, 5)
 material = SubResource("andar_a")
 
-[node name="Objeto94" type="Sprite3D" parent="Fundo"]
-position = Vector3(185.5, 3.53, -7.95)
+[node name="Objeto94" type="Sprite3D" parent="Fundo" unique_id=176621806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185.5, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Letreiro95" type="Label3D" parent="Fundo"]
-position = Vector3(8.5, 5, -7.9)
+[node name="Letreiro95" type="Label3D" parent="Fundo" unique_id=1332771479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 5, -7.9)
 pixel_size = 0.01
 modulate = Color(1, 0.95, 0.75, 1)
 text = "ASSISTÊNCIA TÉCNICA"
 font_size = 64
 outline_size = 16
 
-[node name="Letreiro96" type="Label3D" parent="Fundo"]
-position = Vector3(8.5, 4.45, -7.9)
+[node name="Letreiro96" type="Label3D" parent="Fundo" unique_id=377769469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 4.45, -7.9)
 pixel_size = 0.01
 modulate = Color(0.75, 0.9, 1, 1)
 text = "CONSERTO DE NOTEBOOK"
 font_size = 40
 outline_size = 16
 
-[node name="Objeto97" type="Sprite3D" parent="Fundo"]
-position = Vector3(9.5, 1.12, -6.8)
+[node name="Objeto97" type="Sprite3D" parent="Fundo" unique_id=163279423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 1.12, -6.8)
 pixel_size = 0.06
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("72_banca")
 
-[node name="Objeto98" type="Sprite3D" parent="Fundo"]
-position = Vector3(23, 1.12, -6.9)
+[node name="Objeto98" type="Sprite3D" parent="Fundo" unique_id=1676111988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 1.12, -6.9)
 pixel_size = 0.06
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("73_orelhao")
 
-[node name="Objeto99" type="Sprite3D" parent="Fundo"]
-position = Vector3(30, 2.08, -6.6)
+[node name="Objeto99" type="Sprite3D" parent="Fundo" unique_id=1514574699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 2.08, -6.6)
 pixel_size = 0.09
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("79_arvore")
 
-[node name="Objeto100" type="Sprite3D" parent="Fundo"]
-position = Vector3(-2.5, 0.53, -1.6)
+[node name="Objeto100" type="Sprite3D" parent="Fundo" unique_id=61636031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.53, -1.6)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("21_lixeira")
 
-[node name="Objeto101" type="Sprite3D" parent="Fundo"]
-position = Vector3(-1, 1.855, -1.8)
+[node name="Objeto101" type="Sprite3D" parent="Fundo" unique_id=1178224405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.855, -1.8)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("23_poste")
 
-[node name="Objeto102" type="Sprite3D" parent="Fundo"]
-position = Vector3(20, 1.855, -1.8)
+[node name="Objeto102" type="Sprite3D" parent="Fundo" unique_id=1286840225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1.855, -1.8)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("23_poste")
 
-[node name="Letreiro103" type="Label3D" parent="Fundo"]
-position = Vector3(17, 4.6, -7.9)
+[node name="Letreiro103" type="Label3D" parent="Fundo" unique_id=2054410347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 4.6, -7.9)
 pixel_size = 0.01
 modulate = Color(1, 0.85, 0.4, 1)
 text = "BAR"
 font_size = 64
 outline_size = 16
 
-[node name="Objeto104" type="Sprite3D" parent="Fundo"]
-position = Vector3(37.4, 0.318, -1.7)
+[node name="Objeto104" type="Sprite3D" parent="Fundo" unique_id=1561315574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.4, 0.318, -1.7)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_saco")
 
-[node name="Objeto105" type="Sprite3D" parent="Fundo"]
-position = Vector3(38.2, 0.318, -1.7)
+[node name="Objeto105" type="Sprite3D" parent="Fundo" unique_id=1840660928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.2, 0.318, -1.7)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_saco")
 
-[node name="Objeto106" type="Sprite3D" parent="Fundo"]
-position = Vector3(48, 0.318, -1.7)
+[node name="Objeto106" type="Sprite3D" parent="Fundo" unique_id=780933234]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0.318, -1.7)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_saco")
 
-[node name="Objeto107" type="Sprite3D" parent="Fundo"]
-position = Vector3(48.7, 0.318, -1.7)
+[node name="Objeto107" type="Sprite3D" parent="Fundo" unique_id=1065237790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.7, 0.318, -1.7)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_saco")
 
-[node name="Objeto108" type="Sprite3D" parent="Fundo"]
-position = Vector3(55.3, 0.318, -1.7)
+[node name="Objeto108" type="Sprite3D" parent="Fundo" unique_id=1444069472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.3, 0.318, -1.7)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_saco")
 
-[node name="Letreiro109" type="Label3D" parent="Fundo"]
-position = Vector3(50, 2.9, -7.9)
+[node name="Letreiro109" type="Label3D" parent="Fundo" unique_id=653310647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 2.9, -7.9)
 pixel_size = 0.01
 modulate = Color(1, 0.6, 0.5, 1)
 text = "PROIBIDO JOGAR LIXO"
 font_size = 44
 outline_size = 16
 
-[node name="Objeto110" type="Sprite3D" parent="Fundo"]
-position = Vector3(36.6, 0.53, -1.6)
+[node name="Objeto110" type="Sprite3D" parent="Fundo" unique_id=856330481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.6, 0.53, -1.6)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("21_lixeira")
 
-[node name="Objeto111" type="Sprite3D" parent="Fundo"]
-position = Vector3(86.5, 0.9, -1.8)
+[node name="Objeto111" type="Sprite3D" parent="Fundo" unique_id=223265015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86.5, 0.9, -1.8)
 pixel_size = 0.06
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("75_sucata")
 
-[node name="Objeto112" type="Sprite3D" parent="Fundo"]
-position = Vector3(92.2, 0.53, -1.7)
+[node name="Objeto112" type="Sprite3D" parent="Fundo" unique_id=1143936496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 92.2, 0.53, -1.7)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("76_bobina")
 
-[node name="Objeto113" type="Sprite3D" parent="Fundo"]
-position = Vector3(105.4, 0.371, -1.5)
+[node name="Objeto113" type="Sprite3D" parent="Fundo" unique_id=1011152304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105.4, 0.371, -1.5)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("74_cone")
 
-[node name="Objeto114" type="Sprite3D" parent="Fundo"]
-position = Vector3(105.9, 0.371, -1.5)
+[node name="Objeto114" type="Sprite3D" parent="Fundo" unique_id=1745787970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105.9, 0.371, -1.5)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("74_cone")
 
-[node name="Objeto115" type="Sprite3D" parent="Fundo"]
-position = Vector3(118.5, 0.371, -1.5)
+[node name="Objeto115" type="Sprite3D" parent="Fundo" unique_id=740455927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 118.5, 0.371, -1.5)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("74_cone")
 
-[node name="Objeto116" type="Sprite3D" parent="Fundo"]
-position = Vector3(119, 0.371, -1.5)
+[node name="Objeto116" type="Sprite3D" parent="Fundo" unique_id=1882595016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 119, 0.371, -1.5)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("74_cone")
 
-[node name="Objeto117" type="Sprite3D" parent="Fundo"]
-position = Vector3(120, 2.1, -2.6)
+[node name="Objeto117" type="Sprite3D" parent="Fundo" unique_id=1018943773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 2.1, -2.6)
 pixel_size = 0.06
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("23_poste")
 
-[node name="Objeto118" type="Sprite3D" parent="Fundo"]
-position = Vector3(128, 2.1, -2.6)
+[node name="Objeto118" type="Sprite3D" parent="Fundo" unique_id=965240344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 2.1, -2.6)
 pixel_size = 0.06
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("23_poste")
 
-[node name="Objeto119" type="Sprite3D" parent="Fundo"]
-position = Vector3(136, 2.1, -2.6)
+[node name="Objeto119" type="Sprite3D" parent="Fundo" unique_id=1742969350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 136, 2.1, -2.6)
 pixel_size = 0.06
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("23_poste")
 
-[node name="Objeto120" type="Sprite3D" parent="Fundo"]
-position = Vector3(144, 2.1, -2.6)
+[node name="Objeto120" type="Sprite3D" parent="Fundo" unique_id=1781210582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 144, 2.1, -2.6)
 pixel_size = 0.06
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("23_poste")
 
-[node name="Objeto121" type="Sprite3D" parent="Fundo"]
-position = Vector3(152, 2.1, -2.6)
+[node name="Objeto121" type="Sprite3D" parent="Fundo" unique_id=40755143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 152, 2.1, -2.6)
 pixel_size = 0.06
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("23_poste")
 
-[node name="Objeto122" type="Sprite3D" parent="Fundo"]
-position = Vector3(160, 2.1, -2.6)
+[node name="Objeto122" type="Sprite3D" parent="Fundo" unique_id=848322082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160, 2.1, -2.6)
 pixel_size = 0.06
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("23_poste")
 
-[node name="Objeto123" type="Sprite3D" parent="Fundo"]
-position = Vector3(124, 3.45, -2.65)
+[node name="Objeto123" type="Sprite3D" parent="Fundo" unique_id=960868738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 124, 3.45, -2.65)
 pixel_size = 0.03125
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("78_fiacao")
 
-[node name="Objeto124" type="Sprite3D" parent="Fundo"]
-position = Vector3(132, 3.45, -2.65)
+[node name="Objeto124" type="Sprite3D" parent="Fundo" unique_id=786585262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 132, 3.45, -2.65)
 pixel_size = 0.03125
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("78_fiacao")
 
-[node name="Objeto125" type="Sprite3D" parent="Fundo"]
-position = Vector3(140, 3.45, -2.65)
+[node name="Objeto125" type="Sprite3D" parent="Fundo" unique_id=1014178189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 140, 3.45, -2.65)
 pixel_size = 0.03125
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("78_fiacao")
 
-[node name="Objeto126" type="Sprite3D" parent="Fundo"]
-position = Vector3(148, 3.45, -2.65)
+[node name="Objeto126" type="Sprite3D" parent="Fundo" unique_id=1072124709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148, 3.45, -2.65)
 pixel_size = 0.03125
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("78_fiacao")
 
-[node name="Objeto127" type="Sprite3D" parent="Fundo"]
-position = Vector3(156, 3.45, -2.65)
+[node name="Objeto127" type="Sprite3D" parent="Fundo" unique_id=1962021362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 156, 3.45, -2.65)
 pixel_size = 0.03125
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("78_fiacao")
 
-[node name="Objeto128" type="Sprite3D" parent="Fundo"]
-position = Vector3(146.8, 0.53, -1.7)
+[node name="Objeto128" type="Sprite3D" parent="Fundo" unique_id=1558833584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 146.8, 0.53, -1.7)
 pixel_size = 0.053
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("76_bobina")
 
-[node name="Letreiro129" type="Label3D" parent="Fundo"]
-position = Vector3(169, 5.6, -7.6)
+[node name="Letreiro129" type="Label3D" parent="Fundo" unique_id=371650693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 169, 5.6, -7.6)
 pixel_size = 0.01
 modulate = Color(0.6, 1, 0.65, 1)
 text = "COOPERATIVA DE RECICLAGEM"
 font_size = 64
 outline_size = 16
 
-[node name="Objeto130" type="Sprite3D" parent="Fundo"]
-position = Vector3(161.5, 0.82, -6.7)
+[node name="Objeto130" type="Sprite3D" parent="Fundo" unique_id=648367200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161.5, 0.82, -6.7)
 pixel_size = 0.06
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("77_bag")
 
-[node name="Objeto131" type="Sprite3D" parent="Fundo"]
-position = Vector3(163, 0.82, -6.7)
+[node name="Objeto131" type="Sprite3D" parent="Fundo" unique_id=1499497618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 163, 0.82, -6.7)
 pixel_size = 0.06
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("77_bag")
 
-[node name="Objeto132" type="Sprite3D" parent="Fundo"]
-position = Vector3(170, 0.82, -6.7)
+[node name="Objeto132" type="Sprite3D" parent="Fundo" unique_id=1520354537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170, 0.82, -6.7)
 pixel_size = 0.06
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("77_bag")
 
-[node name="Objeto133" type="Sprite3D" parent="Fundo"]
-position = Vector3(171.4, 0.82, -6.7)
+[node name="Objeto133" type="Sprite3D" parent="Fundo" unique_id=1413924771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 171.4, 0.82, -6.7)
 pixel_size = 0.06
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("77_bag")
 
-[node name="Objeto134" type="Sprite3D" parent="Fundo"]
-position = Vector3(169, 0.82, -1.9)
+[node name="Objeto134" type="Sprite3D" parent="Fundo" unique_id=2072265600]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 169, 0.82, -1.9)
 pixel_size = 0.06
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("77_bag")
 
-[node name="Objeto135" type="Sprite3D" parent="Fundo"]
-position = Vector3(30, 17, -60)
+[node name="Objeto135" type="Sprite3D" parent="Fundo" unique_id=1539755462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 17, -60)
+modulate = Color(0.85, 0.88, 0.95, 1)
 pixel_size = 0.6
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("80_morro")
-modulate = Color(0.85, 0.88, 0.95, 1)
 
-[node name="Objeto136" type="Sprite3D" parent="Fundo"]
-position = Vector3(135, 19.25, -65)
+[node name="Objeto136" type="Sprite3D" parent="Fundo" unique_id=1412789374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135, 19.25, -65)
+modulate = Color(0.82, 0.86, 0.94, 1)
 pixel_size = 0.65
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("80_morro")
-modulate = Color(0.82, 0.86, 0.94, 1)
 
-[node name="Caixa137" type="CSGBox3D" parent="Fundo"]
-position = Vector3(-24, 9.5, -34)
+[node name="Caixa137" type="CSGBox3D" parent="Fundo" unique_id=1518385186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 9.5, -34)
 size = Vector3(12, 19, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa138" type="CSGBox3D" parent="Fundo"]
-position = Vector3(-11.5, 7.5, -34)
+[node name="Caixa138" type="CSGBox3D" parent="Fundo" unique_id=2053172616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 7.5, -34)
 size = Vector3(11, 15, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa139" type="CSGBox3D" parent="Fundo"]
-position = Vector3(-1, 9.5, -34)
+[node name="Caixa139" type="CSGBox3D" parent="Fundo" unique_id=1878428613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 9.5, -34)
 size = Vector3(6, 19, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa140" type="CSGBox3D" parent="Fundo"]
-position = Vector3(10, 9, -34)
+[node name="Caixa140" type="CSGBox3D" parent="Fundo" unique_id=2002658639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 9, -34)
 size = Vector3(12, 18, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa141" type="CSGBox3D" parent="Fundo"]
-position = Vector3(22, 7.5, -34)
+[node name="Caixa141" type="CSGBox3D" parent="Fundo" unique_id=273038308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 7.5, -34)
 size = Vector3(10, 15, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa142" type="CSGBox3D" parent="Fundo"]
-position = Vector3(33, 6.5, -34)
+[node name="Caixa142" type="CSGBox3D" parent="Fundo" unique_id=2028782362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 6.5, -34)
 size = Vector3(6, 13, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa143" type="CSGBox3D" parent="Fundo"]
-position = Vector3(41.5, 4, -34)
+[node name="Caixa143" type="CSGBox3D" parent="Fundo" unique_id=651659230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.5, 4, -34)
 size = Vector3(7, 8, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa144" type="CSGBox3D" parent="Fundo"]
-position = Vector3(52, 11, -34)
+[node name="Caixa144" type="CSGBox3D" parent="Fundo" unique_id=1358726898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 11, -34)
 size = Vector3(10, 22, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa145" type="CSGBox3D" parent="Fundo"]
-position = Vector3(65, 4.5, -34)
+[node name="Caixa145" type="CSGBox3D" parent="Fundo" unique_id=1988130927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65, 4.5, -34)
 size = Vector3(10, 9, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa146" type="CSGBox3D" parent="Fundo"]
-position = Vector3(76.5, 4, -34)
+[node name="Caixa146" type="CSGBox3D" parent="Fundo" unique_id=1858568801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.5, 4, -34)
 size = Vector3(9, 8, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa147" type="CSGBox3D" parent="Fundo"]
-position = Vector3(85, 6.5, -34)
+[node name="Caixa147" type="CSGBox3D" parent="Fundo" unique_id=18689369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85, 6.5, -34)
 size = Vector3(6, 13, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa148" type="CSGBox3D" parent="Fundo"]
-position = Vector3(95, 7, -34)
+[node name="Caixa148" type="CSGBox3D" parent="Fundo" unique_id=1212427686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95, 7, -34)
 size = Vector3(8, 14, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa149" type="CSGBox3D" parent="Fundo"]
-position = Vector3(107.5, 9.5, -34)
+[node name="Caixa149" type="CSGBox3D" parent="Fundo" unique_id=74797749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107.5, 9.5, -34)
 size = Vector3(11, 19, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa150" type="CSGBox3D" parent="Fundo"]
-position = Vector3(122, 5, -34)
+[node name="Caixa150" type="CSGBox3D" parent="Fundo" unique_id=1415445036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122, 5, -34)
 size = Vector3(12, 10, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa151" type="CSGBox3D" parent="Fundo"]
-position = Vector3(134, 11.5, -34)
+[node name="Caixa151" type="CSGBox3D" parent="Fundo" unique_id=613598158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 134, 11.5, -34)
 size = Vector3(10, 23, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa152" type="CSGBox3D" parent="Fundo"]
-position = Vector3(144.5, 10.5, -34)
+[node name="Caixa152" type="CSGBox3D" parent="Fundo" unique_id=957116256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 144.5, 10.5, -34)
 size = Vector3(9, 21, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa153" type="CSGBox3D" parent="Fundo"]
-position = Vector3(155.5, 7, -34)
+[node name="Caixa153" type="CSGBox3D" parent="Fundo" unique_id=1141774295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 155.5, 7, -34)
 size = Vector3(11, 14, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa154" type="CSGBox3D" parent="Fundo"]
-position = Vector3(167.5, 9, -34)
+[node name="Caixa154" type="CSGBox3D" parent="Fundo" unique_id=663377960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 167.5, 9, -34)
 size = Vector3(7, 18, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa155" type="CSGBox3D" parent="Fundo"]
-position = Vector3(180, 5, -34)
+[node name="Caixa155" type="CSGBox3D" parent="Fundo" unique_id=869728065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 180, 5, -34)
 size = Vector3(12, 10, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa156" type="CSGBox3D" parent="Fundo"]
-position = Vector3(191.5, 11.5, -34)
+[node name="Caixa156" type="CSGBox3D" parent="Fundo" unique_id=887773823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 191.5, 11.5, -34)
 size = Vector3(7, 23, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa157" type="CSGBox3D" parent="Fundo"]
-position = Vector3(201.5, 7.5, -34)
+[node name="Caixa157" type="CSGBox3D" parent="Fundo" unique_id=586316617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 201.5, 7.5, -34)
 size = Vector3(11, 15, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa158" type="CSGBox3D" parent="Fundo"]
-position = Vector3(214.5, 9.5, -34)
+[node name="Caixa158" type="CSGBox3D" parent="Fundo" unique_id=1753145474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 214.5, 9.5, -34)
 size = Vector3(13, 19, 4)
 material = SubResource("horizonte")
 
-[node name="Caixa159" type="CSGBox3D" parent="Fundo"]
-position = Vector3(-14.5, 1.75, -10.5)
+[node name="Caixa159" type="CSGBox3D" parent="Fundo" unique_id=1650262167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 1.75, -10.5)
 size = Vector3(4.9, 3.5, 5)
 material = SubResource("loja_a")
 
-[node name="Caixa160" type="CSGBox3D" parent="Fundo"]
-position = Vector3(-14.5, 5.75, -10.5)
+[node name="Caixa160" type="CSGBox3D" parent="Fundo" unique_id=211708007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 5.75, -10.5)
 size = Vector3(4.9, 4.5, 5)
 material = SubResource("andar_b")
 
-[node name="Objeto161" type="Sprite3D" parent="Fundo"]
-position = Vector3(-15.75, 3.53, -7.95)
+[node name="Objeto161" type="Sprite3D" parent="Fundo" unique_id=187639786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.75, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa162" type="CSGBox3D" parent="Fundo"]
-position = Vector3(-19.5, 1.75, -10.5)
+[node name="Caixa162" type="CSGBox3D" parent="Fundo" unique_id=1250171888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 1.75, -10.5)
 size = Vector3(4.9, 3.5, 5)
 material = SubResource("loja_b")
 
-[node name="Caixa163" type="CSGBox3D" parent="Fundo"]
-position = Vector3(-19.5, 8, -10.5)
+[node name="Caixa163" type="CSGBox3D" parent="Fundo" unique_id=676443733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 8, -10.5)
 size = Vector3(4.9, 9, 5)
 material = SubResource("andar_c")
 
-[node name="Objeto164" type="Sprite3D" parent="Fundo"]
-position = Vector3(-20.75, 3.53, -7.95)
+[node name="Objeto164" type="Sprite3D" parent="Fundo" unique_id=282282631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.75, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa165" type="CSGBox3D" parent="Fundo"]
-position = Vector3(-24.5, 1.75, -10.5)
+[node name="Caixa165" type="CSGBox3D" parent="Fundo" unique_id=36193653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.5, 1.75, -10.5)
 size = Vector3(4.9, 3.5, 5)
 material = SubResource("loja_c")
 
-[node name="Caixa166" type="CSGBox3D" parent="Fundo"]
-position = Vector3(-24.5, 7.25, -10.5)
+[node name="Caixa166" type="CSGBox3D" parent="Fundo" unique_id=1092663830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.5, 7.25, -10.5)
 size = Vector3(4.9, 7.5, 5)
 material = SubResource("andar_a")
 
-[node name="Objeto167" type="Sprite3D" parent="Fundo"]
-position = Vector3(-25.75, 3.53, -7.95)
+[node name="Objeto167" type="Sprite3D" parent="Fundo" unique_id=1337712862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.75, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa168" type="CSGBox3D" parent="Fundo"]
-position = Vector3(-30.5, 1.75, -10.5)
+[node name="Caixa168" type="CSGBox3D" parent="Fundo" unique_id=880034561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.5, 1.75, -10.5)
 size = Vector3(6.9, 3.5, 5)
 material = SubResource("loja_a")
 
-[node name="Caixa169" type="CSGBox3D" parent="Fundo"]
-position = Vector3(-30.5, 7.25, -10.5)
+[node name="Caixa169" type="CSGBox3D" parent="Fundo" unique_id=2039980339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.5, 7.25, -10.5)
 size = Vector3(6.9, 7.5, 5)
 material = SubResource("andar_b")
 
-[node name="Objeto170" type="Sprite3D" parent="Fundo"]
-position = Vector3(-32.25, 3.53, -7.95)
+[node name="Objeto170" type="Sprite3D" parent="Fundo" unique_id=2091381749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.25, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa171" type="CSGBox3D" parent="Fundo"]
-position = Vector3(-37, 1.75, -10.5)
+[node name="Caixa171" type="CSGBox3D" parent="Fundo" unique_id=826443766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 1.75, -10.5)
 size = Vector3(5.9, 3.5, 5)
 material = SubResource("loja_b")
 
-[node name="Caixa172" type="CSGBox3D" parent="Fundo"]
-position = Vector3(-37, 6.5, -10.5)
+[node name="Caixa172" type="CSGBox3D" parent="Fundo" unique_id=1697813568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 6.5, -10.5)
 size = Vector3(5.9, 6, 5)
 material = SubResource("andar_c")
 
-[node name="Objeto173" type="Sprite3D" parent="Fundo"]
-position = Vector3(-38.5, 3.53, -7.95)
+[node name="Objeto173" type="Sprite3D" parent="Fundo" unique_id=983843410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.5, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa174" type="CSGBox3D" parent="Fundo"]
-position = Vector3(193, 1.75, -10.5)
+[node name="Caixa174" type="CSGBox3D" parent="Fundo" unique_id=756918679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 193, 1.75, -10.5)
 size = Vector3(5.9, 3.5, 5)
 material = SubResource("loja_c")
 
-[node name="Caixa175" type="CSGBox3D" parent="Fundo"]
-position = Vector3(193, 5.25, -10.5)
+[node name="Caixa175" type="CSGBox3D" parent="Fundo" unique_id=1004554226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 193, 5.25, -10.5)
 size = Vector3(5.9, 3.5, 5)
 material = SubResource("andar_a")
 
-[node name="Objeto176" type="Sprite3D" parent="Fundo"]
-position = Vector3(191.5, 3.53, -7.95)
+[node name="Objeto176" type="Sprite3D" parent="Fundo" unique_id=1376051307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 191.5, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa177" type="CSGBox3D" parent="Fundo"]
-position = Vector3(200, 1.75, -10.5)
+[node name="Caixa177" type="CSGBox3D" parent="Fundo" unique_id=1209401922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 1.75, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("loja_a")
 
-[node name="Caixa178" type="CSGBox3D" parent="Fundo"]
-position = Vector3(200, 6.5, -10.5)
+[node name="Caixa178" type="CSGBox3D" parent="Fundo" unique_id=1903100152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 6.5, -10.5)
 size = Vector3(7.9, 6, 5)
 material = SubResource("andar_b")
 
-[node name="Objeto179" type="Sprite3D" parent="Fundo"]
-position = Vector3(198, 3.53, -7.95)
+[node name="Objeto179" type="Sprite3D" parent="Fundo" unique_id=333836812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 198, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa180" type="CSGBox3D" parent="Fundo"]
-position = Vector3(207.5, 1.75, -10.5)
+[node name="Caixa180" type="CSGBox3D" parent="Fundo" unique_id=1675605292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 207.5, 1.75, -10.5)
 size = Vector3(6.9, 3.5, 5)
 material = SubResource("loja_b")
 
-[node name="Caixa181" type="CSGBox3D" parent="Fundo"]
-position = Vector3(207.5, 8, -10.5)
+[node name="Caixa181" type="CSGBox3D" parent="Fundo" unique_id=204913014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 207.5, 8, -10.5)
 size = Vector3(6.9, 9, 5)
 material = SubResource("andar_c")
 
-[node name="Objeto182" type="Sprite3D" parent="Fundo"]
-position = Vector3(205.75, 3.53, -7.95)
+[node name="Objeto182" type="Sprite3D" parent="Fundo" unique_id=1359388662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 205.75, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[node name="Caixa183" type="CSGBox3D" parent="Fundo"]
-position = Vector3(215, 1.75, -10.5)
+[node name="Caixa183" type="CSGBox3D" parent="Fundo" unique_id=647304461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 215, 1.75, -10.5)
 size = Vector3(7.9, 3.5, 5)
 material = SubResource("loja_c")
 
-[node name="Caixa184" type="CSGBox3D" parent="Fundo"]
-position = Vector3(215, 8, -10.5)
+[node name="Caixa184" type="CSGBox3D" parent="Fundo" unique_id=325489579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 215, 8, -10.5)
 size = Vector3(7.9, 9, 5)
 material = SubResource("andar_a")
 
-[node name="Objeto185" type="Sprite3D" parent="Fundo"]
-position = Vector3(213, 3.53, -7.95)
+[node name="Objeto185" type="Sprite3D" parent="Fundo" unique_id=513549312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 213, 3.53, -7.95)
 pixel_size = 0.12
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("71_toldo")
 
-[connection signal="finished" from="Sons/Musica" to="Sons/Musica" method="play"]
+[connection signal="ligado" from="Pista/Gerador" to="Pista/Portao" method="abrir"]
 [connection signal="body_entered" from="Chegada" to="Telas" method="_ao_chegar"]
-[connection signal="concluida" from="Fase2" to="Telas" method="_ao_concluir_fase2"]
 [connection signal="derrotado" from="Inimigos/MicroondasFinal" to="Pista/Cerca" method="queue_free"]
 [connection signal="derrotado" from="Inimigos/MicroondasFinal" to="Sons/Cerca" method="play"]
-[connection signal="ligado" from="Pista/Gerador" to="Pista/Portao" method="abrir"]
+[connection signal="finished" from="Sons/Musica" to="Sons/Musica" method="play"]
+[connection signal="concluida" from="Fase2" to="Telas" method="_ao_concluir_fase2"]
